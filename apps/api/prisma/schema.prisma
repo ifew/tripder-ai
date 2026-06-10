@@ -1,0 +1,577 @@
+// Tripder — PostgreSQL schema (TRIP-26Q2-FEA-01)
+// Mirrors database-design.md. Field names kept snake_case to match the approved schema.
+// Gap tables added per detail-requirement.md §5.4: password_reset_tokens, user_sessions.
+// content_reports extended per D4 (status enum values + decision_reason).
+// Soft-delete markers (deleted_at) added on sensitive assets for the 90-day retention flow (D6).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               BigInt   @id @default(autoincrement())
+  email            String   @unique @db.VarChar(255)
+  password_hash    String?  @db.VarChar(255)
+  auth_provider    String   @default("email") @db.VarChar(30)
+  role             String   @default("traveler") @db.VarChar(20)
+  organizer_status String   @default("none") @db.VarChar(20)
+  email_verified   Boolean  @default(false)
+  created_at       DateTime @default(now()) @db.Timestamptz(6)
+  updated_at       DateTime @default(now()) @updatedAt @db.Timestamptz(6)
+
+  profile               UserProfile?
+  auth_identities       UserAuthIdentity[]
+  consents              UserConsent[]
+  password_reset_tokens PasswordResetToken[]
+  sessions              UserSession[]
+  organizer_requests    OrganizerRequest[]   @relation("requester")
+  reviewed_requests     OrganizerRequest[]   @relation("reviewer")
+  bank_accounts         BankAccount[]
+  promptpay_profiles    PromptpayProfile[]
+  trips                 Trip[]
+  cost_master_items     CostMasterItem[]
+  bookings              Booking[]
+  reviewed_payments     PaymentRecord[]      @relation("payment_reviewer")
+  booking_remarks       BookingRemark[]      @relation("remark_author")
+  received_remarks      UserRemark[]         @relation("remark_target")
+  authored_user_remarks UserRemark[]         @relation("user_remark_author")
+  notifications         Notification[]
+  email_logs            EmailNotificationLog[]
+  content_reports       ContentReport[]
+  audit_logs            AuditLog[]
+
+  @@index([role])
+  @@index([organizer_status])
+  @@map("users")
+}
+
+model UserProfile {
+  id                 BigInt   @id @default(autoincrement())
+  user_id            BigInt   @unique
+  first_name         String   @db.VarChar(120)
+  last_name          String   @db.VarChar(120)
+  phone              String   @db.VarChar(30)
+  date_of_birth      DateTime? @db.Date
+  emergency_phone    String?  @db.VarChar(30)
+  emergency_relation String?  @db.VarChar(120)
+  medical_condition  String?  // encrypted at rest (U15)
+  created_at         DateTime @default(now()) @db.Timestamptz(6)
+  updated_at         DateTime @default(now()) @updatedAt @db.Timestamptz(6)
+
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@index([phone])
+  @@map("user_profiles")
+}
+
+model UserAuthIdentity {
+  id               BigInt   @id @default(autoincrement())
+  user_id          BigInt
+  provider         String   @db.VarChar(30)
+  provider_user_id String   @unique @db.VarChar(255)
+  provider_email   String?  @db.VarChar(255)
+  is_primary       Boolean  @default(false)
+  linked_at        DateTime @default(now()) @db.Timestamptz(6)
+
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@index([user_id])
+  @@index([provider_email])
+  @@map("user_auth_identities")
+}
+
+model UserConsent {
+  id              BigInt   @id @default(autoincrement())
+  user_id         BigInt
+  consent_type    String   @db.VarChar(50)
+  consent_version String   @db.VarChar(20)
+  accepted_at     DateTime @db.Timestamptz(6)
+
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@index([user_id])
+  @@index([consent_type, consent_version])
+  @@map("user_consents")
+}
+
+// --- Gap table (DLR §5.4): forgot/reset password ---
+model PasswordResetToken {
+  id         BigInt    @id @default(autoincrement())
+  user_id    BigInt
+  token_hash String    @unique @db.VarChar(255)
+  expires_at DateTime  @db.Timestamptz(6)
+  used_at    DateTime? @db.Timestamptz(6)
+  created_at DateTime  @default(now()) @db.Timestamptz(6)
+
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@index([user_id])
+  @@map("password_reset_tokens")
+}
+
+// --- Gap table (DLR §5.4 / D1): refresh-token session registry ---
+model UserSession {
+  id         BigInt    @id @default(autoincrement())
+  user_id    BigInt
+  token_hash String    @unique @db.VarChar(255)
+  user_agent String?   @db.VarChar(255)
+  ip_address String?   @db.VarChar(64)
+  expires_at DateTime  @db.Timestamptz(6)
+  revoked_at DateTime? @db.Timestamptz(6)
+  created_at DateTime  @default(now()) @db.Timestamptz(6)
+
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@index([user_id])
+  @@map("user_sessions")
+}
+
+model OrganizerRequest {
+  id               BigInt    @id @default(autoincrement())
+  user_id          BigInt
+  status           String    @default("draft") @db.VarChar(20)
+  request_note     String?
+  submitted_at     DateTime? @db.Timestamptz(6)
+  reviewed_at      DateTime? @db.Timestamptz(6)
+  reviewed_by      BigInt?
+  rejection_reason String?
+  created_at       DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at       DateTime  @default(now()) @updatedAt @db.Timestamptz(6)
+
+  user      User                        @relation("requester", fields: [user_id], references: [id], onDelete: Cascade)
+  reviewer  User?                       @relation("reviewer", fields: [reviewed_by], references: [id])
+  documents OrganizerRequestDocument[]
+
+  @@index([user_id])
+  @@index([status])
+  @@index([reviewed_by])
+  @@map("organizer_requests")
+}
+
+model OrganizerRequestDocument {
+  id                   BigInt   @id @default(autoincrement())
+  organizer_request_id BigInt
+  document_type        String   @db.VarChar(50)
+  file_asset_id        BigInt
+  created_at           DateTime @default(now()) @db.Timestamptz(6)
+
+  organizer_request OrganizerRequest @relation(fields: [organizer_request_id], references: [id], onDelete: Cascade)
+  file_asset        FileAsset        @relation(fields: [file_asset_id], references: [id])
+
+  @@index([organizer_request_id])
+  @@index([document_type])
+  @@map("organizer_request_documents")
+}
+
+model BankAccount {
+  id             BigInt   @id @default(autoincrement())
+  user_id        BigInt
+  account_name   String   @db.VarChar(255)
+  bank_name      String   @db.VarChar(120)
+  branch_name    String?  @db.VarChar(120)
+  account_type   String   @db.VarChar(50)
+  account_number String   @db.VarChar(255) // encrypted at rest (U15)
+  is_active      Boolean  @default(true)
+  created_at     DateTime @default(now()) @db.Timestamptz(6)
+  updated_at     DateTime @default(now()) @updatedAt @db.Timestamptz(6)
+
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@index([user_id])
+  @@index([user_id, is_active])
+  @@map("bank_accounts")
+}
+
+model PromptpayProfile {
+  id              BigInt   @id @default(autoincrement())
+  user_id         BigInt
+  promptpay_type  String   @db.VarChar(30)
+  promptpay_value String   @db.VarChar(255) // encrypted at rest (U15)
+  is_active       Boolean  @default(true)
+  created_at      DateTime @default(now()) @db.Timestamptz(6)
+  updated_at      DateTime @default(now()) @updatedAt @db.Timestamptz(6)
+
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@index([user_id])
+  @@index([user_id, is_active])
+  @@map("promptpay_profiles")
+}
+
+model Trip {
+  id                 BigInt   @id @default(autoincrement())
+  organizer_user_id  BigInt
+  title              String   @db.VarChar(255)
+  activity_type      String   @db.VarChar(100)
+  destination_name   String   @db.VarChar(255)
+  meeting_point      String   @db.VarChar(255)
+  google_map_url     String?
+  travel_date        DateTime @db.Date
+  cutoff_at          DateTime @db.Timestamptz(6)
+  capacity           Int
+  min_age            Int      @default(20)
+  status             String   @default("draft") @db.VarChar(20)
+  description        String?
+  preparation_items  String?
+  created_at         DateTime @default(now()) @db.Timestamptz(6)
+  updated_at         DateTime @default(now()) @updatedAt @db.Timestamptz(6)
+
+  organizer            User                     @relation(fields: [organizer_user_id], references: [id])
+  images               TripImage[]
+  packages             TripPackage[]
+  booking_requirements TripBookingRequirement?
+  policies             TripPolicy?
+  cost_items           TripCostItem[]
+  bookings             Booking[]
+  content_reports      ContentReport[]
+
+  @@index([organizer_user_id])
+  @@index([status, travel_date, cutoff_at])
+  @@index([activity_type, destination_name])
+  @@map("trips")
+}
+
+model TripImage {
+  id            BigInt   @id @default(autoincrement())
+  trip_id       BigInt
+  file_asset_id BigInt
+  sort_order    Int      @default(1)
+  created_at    DateTime @default(now()) @db.Timestamptz(6)
+
+  trip       Trip      @relation(fields: [trip_id], references: [id], onDelete: Cascade)
+  file_asset FileAsset @relation(fields: [file_asset_id], references: [id])
+
+  @@index([trip_id])
+  @@index([trip_id, sort_order])
+  @@map("trip_images")
+}
+
+model TripPackage {
+  id               BigInt   @id @default(autoincrement())
+  trip_id          BigInt
+  name             String   @db.VarChar(120)
+  price_per_person Decimal  @db.Decimal(12, 2)
+  included_text    String?
+  excluded_text    String?
+  is_active        Boolean  @default(true)
+  created_at       DateTime @default(now()) @db.Timestamptz(6)
+  updated_at       DateTime @default(now()) @updatedAt @db.Timestamptz(6)
+
+  trip     Trip      @relation(fields: [trip_id], references: [id], onDelete: Cascade)
+  bookings Booking[]
+
+  @@index([trip_id])
+  @@index([trip_id, is_active])
+  @@map("trip_packages")
+}
+
+model TripBookingRequirement {
+  id                      BigInt   @id @default(autoincrement())
+  trip_id                 BigInt   @unique
+  require_national_id     Boolean  @default(false)
+  require_experience      Boolean  @default(false)
+  require_equipment_size  Boolean  @default(false)
+  require_food_allergy    Boolean  @default(false)
+  require_food_preference Boolean  @default(false)
+  min_age_override        Int?
+  created_at              DateTime @default(now()) @db.Timestamptz(6)
+  updated_at              DateTime @default(now()) @updatedAt @db.Timestamptz(6)
+
+  trip Trip @relation(fields: [trip_id], references: [id], onDelete: Cascade)
+
+  @@map("trip_booking_requirements")
+}
+
+model TripPolicy {
+  id                  BigInt   @id @default(autoincrement())
+  trip_id             BigInt   @unique
+  refund_policy_text  String
+  risk_policy_text    String
+  pdpa_policy_text    String
+  health_consent_text String
+  created_at          DateTime @default(now()) @db.Timestamptz(6)
+  updated_at          DateTime @default(now()) @updatedAt @db.Timestamptz(6)
+
+  trip Trip @relation(fields: [trip_id], references: [id], onDelete: Cascade)
+
+  @@map("trip_policies")
+}
+
+model CostMasterItem {
+  id                BigInt   @id @default(autoincrement())
+  organizer_user_id BigInt
+  name              String   @db.VarChar(120)
+  is_active         Boolean  @default(true)
+  created_at        DateTime @default(now()) @db.Timestamptz(6)
+  updated_at        DateTime @default(now()) @updatedAt @db.Timestamptz(6)
+
+  organizer  User           @relation(fields: [organizer_user_id], references: [id], onDelete: Cascade)
+  cost_items TripCostItem[]
+
+  @@index([organizer_user_id])
+  @@index([organizer_user_id, is_active])
+  @@map("cost_master_items")
+}
+
+model TripCostItem {
+  id                  BigInt   @id @default(autoincrement())
+  trip_id             BigInt
+  cost_master_item_id BigInt?
+  item_name           String   @db.VarChar(120)
+  amount              Decimal  @db.Decimal(12, 2)
+  created_at          DateTime @default(now()) @db.Timestamptz(6)
+  updated_at          DateTime @default(now()) @updatedAt @db.Timestamptz(6)
+
+  trip        Trip            @relation(fields: [trip_id], references: [id], onDelete: Cascade)
+  cost_master CostMasterItem? @relation(fields: [cost_master_item_id], references: [id])
+
+  @@index([trip_id])
+  @@index([cost_master_item_id])
+  @@map("trip_cost_items")
+}
+
+model Booking {
+  id                 BigInt    @id @default(autoincrement())
+  user_id            BigInt
+  trip_id            BigInt
+  trip_package_id    BigInt? // nullable per D3 (no-package trips)
+  booking_status     String    @default("draft") @db.VarChar(20)
+  payment_status     String    @default("pending") @db.VarChar(20)
+  total_amount       Decimal   @db.Decimal(12, 2)
+  service_fee_amount Decimal   @default(0) @db.Decimal(12, 2)
+  booked_at          DateTime  @db.Timestamptz(6)
+  approved_at        DateTime? @db.Timestamptz(6)
+  rejected_at        DateTime? @db.Timestamptz(6)
+  created_at         DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at         DateTime  @default(now()) @updatedAt @db.Timestamptz(6)
+
+  user            User                   @relation(fields: [user_id], references: [id])
+  trip            Trip                   @relation(fields: [trip_id], references: [id])
+  package         TripPackage?           @relation(fields: [trip_package_id], references: [id])
+  traveler_detail BookingTravelerDetail?
+  consents        BookingConsent[]
+  payment_records PaymentRecord[]
+  remarks         BookingRemark[]
+  refunds         Refund[]
+
+  @@index([user_id])
+  @@index([trip_id])
+  @@index([booking_status, payment_status])
+  @@index([trip_id, user_id])
+  @@map("bookings")
+}
+
+model BookingTravelerDetail {
+  id                  BigInt   @id @default(autoincrement())
+  booking_id          BigInt   @unique
+  first_name          String   @db.VarChar(120)
+  last_name           String   @db.VarChar(120)
+  phone               String   @db.VarChar(30)
+  email               String   @db.VarChar(255)
+  emergency_phone     String   @db.VarChar(30)
+  emergency_relation  String   @db.VarChar(120)
+  medical_condition   String   // encrypted at rest (U15)
+  national_id         String?  @db.VarChar(255) // encrypted at rest (U15)
+  activity_experience String?
+  equipment_size      String?  @db.VarChar(50)
+  food_allergy        String?
+  food_preference     String?  @db.VarChar(100)
+  age_years           Int
+  deleted_at          DateTime? @db.Timestamptz(6) // health-data soft delete (D6)
+  created_at          DateTime @default(now()) @db.Timestamptz(6)
+  updated_at          DateTime @default(now()) @updatedAt @db.Timestamptz(6)
+
+  booking Booking @relation(fields: [booking_id], references: [id], onDelete: Cascade)
+
+  @@index([email])
+  @@map("booking_traveler_details")
+}
+
+model BookingConsent {
+  id              BigInt   @id @default(autoincrement())
+  booking_id      BigInt
+  consent_type    String   @db.VarChar(50)
+  consent_version String   @db.VarChar(20)
+  accepted_at     DateTime @db.Timestamptz(6)
+
+  booking Booking @relation(fields: [booking_id], references: [id], onDelete: Cascade)
+
+  @@index([booking_id])
+  @@index([consent_type, consent_version])
+  @@map("booking_consents")
+}
+
+model PaymentRecord {
+  id                  BigInt    @id @default(autoincrement())
+  booking_id          BigInt
+  payment_method      String    @db.VarChar(30)
+  proof_file_asset_id BigInt?
+  reference_note      String?
+  status              String    @default("submitted") @db.VarChar(20)
+  submitted_at        DateTime? @db.Timestamptz(6)
+  verified_at         DateTime? @db.Timestamptz(6)
+  rejected_at         DateTime? @db.Timestamptz(6)
+  rejection_reason    String?
+  reviewed_by         BigInt?
+  created_at          DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at          DateTime  @default(now()) @updatedAt @db.Timestamptz(6)
+
+  booking    Booking    @relation(fields: [booking_id], references: [id], onDelete: Cascade)
+  proof_file FileAsset? @relation(fields: [proof_file_asset_id], references: [id])
+  reviewer   User?      @relation("payment_reviewer", fields: [reviewed_by], references: [id])
+
+  @@index([booking_id, submitted_at])
+  @@index([reviewed_by])
+  @@map("payment_records")
+}
+
+model BookingRemark {
+  id                BigInt   @id @default(autoincrement())
+  booking_id        BigInt
+  organizer_user_id BigInt
+  remark_text       String
+  created_at        DateTime @default(now()) @db.Timestamptz(6)
+
+  booking   Booking @relation(fields: [booking_id], references: [id], onDelete: Cascade)
+  organizer User    @relation("remark_author", fields: [organizer_user_id], references: [id])
+
+  @@index([booking_id])
+  @@index([organizer_user_id])
+  @@map("booking_remarks")
+}
+
+model UserRemark {
+  id                BigInt   @id @default(autoincrement())
+  target_user_id    BigInt
+  organizer_user_id BigInt
+  remark_text       String
+  created_at        DateTime @default(now()) @db.Timestamptz(6)
+
+  target_user User @relation("remark_target", fields: [target_user_id], references: [id])
+  organizer   User @relation("user_remark_author", fields: [organizer_user_id], references: [id])
+
+  @@index([target_user_id])
+  @@index([organizer_user_id])
+  @@map("user_remarks")
+}
+
+model Refund {
+  id            BigInt    @id @default(autoincrement())
+  booking_id    BigInt
+  refund_status String    @db.VarChar(20)
+  refund_amount Decimal   @db.Decimal(12, 2)
+  refunded_at   DateTime? @db.Timestamptz(6)
+  created_at    DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at    DateTime  @default(now()) @updatedAt @db.Timestamptz(6)
+
+  booking Booking @relation(fields: [booking_id], references: [id], onDelete: Cascade)
+
+  @@index([booking_id])
+  @@index([refund_status])
+  @@map("refunds")
+}
+
+model Notification {
+  id                  BigInt    @id @default(autoincrement())
+  recipient_user_id   BigInt
+  channel             String    @db.VarChar(20)
+  event_type          String    @db.VarChar(50)
+  title               String    @db.VarChar(255)
+  message             String
+  is_read             Boolean   @default(false)
+  related_entity_type String?   @db.VarChar(50)
+  related_entity_id   BigInt?
+  created_at          DateTime  @default(now()) @db.Timestamptz(6)
+  read_at             DateTime? @db.Timestamptz(6)
+
+  recipient User @relation(fields: [recipient_user_id], references: [id], onDelete: Cascade)
+
+  @@index([recipient_user_id, is_read, created_at(sort: Desc)])
+  @@index([event_type])
+  @@map("notifications")
+}
+
+model EmailNotificationLog {
+  id                BigInt    @id @default(autoincrement())
+  recipient_user_id BigInt?
+  recipient_email   String    @db.VarChar(255)
+  template_code     String    @db.VarChar(100)
+  send_status       String    @db.VarChar(20)
+  provider_response String?
+  sent_at           DateTime? @db.Timestamptz(6)
+  created_at        DateTime  @default(now()) @db.Timestamptz(6)
+
+  recipient User? @relation(fields: [recipient_user_id], references: [id])
+
+  @@index([recipient_email])
+  @@index([template_code])
+  @@index([created_at])
+  @@map("email_notification_logs")
+}
+
+// content_reports extended per D4: status enum (pending/reviewing/resolved_no_violation/resolved_violation) + decision_reason
+model ContentReport {
+  id               BigInt    @id @default(autoincrement())
+  reporter_user_id BigInt
+  trip_id          BigInt
+  reason           String    @db.VarChar(255)
+  detail           String?
+  status           String    @default("pending") @db.VarChar(30)
+  decision_reason  String?
+  reviewed_at      DateTime? @db.Timestamptz(6)
+  reviewed_by      BigInt?
+  created_at       DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at       DateTime  @default(now()) @updatedAt @db.Timestamptz(6)
+
+  reporter User @relation(fields: [reporter_user_id], references: [id])
+  trip     Trip @relation(fields: [trip_id], references: [id])
+
+  @@index([trip_id])
+  @@index([status])
+  @@index([reporter_user_id])
+  @@map("content_reports")
+}
+
+model FileAsset {
+  id           BigInt    @id @default(autoincrement())
+  owner_type   String    @db.VarChar(50)
+  owner_id     BigInt
+  category     String    @db.VarChar(50)
+  storage_disk String    @default("local") @db.VarChar(30)
+  file_name    String    @db.VarChar(255)
+  file_path    String
+  mime_type    String    @db.VarChar(120)
+  file_size    BigInt
+  deleted_at   DateTime? @db.Timestamptz(6) // 90-day retention soft delete (D6)
+  created_at   DateTime  @default(now()) @db.Timestamptz(6)
+
+  organizer_request_documents OrganizerRequestDocument[]
+  trip_images                 TripImage[]
+  payment_records             PaymentRecord[]
+
+  @@index([owner_type, owner_id])
+  @@index([category])
+  @@map("file_assets")
+}
+
+model AuditLog {
+  id            BigInt   @id @default(autoincrement())
+  actor_user_id BigInt?
+  action_type   String   @db.VarChar(50)
+  entity_type   String   @db.VarChar(50)
+  entity_id     BigInt
+  detail        String?
+  created_at    DateTime @default(now()) @db.Timestamptz(6)
+
+  actor User? @relation(fields: [actor_user_id], references: [id])
+
+  @@index([actor_user_id])
+  @@index([entity_type, entity_id])
+  @@index([created_at])
+  @@map("audit_logs")
+}
