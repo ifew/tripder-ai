@@ -6,6 +6,9 @@ import { uploadsRouter } from '../modules/uploads/uploads.routes.js';
 import { filesRouter } from '../modules/files/files.routes.js';
 import { organizerRequestsRouter } from '../modules/organizer-requests/organizerRequests.routes.js';
 import { tripsPublicRouter } from '../modules/trips/tripsPublic.routes.js';
+import { tripsOrganizerRouter } from '../modules/trips/tripsOrganizer.routes.js';
+import { payoutRouter } from '../modules/payout/payout.routes.js';
+import { costRouter } from '../modules/cost/cost.routes.js';
 
 /** Aggregates all feature routers under /api. */
 export const apiRouter = Router();
@@ -17,3 +20,6 @@ apiRouter.use(uploadsRouter);
 apiRouter.use(filesRouter);
 apiRouter.use(organizerRequestsRouter);
 apiRouter.use(tripsPublicRouter);
+apiRouter.use(payoutRouter);
+apiRouter.use(tripsOrganizerRouter);
+apiRouter.use(costRouter);
