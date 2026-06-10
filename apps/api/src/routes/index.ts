@@ -13,6 +13,9 @@ import { bookingRouter } from '../modules/booking/booking.routes.js';
 import { paymentRouter } from '../modules/payment/payment.routes.js';
 import { remarksRouter } from '../modules/remarks/remarks.routes.js';
 import { notificationsRouter } from '../modules/notifications/notifications.routes.js';
+import { reportsRouter } from '../modules/reports/reports.routes.js';
+import { moderationRouter } from '../modules/moderation/moderation.routes.js';
+import { auditRouter } from '../modules/audit/audit.routes.js';
 
 /** Aggregates all feature routers under /api. */
 export const apiRouter = Router();
@@ -31,3 +34,6 @@ apiRouter.use(bookingRouter);
 apiRouter.use(paymentRouter);
 apiRouter.use(remarksRouter);
 apiRouter.use(notificationsRouter);
+apiRouter.use(reportsRouter);
+apiRouter.use(moderationRouter);
+apiRouter.use(auditRouter);

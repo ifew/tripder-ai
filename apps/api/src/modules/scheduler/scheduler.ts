@@ -1,9 +1,32 @@
+import cron from 'node-cron';
 import { logger } from '../../lib/logger.js';
+import { runAllJobs } from './jobs.js';
+
+let running = false;
 
 /**
- * Scheduler entry point. Real jobs (reminders, auto-close, retention) are registered in U17.
- * Stubbed here so the server boots; gated behind SCHEDULER_ENABLED.
+ * Registers the hourly job runner (detail-requirement §1.13). Gated behind
+ * SCHEDULER_ENABLED. A simple in-process lock prevents overlapping runs.
  */
 export function startScheduler(): void {
-  logger.info('Scheduler enabled (jobs registered in U17)');
+  // At minute 0 of every hour, ICT (UTC+7).
+  cron.schedule(
+    '0 * * * *',
+    async () => {
+      if (running) {
+        logger.warn('Scheduler tick skipped — previous run still in progress');
+        return;
+      }
+      running = true;
+      try {
+        await runAllJobs(new Date());
+      } catch (e) {
+        logger.error('Scheduler run failed', { error: (e as Error).message });
+      } finally {
+        running = false;
+      }
+    },
+    { timezone: 'Asia/Bangkok' },
+  );
+  logger.info('Scheduler started (hourly, Asia/Bangkok)');
 }

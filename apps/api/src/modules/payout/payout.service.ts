@@ -4,6 +4,7 @@ import { prisma } from '../../lib/prisma.js';
 import { errors } from '../../lib/errors.js';
 import { encryptField, decryptField } from '../../lib/crypto.js';
 import { maskAccountNumber, maskPromptpay } from '../../lib/mask.js';
+import { writeAudit } from '../../infra/audit.js';
 import type { BankAccountInput, PromptpayInput } from './payout.validators.js';
 
 function bankView(b: { id: bigint; account_name: string; bank_name: string; branch_name: string | null; account_type: string; account_number: string }) {
@@ -50,6 +51,7 @@ export async function updateBankAccount(userId: bigint, id: bigint, input: BankA
       account_number: encryptField(input.account_number),
     },
   });
+  await writeAudit(userId, 'edit_sensitive_data', 'bank_account', id, 'organizer updated bank account');
   return { message: 'Bank account updated', bank_account: { id: updated.id, account_number_masked: maskAccountNumber(input.account_number) } };
 }
 
