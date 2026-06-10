@@ -73,11 +73,16 @@ export async function savePromptpay(userId: bigint, input: PromptpayInput) {
   };
 }
 
-export async function getPromptpayQr(userId: bigint) {
+/** Build a no-amount PromptPay QR for a user's active profile. Shared by organizer + booking views. */
+export async function buildPromptpayQrForUser(userId: bigint) {
   const p = await prisma.promptpayProfile.findFirst({ where: { user_id: userId, is_active: true } });
   if (!p) throw errors.notFound('PromptPay profile not found');
   const target = decryptField(p.promptpay_value);
   const payload = generatePayload(target, {}); // no fixed amount — payer enters it
   const qr_image_base64 = await QRCode.toDataURL(payload);
   return { qr_payload: payload, qr_image_base64, promptpay_type: p.promptpay_type };
+}
+
+export async function getPromptpayQr(userId: bigint) {
+  return buildPromptpayQrForUser(userId);
 }

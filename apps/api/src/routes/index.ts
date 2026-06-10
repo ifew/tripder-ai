@@ -9,6 +9,10 @@ import { tripsPublicRouter } from '../modules/trips/tripsPublic.routes.js';
 import { tripsOrganizerRouter } from '../modules/trips/tripsOrganizer.routes.js';
 import { payoutRouter } from '../modules/payout/payout.routes.js';
 import { costRouter } from '../modules/cost/cost.routes.js';
+import { bookingRouter } from '../modules/booking/booking.routes.js';
+import { paymentRouter } from '../modules/payment/payment.routes.js';
+import { remarksRouter } from '../modules/remarks/remarks.routes.js';
+import { notificationsRouter } from '../modules/notifications/notifications.routes.js';
 
 /** Aggregates all feature routers under /api. */
 export const apiRouter = Router();
@@ -23,3 +27,7 @@ apiRouter.use(tripsPublicRouter);
 apiRouter.use(payoutRouter);
 apiRouter.use(tripsOrganizerRouter);
 apiRouter.use(costRouter);
+apiRouter.use(bookingRouter);
+apiRouter.use(paymentRouter);
+apiRouter.use(remarksRouter);
+apiRouter.use(notificationsRouter);

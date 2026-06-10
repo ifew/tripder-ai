@@ -18,6 +18,24 @@ export interface NotifyInput {
   email?: { templateCode: string };
 }
 
+/** Send email with up to 3 attempts and a short backoff (detail-requirement §1.12). */
+async function sendWithRetry(to: string, subject: string, text: string, event: string): Promise<{ status: string; response: string }> {
+  const maxAttempts = 3;
+  let lastErr = '';
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const response = await sendMail({ to, subject, text });
+      return { status: 'sent', response };
+    } catch (e) {
+      lastErr = (e as Error).message;
+      logger.warn('Email attempt failed', { event, attempt, error: lastErr });
+      if (attempt < maxAttempts) await new Promise((r) => setTimeout(r, 200 * attempt));
+    }
+  }
+  logger.error('Email dispatch failed after retries', { event, error: lastErr });
+  return { status: 'failed', response: lastErr };
+}
+
 export async function notify(input: NotifyInput): Promise<void> {
   await prisma.notification.create({
     data: {
@@ -32,15 +50,7 @@ export async function notify(input: NotifyInput): Promise<void> {
   });
 
   if (input.email && input.recipientEmail) {
-    let status = 'sent';
-    let response = '';
-    try {
-      response = await sendMail({ to: input.recipientEmail, subject: input.title, text: input.message });
-    } catch (e) {
-      status = 'failed';
-      response = (e as Error).message;
-      logger.error('Email dispatch failed', { event: input.eventType, error: response });
-    }
+    const { status, response } = await sendWithRetry(input.recipientEmail, input.title, input.message, input.eventType);
     await prisma.emailNotificationLog.create({
       data: {
         recipient_user_id: input.recipientUserId,
