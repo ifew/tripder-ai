@@ -4,7 +4,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repository is
 
-This is **not an application codebase** — it is an approved **requirement/specification package** for a single change, produced by an AI "requirement center" pipeline and promoted to production. It contains the artifacts an AI coding agent consumes to *build* the application; there is no source code, build system, linter, or test runner here yet.
+This repo holds **both** the approved requirement/specification package (under `TRIP-26Q2-FEA-01-production/`) **and** the implementation built from it (under `apps/`). The spec package was produced by an AI "requirement center" pipeline; the implementation follows it work-unit by work-unit.
+
+### Implementation (`apps/`)
+
+- `apps/api` — Express + TypeScript backend, layered (`routes → controllers (Zod) → services → Prisma → infra`). All 18 work units (U1–U18) implemented. Prisma/PostgreSQL schema in `apps/api/prisma`. Pure-logic Vitest suites run anywhere; integration suites are gated behind `TRIPDER_DB_TESTS=1` + a migrated Postgres. See `apps/api/README.md`.
+- `apps/web` — Nuxt 3 (Vue 3) frontend: public site, auth, member/organizer/admin portals. Server-driven state; bearer token in localStorage. See `apps/web/README.md`.
+- Implementation design + open-decision resolutions (D1–D6): `docs/superpowers/specs/2026-06-11-tripder-implementation-design.md`.
+
+Common commands (from repo root): `npm install`, `npm test -w apps/api`, `npm run typecheck -w apps/api`, `npm run dev -w apps/api`, `npm run dev -w apps/web`, `docker compose up -d` (local Postgres), `npm run prisma:deploy -w apps/api`, `npm run seed -w apps/api`.
+
+### Specification package
+
+The spec is **not application code** — it is an approved requirement/specification package produced by an AI "requirement center" pipeline and promoted to production. It is the source of truth the implementation must match.
 
 The change is **TRIP-26Q2-FEA-01 "Tripder"** — an adventure-travel trip-management & booking platform (hiking, climbing, diving, trail running, triathlon) for small tour organizers/guides. Target stack (per the spec frontmatter): **Node + PostgreSQL**. Payments are Thai (PromptPay QR + bank transfer with proof upload). Most spec content is written in **Thai**; preserve Thai text verbatim when editing.
 
