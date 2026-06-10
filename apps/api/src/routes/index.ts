@@ -2,6 +2,10 @@ import { Router } from 'express';
 import { healthRouter } from './health.js';
 import { authRouter } from '../modules/auth/auth.routes.js';
 import { profileRouter } from '../modules/profile/profile.routes.js';
+import { uploadsRouter } from '../modules/uploads/uploads.routes.js';
+import { filesRouter } from '../modules/files/files.routes.js';
+import { organizerRequestsRouter } from '../modules/organizer-requests/organizerRequests.routes.js';
+import { tripsPublicRouter } from '../modules/trips/tripsPublic.routes.js';
 
 /** Aggregates all feature routers under /api. */
 export const apiRouter = Router();
@@ -9,3 +13,7 @@ export const apiRouter = Router();
 apiRouter.use(healthRouter);
 apiRouter.use(authRouter);
 apiRouter.use(profileRouter);
+apiRouter.use(uploadsRouter);
+apiRouter.use(filesRouter);
+apiRouter.use(organizerRequestsRouter);
+apiRouter.use(tripsPublicRouter);
