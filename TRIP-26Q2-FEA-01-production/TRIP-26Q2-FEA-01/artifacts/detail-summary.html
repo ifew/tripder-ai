@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detail Summary — TRIP-26Q2-FEA-01 — Tripder</title>
+  <style>
+    :root{
+      --bg:#0f1115;
+      --panel:#171a21;
+      --panel-2:#1e2430;
+      --text:#e6eaf2;
+      --muted:#9aa4b2;
+      --line:#2a3140;
+      --accent:#65b7ff;
+      --ok:#2ecc71;
+      --warn:#f39c12;
+      --danger:#ff6b6b;
+      --draft:#ffcc66;
+      --code:#0b0d12;
+      --chip:#222938;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Noto Sans Thai",sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.35;
+    }
+    .banner{
+      background:#5a3b00;
+      color:#ffe9b3;
+      text-align:center;
+      padding:10px 16px;
+      font-weight:700;
+      letter-spacing:.4px;
+      border-bottom:1px solid #8a5b00;
+      position:sticky;
+      top:0;
+      z-index:10;
+    }
+    .container{
+      max-width:1600px;
+      margin:0 auto;
+      padding:20px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(12,1fr);
+      gap:16px;
+    }
+    .card{
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:16px;
+      overflow:auto;
+    }
+    .span-12{grid-column:span 12}
+    .span-8{grid-column:span 8}
+    .span-6{grid-column:span 6}
+    .span-4{grid-column:span 4}
+    .span-3{grid-column:span 3}
+    h1,h2,h3{
+      margin:0 0 12px 0;
+      line-height:1.2;
+    }
+    h1{font-size:28px}
+    h2{font-size:20px; padding-bottom:8px; border-bottom:1px solid var(--line)}
+    h3{font-size:16px; color:#cfd7e6}
+    p{margin:8px 0}
+    .meta{
+      display:grid;
+      grid-template-columns:repeat(4,minmax(180px,1fr));
+      gap:12px;
+    }
+    .kv{
+      background:var(--panel-2);
+      border:1px solid var(--line);
+      border-radius:10px;
+      padding:10px 12px;
+    }
+    .kv .k{
+      font-size:12px;
+      color:var(--muted);
+      text-transform:uppercase;
+      letter-spacing:.5px;
+      margin-bottom:4px;
+    }
+    .kv .v{
+      font-size:15px;
+      font-weight:600;
+      word-break:break-word;
+    }
+    .badge{
+      display:inline-block;
+      padding:4px 10px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:700;
+      border:1px solid transparent;
+    }
+    .badge.draft{background:#4e3a11;color:#ffd77a;border-color:#7b5b14}
+    .badge.approved{background:#123a22;color:#8ff0b4;border-color:#1f7a49}
+    table{
+      width:100%;
+      border-collapse:collapse;
+      font-size:13px;
+    }
+    th,td{
+      border:1px solid var(--line);
+      padding:8px 10px;
+      vertical-align:top;
+      text-align:left;
+    }
+    th{
+      background:var(--panel-2);
+      color:#dce4f2;
+      position:sticky;
+      top:0;
+    }
+    tr:nth-child(even) td{background:rgba(255,255,255,0.015)}
+    code, pre{
+      font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    }
+    pre{
+      background:var(--code);
+      color:#d7e3ff;
+      padding:14px;
+      border-radius:10px;
+      border:1px solid #222a38;
+      overflow:auto;
+      font-size:12px;
+    }
+    .chips{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{
+      background:var(--chip);
+      border:1px solid var(--line);
+      padding:4px 8px;
+      border-radius:999px;
+      font-size:12px;
+      color:#cbd5e1;
+    }
+    details{
+      border:1px solid var(--line);
+      border-radius:10px;
+      padding:10px 12px;
+      background:rgba(255,255,255,0.02);
+      margin:10px 0;
+    }
+    summary{
+      cursor:pointer;
+      font-weight:700;
+      color:#dce4f2;
+    }
+    ul.checklist{
+      list-style:none;
+      padding-left:0;
+      margin:0;
+    }
+    ul.checklist li{
+      padding:6px 0;
+      border-bottom:1px dashed rgba(255,255,255,0.08);
+    }
+    .small{font-size:12px;color:var(--muted)}
+    .mode-ai{color:#9cf5b8;font-weight:700}
+    .mode-human{color:#ffd27a;font-weight:700}
+    .mode-manual{color:#ff9f9f;font-weight:700}
+    .footer{
+      margin-top:20px;
+      text-align:center;
+      color:var(--muted);
+      font-size:12px;
+    }
+    .svg-wrap{
+      background:#0d1017;
+      border:1px solid var(--line);
+      border-radius:10px;
+      padding:12px;
+      overflow:auto;
+    }
+    .legend{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:8px;
+      font-size:12px;
+      color:var(--muted);
+    }
+    @media (max-width: 1100px){
+      .span-8,.span-6,.span-4,.span-3,.span-12{grid-column:span 12}
+      .meta{grid-template-columns:repeat(2,minmax(160px,1fr))}
+    }
+    @media (max-width: 640px){
+      .meta{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="banner">DRAFT — Pending Approval</div>
+  <div class="container">
+    <section class="card span-12">
+      <h1>Detail Summary — Tripder</h1>
+      <div class="meta">
+        <div class="kv"><div class="k">Change ID</div><div class="v">TRIP-26Q2-FEA-01</div></div>
+        <div class="kv"><div class="k">Title</div><div class="v">Tripder</div></div>
+        <div class="kv"><div class="k">Product</div><div class="v">TRIP</div></div>
+        <div class="kv"><div class="k">Date</div><div class="v">2026-06-01</div></div>
+        <div class="kv"><div class="k">Period</div><div class="v">26Q2</div></div>
+        <div class="kv"><div class="k">Category</div><div class="v">FEA</div></div>
+        <div class="kv"><div class="k">Planning Class</div><div class="v">planned</div></div>
+        <div class="kv"><div class="k">Status</div><div class="v"><span class="badge draft">Draft</span></div></div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card span-12">
+        <h2>1. Header</h2>
+        <table>
+          <tr><th style="width:220px">Field</th><th>Value</th></tr>
+          <tr><td>Change ID</td><td>TRIP-26Q2-FEA-01</td></tr>
+          <tr><td>Title</td><td>Tripder</td></tr>
+          <tr><td>Product</td><td>TRIP</td></tr>
+          <tr><td>Date</td><td>2026-06-01</td></tr>
+          <tr><td>Status</td><td><span class="badge draft">Draft</span></td></tr>
+        </table>
+      </section>
+
+      <section class="card span-12">
+        <h2>2. Architecture Summary</h2>
+        <p>ระบบพัฒนาเป็น web application แบบแยก Frontend/Backend ชัดเจน โดยใช้ <strong>Vue (Nuxt)</strong> สำหรับ frontend, <strong>Node</strong> สำหรับ backend และ <strong>PostgreSQL</strong> เป็นฐานข้อมูลหลัก พร้อม local file storage, Taximail SMTP, Google/Facebook OAuth และ library สำหรับสร้าง PromptPay QR. Backend ใช้ layered architecture (controller / service / repository / infrastructure) และ frontend ใช้ server-driven state เป็นหลักเพื่อให้ workflow สำคัญ เช่น booking, payment verification, approval และ scheduler อิงสถานะจริงจากฝั่ง server.</p>
+        <p>Authentication ใช้ JWT access token + JWT refresh token, authorization ใช้ RBAC ร่วมกับ ownership checks, และมี scheduler job ทุก 1 ชั่วโมงสำหรับ reminder / cut-off / cleanup ตาม requirement. ระบบยังไม่ใช้ queue/event bus ในเฟสนี้ และมีการควบคุมไฟล์ sensitive ผ่าน backend พร้อม signed URL + authorization check สำหรับ preview.</p>
+
+        <div class="svg-wrap">
+          <svg viewBox="0 0 1180 340" width="100%" height="320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Integration diagram">
+            <defs>
+              <style>
+                .n{fill:#171a21;stroke:#4b5a78;stroke-width:1.5}
+                .t{fill:#e6eaf2;font:14px sans-serif}
+                .s{fill:#9aa4b2;font:12px sans-serif}
+                .l{stroke:#7fb8ff;stroke-width:2;marker-end:url(#a)}
+              </style>
+              <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#7fb8ff"></path>
+              </marker>
+            </defs>
+
+            <rect class="n" x="30" y="70" rx="10" ry="10" width="170" height="60"></rect>
+            <text class="t" x="115" y="95" text-anchor="middle">Traveler / Organizer</text>
+            <text class="t" x="115" y="115" text-anchor="middle">/ Admin</text>
+
+            <rect class="n" x="270" y="70" rx="10" ry="10" width="190" height="60"></rect>
+            <text class="t" x="365" y="98" text-anchor="middle">Nuxt Frontend</text>
+            <text class="s" x="365" y="118" text-anchor="middle">Public + Member + Organizer + Admin</text>
+
+            <rect class="n" x="530" y="70" rx="10" ry="10" width="190" height="60"></rect>
+            <text class="t" x="625" y="98" text-anchor="middle">Node Backend API</text>
+            <text class="s" x="625" y="118" text-anchor="middle">Layered Architecture</text>
+
+            <rect class="n" x="790" y="25" rx="10" ry="10" width="150" height="55"></rect>
+            <text class="t" x="865" y="57" text-anchor="middle">PostgreSQL</text>
+
+            <rect class="n" x="790" y="95" rx="10" ry="10" width="150" height="55"></rect>
+            <text class="t" x="865" y="127" text-anchor="middle">Local File Storage</text>
+
+            <rect class="n" x="790" y="165" rx="10" ry="10" width="150" height="55"></rect>
+            <text class="t" x="865" y="197" text-anchor="middle">Taximail SMTP</text>
+
+            <rect class="n" x="980" y="25" rx="10" ry="10" width="150" height="55"></rect>
+            <text class="t" x="1055" y="57" text-anchor="middle">Google OAuth</text>
+
+            <rect class="n" x="980" y="95" rx="10" ry="10" width="150" height="55"></rect>
+            <text class="t" x="1055" y="127" text-anchor="middle">Facebook OAuth</text>
+
+            <rect class="n" x="980" y="165" rx="10" ry="10" width="150" height="55"></rect>
+            <text class="t" x="1055" y="190" text-anchor="middle">PromptPay QR</text>
+            <text class="s" x="1055" y="208" text-anchor="middle">soldair/node-qrcode</text>
+
+            <rect class="n" x="530" y="235" rx="10" ry="10" width="190" height="60"></rect>
+            <text class="t" x="625" y="263" text-anchor="middle">Scheduler / Cron Jobs</text>
+            <text class="s" x="625" y="283" text-anchor="middle">Hourly reminders / auto-close / cleanup</text>
+
+            <line class="l" x1="200" y1="100" x2="270" y2="100"></line>
+            <line class="l" x1="460" y1="100" x2="530" y2="100"></line>
+            <line class="l" x1="720" y1="100" x2="790" y2="52"></line>
+            <line class="l" x1="720" y1="106" x2="790" y2="122"></line>
+            <line class="l" x1="720" y1="112" x2="790" y2="192"></line>
+            <line class="l" x1="720" y1="95" x2="980" y2="52"></line>
+            <line class="l" x1="720" y1="100" x2="980" y2="122"></line>
+            <line class="l" x1="720" y1="105" x2="980" y2="192"></line>
+            <line class="l" x1="625" y1="235" x2="625" y2="130"></line>
+          </svg>
+        </div>
+        <div class="legend">
+          <span>Frontend: Nuxt</span>
+          <span>Backend: Node</span>
+          <span>DB: PostgreSQL</span>
+          <span>Storage: Local file storage</span>
+          <span>Email: Taximail SMTP</span>
+          <span>Auth: Google/Facebook/Email</span>
+          <span>No Queue/Event Bus in this phase</span>
+        </div>
+      </section>
+
+      <section class="card span-12">
+        <h2>3. API Summary Table</h2>
+        <details open>
+          <summary>Core API Summary</summary>
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>URI</th>
+                <th>Auth</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>POST</td><td>/api/auth/register</td><td>Public</td><td>สมัครสมาชิกด้วย email/password</td></tr>
+              <tr><td>POST</td><td>/api/auth/login</td><td>Public</td><td>เข้าสู่ระบบด้วย email/password</td></tr>
+              <tr><td>POST</td><td>/api/auth/google</td><td>Public</td><td>สมัคร/เข้าสู่ระบบผ่าน Google</td></tr>
+              <tr><td>POST</td><td>/api/auth/facebook</td><td>Public</td><td>สมัคร/เข้าสู่ระบบผ่าน Facebook</td></tr>
+              <tr><td>POST</td><td>/api/auth/forgot-password</td><td>Public</td><td>ขอ reset password</td></tr>
+              <tr><td>POST</td><td>/api/auth/reset-password</td><td>Public</td><td>ตั้งรหัสผ่านใหม่</td></tr>
+              <tr><td>GET</td><td>/api/profile</td><td>Authenticated</td><td>ดูโปรไฟล์</td></tr>
+              <tr><td>PUT</td><td>/api/profile</td><td>Authenticated</td><td>แก้ไขโปรไฟล์</td></tr>
+              <tr><td>POST</td><td>/api/organizer-requests</td><td>Traveler</td><td>ส่งคำขออัปเกรดเป็นผู้จัด</td></tr>
+              <tr><td>GET</td><td>/api/organizer-requests/me</td><td>Authenticated</td><td>ดูสถานะคำขอของตน</td></tr>
+              <tr><td>GET</td><td>/api/admin/organizer-requests</td><td>Admin</td><td>รายการคำขอผู้จัด</td></tr>
+              <tr><td>GET</td><td>/api/admin/organizer-requests/{id}</td><td>Admin</td><td>ดูรายละเอียดคำขอ/เอกสาร</td></tr>
+              <tr><td>POST</td><td>/api/admin/organizer-requests/{id}/approve</td><td>Admin</td><td>อนุมัติผู้จัด</td></tr>
+              <tr><td>POST</td><td>/api/admin/organizer-requests/{id}/reject</td><td>Admin</td><td>ปฏิเสธผู้จัด</td></tr>
+              <tr><td>GET</td><td>/api/trips</td><td>Public</td><td>ค้นหา/แสดงรายการทริป</td></tr>
+              <tr><td>GET</td><td>/api/trips/{id}</td><td>Public</td><td>ดูรายละเอียดทริป</td></tr>
+              <tr><td>POST</td><td>/api/organizer/trips</td><td>Organizer approved</td><td>สร้างทริป</td></tr>
+              <tr><td>PUT</td><td>/api/organizer/trips/{id}</td><td>Organizer approved</td><td>แก้ไขทริป</td></tr>
+              <tr><td>POST</td><td>/api/organizer/trips/{id}/open</td><td>Organizer approved</td><td>เปิดขายทริป</td></tr>
+              <tr><td>POST</td><td>/api/organizer/trips/{id}/close</td><td>Organizer approved</td><td>ปิดขายทริป</td></tr>
+              <tr><td>GET</td><td>/api/organizer/trips</td><td>Organizer approved</td><td>ดูรายการทริปของผู้จัด</td></tr>
+              <tr><td>POST</td><td>/api/organizer/trips/{id}/packages</td><td>Organizer approved</td><td>เพิ่มแพ็กเกจ</td></tr>
+              <tr><td>PUT</td><td>/api/organizer/packages/{id}</td><td>Organizer approved</td><td>แก้ไขแพ็กเกจ</td></tr>
+              <tr><td>POST</td><td>/api/organizer/trips/{id}/cost-items</td><td>Organizer approved</td><td>เพิ่มต้นทุนทริป</td></tr>
+              <tr><td>GET</td><td>/api/organizer/cost-masters</td><td>Organizer approved</td><td>ดู master cost item</td></tr>
+              <tr><td>POST</td><td>/api/organizer/cost-masters</td><td>Organizer approved</td><td>เพิ่ม master cost item</td></tr>
+              <tr><td>GET</td><td>/api/organizer/bank-accounts</td><td>Organizer approved</td><td>ดูบัญชีรับเงิน</td></tr>
+              <tr><td>POST</td><td>/api/organizer/bank-accounts</td><td>Organizer approved</td><td>เพิ่มบัญชีรับเงิน</td></tr>
+              <tr><td>PUT</td><td>/api/organizer/bank-accounts/{id}</td><td>Organizer approved</td><td>แก้ไขบัญชีรับเงิน</td></tr>
+              <tr><td>GET</td><td>/api/organizer/promptpay-profile</td><td>Organizer approved</td><td>ดู PromptPay profile</td></tr>
+              <tr><td>POST</td><td>/api/organizer/promptpay-profile</td><td>Organizer approved</td><td>บันทึก PromptPay profile</td></tr>
+              <tr><td>GET</td><td>/api/organizer/promptpay-qr</td><td>Organizer approved</td><td>แสดง QR แบบ generate on the fly</td></tr>
+              <tr><td>POST</td><td>/api/bookings</td><td>Traveler / Organizer approved</td><td>สร้าง booking</td></tr>
+              <tr><td>GET</td><td>/api/bookings/me</td><td>Authenticated</td><td>ดูรายการ booking ของตน</td></tr>
+              <tr><td>GET</td><td>/api/bookings/{id}</td><td>Owner / Organizer owner / Admin</td><td>ดูรายละเอียด booking</td></tr>
+              <tr><td>POST</td><td>/api/bookings/{id}/payment-proof</td><td>Booking owner</td><td>อัปโหลดหลักฐานการชำระเงิน</td></tr>
+              <tr><td>GET</td><td>/api/organizer/bookings</td><td>Organizer approved</td><td>ดู booking ของผู้จัด</td></tr>
+              <tr><td>GET</td><td>/api/organizer/bookings/{id}</td><td>Organizer approved</td><td>ดูรายละเอียด booking ฝั่งผู้จัด</td></tr>
+              <tr><td>POST</td><td>/api/organizer/bookings/{id}/payment-verify</td><td>Organizer approved</td><td>ยืนยันการชำระเงิน</td></tr>
+              <tr><td>POST</td><td>/api/organizer/bookings/{id}/payment-reject</td><td>Organizer approved</td><td>ปฏิเสธหลักฐานการชำระเงิน</td></tr>
+              <tr><td>POST</td><td>/api/organizer/bookings/{id}/reject</td><td>Organizer approved</td><td>ปฏิเสธ booking</td></tr>
+              <tr><td>POST</td><td>/api/organizer/bookings/{id}/remarks</td><td>Organizer approved</td><td>เพิ่ม remark ระดับ booking</td></tr>
+              <tr><td>POST</td><td>/api/organizer/travelers/{userId}/remarks</td><td>Organizer approved</td><td>เพิ่ม remark ระดับผู้ใช้</td></tr>
+              <tr><td>GET</td><td>/api/notifications</td><td>Authenticated</td><td>ดู notifications</td></tr>
+              <tr><td>POST</td><td>/api/notifications/{id}/read</td><td>Owner</td><td>mark as read</td></tr>
+              <tr><td>GET</td><td>/api/reports/organizer/trips</td><td>Organizer approved</td><td>รายงานยอดจอง/ยอดชำระ/ต้นทุน/กำไร</td></tr>
+              <tr><td>GET</td><td>/api/reports/organizer/refunds</td><td>Organizer approved</td><td>รายงาน refund ต่อ booking</td></tr>
+              <tr><td>GET</td><td>/api/reports/admin/organizer-performance</td><td>Admin</td><td>รายงาน performance ผู้จัด</td></tr>
+              <tr><td>POST</td><td>/api/content-reports</td><td>Authenticated</td><td>แจ้ง report content</td></tr>
+            </tbody>
+          </table>
+        </details>
+      </section>
+
+      <section class="card span-12">
+        <h2>4. Database Changes</h2>
+        <p>Migration required: <strong>Yes</strong></p>
+        <table>
+          <thead>
+            <tr>
+              <th>Table</th>
+              <th>Status</th>
+              <th>Key Columns</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>users</td><td>New</td><td>email, password_hash, auth_provider, role, organizer_status</td><td>password_hash ใช้ bcrypt</td></tr>
+            <tr><td>user_profiles</td><td>New</td><td>first_name, last_name, phone, emergency_phone, emergency_relation</td><td>reusable booking data</td></tr>
+            <tr><td>user_auth_identities</td><td>New</td><td>provider, provider_user_id, provider_email, is_primary</td><td>รองรับ Google/Facebook/Email identity</td></tr>
+            <tr><td>user_consents</td><td>New</td><td>consent_type, consent_version, accepted_at</td><td>consent ตอนสมัคร</td></tr>
+            <tr><td>organizer_requests</td><td>New</td><td>user_id, status, reviewed_at, reviewed_by, rejection_reason</td><td>Draft/Submitted/Approved/Rejected</td></tr>
+            <tr><td>organizer_request_documents</td><td>New</td><td>organizer_request_id, document_type, file_asset_id</td><td>local file storage</td></tr>
+            <tr><td>bank_accounts</td><td>New</td><td>user_id, account_name, bank_name, account_number</td><td>ข้อมูลเลขบัญชี sensitive</td></tr>
+            <tr><td>promptpay_profiles</td><td>New</td><td>user_id, promptpay_type, promptpay_value</td><td>generate QR on the fly</td></tr>
+            <tr><td>trips</td><td>New</td><td>organizer_user_id, title, activity_type, destination_name, meeting_point, travel_date, cutoff_at, capacity, status</td><td>1 trip = 1 travel date</td></tr>
+            <tr><td>trip_images</td><td>New</td><td>trip_id, file_asset_id, sort_order</td><td>trip images</td></tr>
+            <tr><td>trip_packages</td><td>New</td><td>trip_id, name, price_per_person, included_text, excluded_text</td><td>หลาย package ต่อ trip</td></tr>
+            <tr><td>trip_booking_requirements</td><td>New</td><td>trip_id, require_national_id, require_experience, require_equipment_size, require_food_allergy, require_food_preference, min_age_override</td><td>dynamic booking fields</td></tr>
+            <tr><td>trip_policies</td><td>New</td><td>trip_id, refund_policy_text, risk_policy_text, pdpa_policy_text, health_consent_text</td><td>policy snapshot รายทริป</td></tr>
+            <tr><td>cost_master_items</td><td>New</td><td>organizer_user_id, name, is_active</td><td>master data ต้นทุน</td></tr>
+            <tr><td>trip_cost_items</td><td>New</td><td>trip_id, cost_master_item_id, item_name, amount</td><td>fixed trip cost</td></tr>
+            <tr><td>bookings</td><td>New</td><td>user_id, trip_id, trip_package_id, booking_status, payment_status, total_amount, service_fee_amount, approved_at, rejected_at</td><td>1 booking = 1 traveler</td></tr>
+            <tr><td>booking_traveler_details</td><td>New</td><td>booking_id, first_name, last_name, phone, email, emergency_phone, medical_condition, national_id, age_years</td><td>snapshot ณ เวลาจอง</td></tr>
+            <tr><td>booking_consents</td><td>New</td><td>booking_id, consent_type, consent_version, accepted_at</td><td>consent ตอนจอง</td></tr>
+            <tr><td>payment_records</td><td>New</td><td>booking_id, payment_method, proof_file_asset_id, submitted_at, verified_at, rejected_at, rejection_reason, reviewed_by</td><td>รองรับหลายครั้งหากส่งใหม่</td></tr>
+            <tr><td>booking_remarks</td><td>New</td><td>booking_id, organizer_user_id, remark_text</td><td>internal only</td></tr>
+            <tr><td>user_remarks</td><td>New</td><td>target_user_id, organizer_user_id, remark_text</td><td>internal only</td></tr>
+            <tr><td>refunds</td><td>New</td><td>booking_id, refund_status, refund_amount, refunded_at</td><td>refund tracking</td></tr>
+            <tr><td>notifications</td><td>New</td><td>recipient_user_id, channel, event_type, title, message, is_read, related_entity_type, related_entity_id</td><td>in-app log</td></tr>
+            <tr><td>email_notification_logs</td><td>New</td><td>recipient_user_id, recipient_email, template_code, send_status, provider_response, sent_at</td><td>Taximail SMTP logs</td></tr>
+            <tr><td>content_reports</td><td>New</td><td>reporter_user_id, trip_id, reason, status</td><td>moderation schema ยังมี gap</td></tr>
+            <tr><td>file_assets</td><td>New</td><td>owner_type, owner_id, category, storage_disk, file_name, file_path, mime_type, file_size</td><td>metadata ไฟล์รวม</td></tr>
+            <tr><td>audit_logs</td><td>New</td><td>actor_user_id, action_type, entity_type, entity_id, detail</td><td>ไม่ลง field-level access</td></tr>
+            <tr><td>password_reset_tokens</td><td>New</td><td>user_id, token_hash, expires_at, used_at</td><td>อยู่ใน DLR/API scope แต่ database design summary ระบุเป็น schema gap</td></tr>
+            <tr><td>user_sessions</td><td>New</td><td>user_id, refresh_token_hash, device_info, expires_at, revoked_at</td><td>อยู่ใน DLR/Implementation Plan; persistence detail ต้อง human decision</td></tr>
+          </tbody>
+        </table>
+
+        <details>
+          <summary>Migration Notes</summary>
+          <ol>
+            <li><code>users</code>, <code>user_profiles</code>, <code>user_auth_identities</code>, <code>user_consents</code></li>
+            <li>auth supporting tables เช่น forgot/reset token, refresh token <code>user_sessions</code></li>
+            <li><code>file_assets</code></li>
+            <li><code>organizer_requests</code>, <code>organizer_request_documents</code></li>
+            <li><code>bank_accounts</code>, <code>promptpay_profiles</code></li>
+            <li><code>trips</code>, <code>trip_images</code>, <code>trip_packages</code>, <code>trip_booking_requirements</code>, <code>trip_policies</code></li>
+            <li><code>cost_master_items</code>, <code>trip_cost_items</code></li>
+            <li><code>bookings</code>, <code>booking_traveler_details</code>, <code>booking_consents</code></li>
+            <li><code>payment_records</code></li>
+            <li><code>booking_remarks</code>, <code>user_remarks</code></li>
+            <li><code>refunds</code></li>
+            <li><code>notifications</code>, <code>email_notification_logs</code></li>
+            <li><code>content_reports</code></li>
+            <li><code>audit_logs</code></li>
+            <li>indexes เพิ่มเติม</li>
+            <li>seed/dev fixture data</li>
+          </ol>
+          <p class="small">Zero-downtime notes: สร้างตารางใหม่ก่อน, ใส่ default/check constraints ตั้งแต่แรก, เปิด scheduler หลัง schema พร้อมเท่านั้น.</p>
+        </details>
+      </section>
+
+      <section class="card span-12">
+        <h2>5. Task Plan</h2>
+        <p class="small">อ้างอิงจาก Implementation Plan เป็นหลัก และ reconcile กับ DLR Task Breakdown task IDs โดยคง task IDs เดิมจาก DLR.</p>
+
+        <details open>
+          <summary>Build Order (Implementation Plan queue reconciled to DLR task IDs)</summary>
+          <table>
+            <thead>
+              <tr>
+                <th>Build Order</th>
+                <th>Unit</th>
+                <th>DLR Task IDs</th>
+                <th>What / Scope</th>
+                <th>Mode</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>U1</td><td>T-01, T-02, T-03, T-04, T-05, T-06, T-07, T-08, T-62, T-63, T-64</td><td>auth core, social auth, forgot-reset, RBAC, profile, auth UI, standard logging/rate limit, seed harness</td><td><span class="mode-human">⚠️ human-design</span></td></tr>
+              <tr><td>2</td><td>U2</td><td>T-09, T-10, T-11, T-12, T-13, T-56, T-33, T-39</td><td>organizer onboarding domain, secure document upload, admin approval APIs/UI, approval notifications</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>3</td><td>U4</td><td>T-15, T-16, T-19, T-57</td><td>public browse/search/detail backend + frontend, query optimization, pagination, cover image loading</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>4</td><td>U5</td><td>T-22, T-23, T-24, T-58</td><td>organizer payout setup, bank account CRUD, PromptPay profile, QR generation, organizer payout UI</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>5</td><td>U6</td><td>T-17, T-18, T-58</td><td>trip CRUD, trip images, package handling, booking requirements, policies, organizer trip UI, open-close logic</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>6</td><td>U8</td><td>T-20, T-21, T-40, T-58</td><td>cost master, trip cost items, calculation service, organizer cost UI, organizer trip report summary</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>7</td><td>U9</td><td>T-25, T-26, T-27, T-59</td><td>booking create, consent snapshot, my bookings/detail, traveler booking UI, payment instructions rendering</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>8</td><td>U12</td><td>T-33, T-34, T-35, T-39, T-55</td><td>notification domain, in-app notification center, email dispatcher via Taximail, event templates, read/unread flow</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>9</td><td>U10</td><td>T-28, T-29, T-30, T-31, T-32, T-60</td><td>payment proof upload, payment record history, organizer booking list/detail, verify-reject workflow, auto-approval with seat-safe transaction, traveler-organizer payment notifications</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>10</td><td>U11</td><td>T-36, T-37, T-38, T-40, T-60</td><td>booking reject, refund tracking, booking remarks, user remarks, refund-aware organizer UI</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>11</td><td>U13</td><td>T-40, T-41, T-60</td><td>organizer reports and admin organizer performance report with aggregation/query services and UI</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>12</td><td>U16</td><td>T-46, T-47</td><td>audit logging domain and hooks for sensitive view/download/edit/delete and approval/payment actions</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>13</td><td>U18</td><td>T-65</td><td>deployment config, env toggles, storage path config, SMTP/OAuth/scheduler switches, smoke-ready release package</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+            </tbody>
+          </table>
+        </details>
+
+        <details>
+          <summary>Queue waiting on human decision first</summary>
+          <table>
+            <thead>
+              <tr>
+                <th>Queue</th>
+                <th>Unit</th>
+                <th>DLR Task IDs</th>
+                <th>Blocked by</th>
+                <th>Mode</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>U3</td><td>T-14, T-47</td><td>D2 — signed URL expiry, secret handling, verification approach</td><td><span class="mode-human">⚠️ human-design</span></td></tr>
+              <tr><td>2</td><td>U7</td><td>T-07</td><td>D3 — no-package trip behavior / trip_package_id implementation</td><td><span class="mode-human">⚠️ human-design</span></td></tr>
+              <tr><td>3</td><td>U14</td><td>T-42, T-43, T-44, T-45, T-61</td><td>D4 — moderation schema/status model</td><td><span class="mode-human">⚠️ human-design</span></td></tr>
+              <tr><td>4</td><td>U15</td><td>T-48</td><td>D5 — selected encrypted fields</td><td><span class="mode-human">⚠️ human-design</span></td></tr>
+              <tr><td>5</td><td>U17</td><td>T-49, T-50, T-51, T-52, T-53</td><td>D6 — post-retention behavior for sensitive files</td><td><span class="mode-human">⚠️ human-design</span></td></tr>
+              <tr><td>6</td><td>U1 final auth/session generation completes after D1 for <code>user_sessions</code> detail</td><td>T-06</td><td>D1 — session schema/revoke strategy</td><td><span class="mode-human">⚠️ human-design</span></td></tr>
+            </tbody>
+          </table>
+        </details>
+
+        <details>
+          <summary>Full DLR Task Breakdown (verbatim task inventory)</summary>
+          <table>
+            <thead>
+              <tr>
+                <th>Task</th>
+                <th>Code unit to build</th>
+                <th>Implements</th>
+                <th>Depends On</th>
+                <th>Mode</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>T-01</td><td>auth database migration + models + indexes</td><td><code>users</code>, <code>user_profiles</code>, <code>user_auth_identities</code>, <code>user_consents</code>, <code>password_reset_tokens</code></td><td>—</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-02</td><td>auth controller + service + validators + tests for email register/login</td><td><code>POST /api/auth/register</code>, <code>POST /api/auth/login</code></td><td>T-01</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-03</td><td>social auth integration module + controller + tests</td><td><code>POST /api/auth/google</code>, <code>POST /api/auth/facebook</code>, <code>user_auth_identities</code></td><td>T-01</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-04</td><td>account linking flow service + endpoints + tests</td><td>social email collision linking flow</td><td>T-03</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-05</td><td>forgot/reset password module + token hashing + tests</td><td><code>POST /api/auth/forgot-password</code>, <code>POST /api/auth/reset-password</code></td><td>T-01</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-06</td><td>refresh token/session registry module + revoke logic + tests</td><td>JWT refresh lifecycle <code>user_sessions</code></td><td>T-01</td><td><span class="mode-human">⚠️ human-design</span></td></tr>
+              <tr><td>T-07</td><td>auth middleware + RBAC/ownership guard library + tests</td><td>all protected APIs</td><td>T-02</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-08</td><td>profile controller + service + tests</td><td><code>GET /api/profile</code>, <code>PUT /api/profile</code></td><td>T-01, T-07</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-09</td><td>organizer request migrations + models + file linkage + tests</td><td><code>organizer_requests</code>, <code>organizer_request_documents</code>, <code>file_assets</code></td><td>T-01</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-10</td><td>organizer request submit/read controller + service + tests</td><td><code>POST /api/organizer-requests</code>, <code>GET /api/organizer-requests/me</code></td><td>T-09, T-07</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-11</td><td>admin organizer approval controller + service + tests</td><td><code>GET /api/admin/organizer-requests</code>, <code>GET /api/admin/organizer-requests/{id}</code>, <code>POST /approve</code>, <code>POST /reject</code></td><td>T-10, T-07</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-12</td><td>organizer approval notification/email integration + tests</td><td>notifications for submit/approve/reject</td><td>T-10, T-11, T-33</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-13</td><td>file upload/storage module + validators + secure file serving + tests</td><td><code>file_assets</code>, local storage, preview/download via backend</td><td>T-01</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-14</td><td>signed URL generation/verification module + tests</td><td>sensitive document preview access</td><td>T-13</td><td><span class="mode-human">⚠️ human-design</span></td></tr>
+              <tr><td>T-15</td><td>trip domain migrations + models + indexes</td><td><code>trips</code>, <code>trip_images</code>, <code>trip_packages</code>, <code>trip_booking_requirements</code>, <code>trip_policies</code></td><td>T-01</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-16</td><td>public trip listing/detail controller + service + tests</td><td><code>GET /api/trips</code>, <code>GET /api/trips/{id}</code></td><td>T-15</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-17</td><td>organizer trip create/update/list/open/close controller + service + tests</td><td><code>POST /api/organizer/trips</code>, <code>PUT /api/organizer/trips/{id}</code>, <code>GET /api/organizer/trips</code>, <code>POST /open</code>, <code>POST /close</code></td><td>T-15, T-07, T-13</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-18</td><td>trip edit rule engine after-booking + tests</td><td>modify allowed fields after existing booking</td><td>T-17, T-24</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-19</td><td>trip search query optimization + pagination + sorting tests</td><td>trip browse default sort/index usage</td><td>T-16</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-20</td><td>cost domain migrations + models + tests</td><td><code>cost_master_items</code>, <code>trip_cost_items</code></td><td>T-15</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-21</td><td>cost master and trip cost controller + service + calculation tests</td><td><code>GET/POST /api/organizer/cost-masters</code>, <code>POST /api/organizer/trips/{id}/cost-items</code></td><td>T-20, T-17</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-22</td><td>organizer payout domain migrations + models + encryption hooks + tests</td><td><code>bank_accounts</code>, <code>promptpay_profiles</code></td><td>T-01</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-23</td><td>bank account controller + service + tests</td><td><code>GET/POST/PUT /api/organizer/bank-accounts</code></td><td>T-22, T-07</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-24</td><td>promptpay profile + QR generation controller/service/tests</td><td><code>GET/POST /api/organizer/promptpay-profile</code>, <code>GET /api/organizer/promptpay-qr</code></td><td>T-22</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-25</td><td>booking domain migrations + models + state enums + tests</td><td><code>bookings</code>, <code>booking_traveler_details</code>, <code>booking_consents</code></td><td>T-15, T-01</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-26</td><td>booking create controller + service + validators + tests</td><td><code>POST /api/bookings</code></td><td>T-25, T-17, T-23, T-24, T-07</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-27</td><td>my bookings/detail controller + service + tests</td><td><code>GET /api/bookings/me</code>, <code>GET /api/bookings/{id}</code></td><td>T-25, T-07</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-28</td><td>payment domain migrations + models + tests</td><td><code>payment_records</code></td><td>T-25, T-13</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-29</td><td>payment proof upload controller + service + tests</td><td><code>POST /api/bookings/{id}/payment-proof</code></td><td>T-28, T-27, T-13</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-30</td><td>organizer booking management list/detail controller + service + tests</td><td><code>GET /api/organizer/bookings</code>, <code>GET /api/organizer/bookings/{id}</code></td><td>T-25, T-28, T-07</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-31</td><td>payment verify/reject workflow service + controller + state transition tests</td><td><code>POST /api/organizer/bookings/{id}/payment-verify</code>, <code>POST /payment-reject</code></td><td>T-30</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-32</td><td>booking auto-approval rule engine + concurrency-safe seat check + tests</td><td>auto approve on payment verified</td><td>T-31</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-33</td><td>notification domain migrations + models + tests</td><td><code>notifications</code>, <code>email_notification_logs</code></td><td>T-01</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-34</td><td>notification service + template dispatcher + tests</td><td>in-app + email event dispatch</td><td>T-33</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-35</td><td>email SMTP adapter + retry policy + tests</td><td>Taximail SMTP integration</td><td>T-34</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-36</td><td>booking remark and user remark domain + controllers + tests</td><td><code>booking_remarks</code>, <code>user_remarks</code>, related endpoints</td><td>T-30</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-37</td><td>refund domain migrations + models + tests</td><td><code>refunds</code></td><td>T-25</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-38</td><td>booking reject + refund tracking controller/service + tests</td><td><code>POST /api/organizer/bookings/{id}/reject</code>, refund creation/update</td><td>T-37, T-31</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-39</td><td>notification center controller + tests</td><td><code>GET /api/notifications</code>, <code>POST /api/notifications/{id}/read</code></td><td>T-33, T-07</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-40</td><td>report query services + controllers + tests for organizer reports</td><td><code>GET /api/reports/organizer/trips</code>, <code>GET /api/reports/organizer/refunds</code></td><td>T-37, T-21, T-25, T-28</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-41</td><td>admin organizer performance report controller + aggregation tests</td><td><code>GET /api/reports/admin/organizer-performance</code></td><td>T-37, T-25, T-21</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-42</td><td>content report domain migrations + model + tests</td><td><code>content_reports</code></td><td>T-15, T-01</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-43</td><td>content report submit endpoint + tests</td><td><code>POST /api/content-reports</code></td><td>T-42, T-07</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-44</td><td>admin moderation queue/list/detail/update endpoints + tests</td><td>moderation workflow from implementation-plan U14</td><td>T-42, T-33, T-07</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-45</td><td>moderation status model extension + schema update + tests</td><td>statuses: pending/reviewing/resolved_no_violation/resolved_violation, decision_reason, reviewer assignment <code>ยังไม่ต้องรองรับ assignment ในเฟสนี้</code></td><td>T-42</td><td><span class="mode-human">⚠️ human-design</span></td></tr>
+              <tr><td>T-46</td><td>audit log domain migration + service hooks + tests</td><td><code>audit_logs</code></td><td>T-01</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-47</td><td>sensitive access audit hooks + tests</td><td>view/download/edit/delete sensitive data logging</td><td>T-46, T-13, T-30, T-11</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-48</td><td>field encryption utility + secure serializer/deserializer + tests</td><td>medical_condition, national_id, bank account, promptpay <code>_selected fields_</code></td><td>T-01</td><td><span class="mode-human">⚠️ human-design</span></td></tr>
+              <tr><td>T-49</td><td>scheduler job runner + idempotency guard + tests</td><td>hourly cron framework</td><td>T-33, T-25, T-28, T-15</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-50</td><td>reminder jobs implementation + tests</td><td>payment reminder, payment proof reminder, organizer review reminder, pre-trip reminder, cut-off reminder</td><td>T-49, T-34</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-51</td><td>auto-close-by-cutoff job + tests</td><td>close trip automatically after cut-off</td><td>T-49, T-17</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-52</td><td>retention cleanup jobs + tests</td><td>notifications/email logs 90 days, health data soft delete</td><td>T-49, T-33, T-25</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-53</td><td>retention cleanup for files/documents/payout proofs</td><td>payment proof / organizer docs retention 90 days</td><td>T-49, T-13</td><td><span class="mode-human">⚠️ human-design</span></td></tr>
+              <tr><td>T-54</td><td>frontend auth pages + route guards + tests</td><td>login/register/social/forgot/reset UI</td><td>T-02, T-03, T-05, T-07</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-55</td><td>frontend profile + member dashboard + my bookings UI + tests</td><td>profile/member/bookings UI</td><td>T-08, T-27, T-39</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-56</td><td>frontend organizer request/admin approval UI + tests</td><td>organizer onboarding UI/admin queue UI</td><td>T-10, T-11, T-13</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-57</td><td>frontend public trip browse/detail UI + tests</td><td>home/search/detail pages</td><td>T-16, T-19</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-58</td><td>frontend organizer trip/cost/payout UI + tests</td><td>organizer dashboard, trip list/edit, cost, bank/promptpay</td><td>T-17, T-21, T-23, T-24</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-59</td><td>frontend booking/payment/consent UI + tests</td><td>booking form, payment upload, policy acceptance</td><td>T-26, T-29</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-60</td><td>frontend organizer booking/refund/report UI + tests</td><td>booking management, traveler detail, refunds, reports</td><td>T-30, T-31, T-38, T-40</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-61</td><td>frontend notification center + moderation UI + tests</td><td>notifications + content report + admin moderation</td><td>T-39, T-43, T-44</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-62</td><td>observability/logging/error response standardization + tests</td><td>cross-cutting backend behavior</td><td>T-02</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-63</td><td>API rate limiting middleware + tests</td><td>login, forgot password, booking, search, sensitive endpoints</td><td>T-07</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-64</td><td>seed data / dev fixtures / integration test harness</td><td>local/staging testability</td><td>T-01, T-15, T-25</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+              <tr><td>T-65</td><td>deployment config for local storage path, SMTP, OAuth, scheduler toggles</td><td>runtime configuration</td><td>T-13, T-35, T-49</td><td><span class="mode-ai">✅ AI-generatable</span></td></tr>
+            </tbody>
+          </table>
+        </details>
+      </section>
+
+      <section class="card span-12">
+        <h2>6. Test Coverage</h2>
+        <div class="chips" style="margin-bottom:12px">
+          <span class="chip">Total: 40</span>
+          <span class="chip">P0: 26</span>
+          <span class="chip">P1: 11</span>
+          <span class="chip">P2: 3</span>
+          <span class="chip">Happy Path: 20</span>
+          <span class="chip">Edge Case: 8</span>
+          <span class="chip">Error: 7</span>
+          <span class="chip">Permission: 5</span>
+        </div>
+
+        <details open>
+          <summary>Key UAT Criteria Checklist</summary>
+          <ul class="checklist">
+            <li>[ ] ผู้ใช้สมัครสมาชิกด้วย Email, Google, Facebook ได้ครบตาม scope และได้บทบาทเริ่มต้นเป็นนักท่องเที่ยว</li>
+            <li>[ ] ผู้ใช้แก้ไขโปรไฟล์ได้ และข้อมูลถูกนำไปใช้ซ้ำในขั้นตอนจอง</li>
+            <li>[ ] ผู้ใช้ที่ยังไม่ผ่านอนุมัติเป็นผู้จัดทัวร์ไม่สามารถเข้าหน้าหรือ API ฝั่งผู้จัดได้</li>
+            <li>[ ] นักท่องเที่ยวส่งคำขออัปเกรดเป็นผู้จัดทัวร์พร้อมเอกสารขั้นต่ำได้ และ admin อนุมัติ/ปฏิเสธได้พร้อมแจ้งผล</li>
+            <li>[ ] หน้า browse/search แสดงเฉพาะทริปที่เปิดขาย และค้นหาตามประเภทกิจกรรม สถานที่/ประเทศ วันที่เดินทางได้</li>
+            <li>[ ] ผู้จัดที่อนุมัติแล้วสามารถสร้าง แก้ไข เปิด ปิดทริป และจัดการหลายแพ็กเกจได้ตามกติกา</li>
+            <li>[ ] ระบบคำนวณต้นทุนรวม ต้นทุนต่อคน รายได้ และกำไรขั้นต้นได้ถูกต้อง โดยยังไม่หัก service fee 3%</li>
+            <li>[ ] ผู้จัดบันทึกบัญชีธนาคารและ PromptPay ได้ และระบบแสดง QR สำหรับชำระเงินได้</li>
+            <li>[ ] นักท่องเที่ยวสร้าง booking สำหรับตัวเอง 1 คนต่อ booking ได้ พร้อมบังคับข้อมูลขั้นต่ำและข้อมูลเพิ่มรายทริป</li>
+            <li>[ ] ระบบบังคับ consent ด้าน PDPA, ความเสี่ยงกิจกรรม, ข้อมูลสุขภาพ, นโยบายยกเลิก/คืนเงิน และนโยบายผู้เยาว์ตามเงื่อนไข</li>
+            <li>[ ] นักท่องเที่ยวอัปโหลดหลักฐานการชำระเงินได้ และผู้จัดอัปเดตสถานะการชำระเงินเองได้</li>
+            <li>[ ] เมื่อครบเงื่อนไข ระบบอนุมัติ booking อัตโนมัติ และเมื่อไม่ครบเงื่อนไขสามารถปฏิเสธพร้อมติดตาม refund ได้</li>
+            <li>[ ] remark ภายในระดับ booking และระดับผู้ใช้มีเฉพาะผู้จัดที่เกี่ยวข้องเห็นได้ นักท่องเที่ยวและผู้จัดอื่นต้องไม่เห็น</li>
+            <li>[ ] ระบบส่ง Email และ in-app notification สำหรับเหตุการณ์ขั้นต่ำครบถึงผู้รับที่ถูกต้อง</li>
+            <li>[ ] ระบบปิดรับจองอัตโนมัติเมื่อถึง cut-off และไม่ยอมรับ booking ใหม่หลังจากนั้น</li>
+            <li>[ ] API หลักระหว่าง Frontend ↔ Backend สำหรับ Auth, Profile, Organizer Approval, Trip, Booking, Payment, Notification ทำงานสอดคล้องกับ contract ที่ตกลงไว้</li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>Full Test Case List</summary>
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Type</th>
+                <th>Priority</th>
+                <th>Title</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>TC-01</td><td>Happy Path</td><td>P0</td><td>สมัครสมาชิกด้วย Email สำเร็จและได้บทบาทเริ่มต้นเป็นนักท่องเที่ยว</td></tr>
+              <tr><td>TC-02</td><td>Happy Path</td><td>P0</td><td>สมัครสมาชิกด้วย Google สำเร็จสำหรับผู้ใช้ใหม่</td></tr>
+              <tr><td>TC-03</td><td>Happy Path</td><td>P1</td><td>สมัครสมาชิกด้วย Facebook สำเร็จสำหรับผู้ใช้ใหม่</td></tr>
+              <tr><td>TC-04</td><td>Edge Case</td><td>P0</td><td>เชื่อมบัญชี social login ด้วยอีเมลเดียวกันโดยให้ผู้ใช้ยืนยันการเชื่อมบัญชีเอง</td></tr>
+              <tr><td>TC-05</td><td>Error Case</td><td>P0</td><td>สมัครสมาชิกด้วย Email ซ้ำต้องไม่สำเร็จ</td></tr>
+              <tr><td>TC-06</td><td>Happy Path</td><td>P0</td><td>แก้ไขโปรไฟล์สำเร็จและข้อมูลถูกใช้ซ้ำในการจองครั้งถัดไป</td></tr>
+              <tr><td>TC-07</td><td>Permission</td><td>P0</td><td>ผู้ใช้ที่ยังไม่ได้รับอนุมัติเป็นผู้จัดต้องเข้าใช้งานฝั่งผู้จัดไม่ได้</td></tr>
+              <tr><td>TC-08</td><td>Happy Path</td><td>P0</td><td>ส่งคำขออัปเกรดเป็นผู้จัดทัวร์พร้อมเอกสารขั้นต่ำครบถ้วนสำเร็จ</td></tr>
+              <tr><td>TC-09</td><td>Error Case</td><td>P0</td><td>ส่งคำขออัปเกรดโดยเอกสารไม่ครบต้องไม่ผ่าน</td></tr>
+              <tr><td>TC-10</td><td>Happy Path</td><td>P0</td><td>Admin อนุมัติคำขอผู้จัดทัวร์สำเร็จและสิทธิ์เปลี่ยนทันที</td></tr>
+              <tr><td>TC-11</td><td>Happy Path</td><td>P1</td><td>Admin ปฏิเสธคำขอผู้จัดทัวร์พร้อมเหตุผลสำเร็จ</td></tr>
+              <tr><td>TC-12</td><td>Permission</td><td>P0</td><td>ผู้ใช้ทั่วไปต้องเข้าหน้าอนุมัติผู้จัดของ Admin ไม่ได้</td></tr>
+              <tr><td>TC-13</td><td>Happy Path</td><td>P0</td><td>แสดงรายการทริปสาธารณะที่เปิดขายและค้นหาตามกิจกรรม สถานที่ วันที่ได้</td></tr>
+              <tr><td>TC-14</td><td>Edge Case</td><td>P0</td><td>ทริปที่ปิดหรือเกิน cut-off ต้องไม่สามารถจองใหม่ได้</td></tr>
+              <tr><td>TC-15</td><td>Happy Path</td><td>P0</td><td>ผู้จัดที่อนุมัติแล้วสร้างทริปพร้อมแพ็กเกจได้สำเร็จ</td></tr>
+              <tr><td>TC-16</td><td>Happy Path</td><td>P0</td><td>ผู้จัดเปิดทริปและปิดทริปได้สำเร็จ</td></tr>
+              <tr><td>TC-17</td><td>Permission</td><td>P0</td><td>หลังมี booking แล้ว ผู้จัดแก้ไขได้เฉพาะรายละเอียดทั่วไปและจำนวนที่นั่งคงเหลือเชิงข้อมูล ไม่แก้ราคา/วันเดินทาง/แพ็กเกจ</td></tr>
+              <tr><td>TC-18</td><td>Permission</td><td>P0</td><td>ผู้จัดคนอื่นต้องแก้ไขหรือปิดทริปที่ไม่ใช่ของตนไม่ได้</td></tr>
+              <tr><td>TC-19</td><td>Happy Path</td><td>P0</td><td>จัดการรายการต้นทุนและคำนวณต้นทุนรวม ต้นทุนต่อคน รายได้ กำไรได้ถูกต้อง</td></tr>
+              <tr><td>TC-20</td><td>Regression</td><td>P1</td><td>ใช้ master cost

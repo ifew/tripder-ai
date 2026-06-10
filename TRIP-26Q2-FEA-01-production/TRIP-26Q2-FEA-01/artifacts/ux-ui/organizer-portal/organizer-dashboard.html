@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tripder Organizer Portal</title>
+  <meta name="description" content="เทมเพลตร่วมสำหรับพื้นที่ผู้จัดทริปของ Tripder" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Arial:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./shared.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">T</div>
+          <div class="brand-text">
+            <h1 class="brand-name">Tripder Organizer Portal</h1>
+            <p class="brand-tagline">ศูนย์กลางจัดการทริป จองทริป และรับชำระเงินสำหรับผู้จัดทัวร์</p>
+          </div>
+        </div>
+
+        <nav class="header-nav" aria-label="เมนูหลักพื้นที่ผู้จัด">
+          <a href="./organizer-dashboard.html">แดชบอร์ด</a>
+          <a href="./trip-list.html">รายการทริป</a>
+          <a href="./trip-create-edit.html">สร้าง/แก้ไขทริป</a>
+          <a href="./booking-management.html">การจอง</a>
+          <a href="./bank-account-and-promptpay.html">บัญชีรับเงิน</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="app-frame">
+      <aside class="sidebar">
+        <div class="sidebar-head">
+          <p class="sidebar-label">Organizer Area</p>
+          <h2 class="sidebar-title">เมนูการทำงาน</h2>
+          <p class="sidebar-desc">เข้าถึงทุกหน้าที่ใช้จัดการทริป ต้นทุน การจอง และข้อมูลนักท่องเที่ยว</p>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="เมนูนำทางพื้นที่ผู้จัดทริป">
+          <a class="nav-link" href="./organizer-dashboard.html">
+            <span class="nav-link-title">Organizer Dashboard</span>
+            <span class="nav-link-desc">สรุปภาพรวมการขายและการจัดการทริป</span>
+          </a>
+          <a class="nav-link" href="./trip-list.html">
+            <span class="nav-link-title">Trip List</span>
+            <span class="nav-link-desc">แสดงรายการทริปที่ผู้จัดสร้าง</span>
+          </a>
+          <a class="nav-link" href="./trip-create-edit.html">
+            <span class="nav-link-title">Trip Create / Edit</span>
+            <span class="nav-link-desc">สร้างและแก้ไขข้อมูลทริป</span>
+          </a>
+          <a class="nav-link" href="./cost-and-price-management.html">
+            <span class="nav-link-title">Cost &amp; Price Management</span>
+            <span class="nav-link-desc">จัดการต้นทุน ราคา รายได้ กำไร</span>
+          </a>
+          <a class="nav-link" href="./booking-management.html">
+            <span class="nav-link-title">Booking Management</span>
+            <span class="nav-link-desc">จัดการ booking ของแต่ละทริป</span>
+          </a>
+          <a class="nav-link" href="./traveler-detail-remarks.html">
+            <span class="nav-link-title">Traveler Detail / Remarks</span>
+            <span class="nav-link-desc">ดูข้อมูลเชิงลึกของนักท่องเที่ยวและ remark ภายใน</span>
+          </a>
+          <a class="nav-link" href="./bank-account-and-promptpay.html">
+            <span class="nav-link-title">Bank Account &amp; PromptPay</span>
+            <span class="nav-link-desc">จัดการข้อมูลรับเงินของผู้จัด</span>
+          </a>
+        </nav>
+      </aside>
+
+      <section class="content-panel">
+        <div class="content-topbar">
+          <div class="content-heading">
+            <span class="content-eyebrow">Tripder • พื้นที่ผู้จัดทริป</span>
+            <h2 class="content-title">เทมเพลตโครงสร้างหน้าร่วม</h2>
+            <p class="content-subtitle">ส่วนหัว เมนูนำทาง และส่วนท้ายจะคงรูปแบบเดียวกันทุกหน้าในระบบนี้</p>
+          </div>
+          <div class="content-status">พร้อมใช้งานสำหรับทุกหน้าภายในระบบ</div>
+        </div>
+
+        <main id="page-content">
+          <style>
+            #page-content {
+              font-family: Arial, Helvetica, sans-serif;
+              color: #000000;
+              background: #ffffff;
+            }
+
+            #page-content .dashboard-page {
+              display: grid;
+              gap: 24px;
+            }
+
+            #page-content .hero-panel {
+              background: #000000;
+              color: #ffffff;
+              border: 1px solid #6e767a;
+              padding: 28px;
+              position: relative;
+              overflow: hidden;
+            }
+
+            #page-content .hero-panel::after {
+              content: "";
+              position: absolute;
+              inset: auto -40px -60px auto;
+              width: 220px;
+              height: 220px;
+              border-radius: 50%;
+              background: rgba(210, 97, 50, 0.12);
+              pointer-events: none;
+            }
+
+            #page-content .hero-eyebrow {
+              display: inline-flex;
+              align-items: center;
+              gap: 8px;
+              font-size: 13px;
+              letter-spacing: 0.08em;
+              text-transform: uppercase;
+              color: #ddc69a;
+              margin-bottom: 12px;
+            }
+
+            #page-content .hero-title {
+              margin: 0;
+              font-size: 40px;
+              line-height: 1.08;
+              letter-spacing: -0.02em;
+            }
+
+            #page-content .hero-subtitle {
+              margin: 12px 0 0;
+              max-width: 820px;
+              color: #b4bbbf;
+              font-size: 17px;
+              line-height: 1.6;
+            }
+
+            #page-content .hero-meta {
+              margin-top: 20px;
+              display: flex;
+              flex-wrap: wrap;
+              gap: 12px;
+            }
+
+            #page-content .hero-meta span {
+              display: inline-flex;
+              align-items: center;
+              min-height: 40px;
+              padding: 8px 16px;
+              border-radius: 999px;
+              border: 1px solid #6e767a;
+              color: #ffffff;
+              background: rgba(255,255,255,0.03);
+              font-size: 14px;
+            }
+
+            #page-content .hero-actions {
+              margin-top: 24px;
+              display: flex;
+              flex-wrap: wrap;
+              gap: 12px;
+            }
+
+            #page-content .cta-btn {
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              min-height: 46px;
+              padding: 0 20px;
+              border-radius: 999px;
+              text-decoration: none;
+              transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+              font-size: 15px;
+              font-weight: 700;
+            }
+
+            #page-content .cta-btn:hover,
+            #page-content .shortcut-card:hover,
+            #page-content .trip-card:hover,
+            #page-content .booking-row:hover,
+            #page-content .action-row:hover {
+              transform: translateY(-2px);
+            }
+
+            #page-content .cta-btn:active,
+            #page-content .shortcut-card:active,
+            #page-content .trip-card:active {
+              transform: scale(0.98);
+            }
+
+            #page-content .cta-primary {
+              background: #d26132;
+              color: #ffffff;
+              border: 1px solid #d26132;
+            }
+
+            #page-content .cta-secondary {
+              background: transparent;
+              color: #ffffff;
+              border: 1px solid #b4bbbf;
+            }
+
+            #page-content .section-grid {
+              display: grid;
+              grid-template-columns: minmax(0, 1.4fr) minmax(320px, 0.9fr);
+              gap: 24px;
+            }
+
+            #page-content .stack {
+              display: grid;
+              gap: 24px;
+            }
+
+            #page-content .panel {
+              background: #ffffff;
+              border: 1px solid #b4bbbf;
+              padding: 24px;
+            }
+
+            #page-content .panel-dark {
+              background: #000000;
+              color: #ffffff;
+              border: 1px solid #6e767a;
+            }
+
+            #page-content .panel-head {
+              display: flex;
+              align-items: flex-start;
+              justify-content: space-between;
+              gap: 16px;
+              margin-bottom: 20px;
+            }
+
+            #page-content .panel-title {
+              margin: 0;
+              font-size: 26px;
+              line-height: 1.15;
+              letter-spacing: -0.02em;
+            }
+
+            #page-content .panel-desc {
+              margin: 6px 0 0;
+              color: #6e767a;
+              font-size: 15px;
+              line-height: 1.6;
+            }
+
+            #page-content .panel-dark .panel-desc {
+              color: #b4bbbf;
+            }
+
+            #page-content .panel-link {
+              color: #d26132;
+              text-decoration: none;
+              font-size: 14px;
+              font-weight: 700;
+              white-space: nowrap;
+            }
+
+            #page-content .stats-grid {
+              display: grid;
+              grid-template-columns: repeat(4, minmax(0, 1fr));
+              gap: 14px;
+            }
+
+            #page-content .stat-card {
+              border: 1px solid #b4bbbf;
+              padding: 18px;
+              background: #ffffff;
+            }
+
+            #page-content .stat-label {
+              margin: 0 0 8px;
+              color: #6e767a;
+              font-size: 13px;
+            }
+
+            #page-content .stat-value {
+              margin: 0;
+              font-size: 28px;
+              line-height: 1.1;
+              color: #000000;
+            }
+
+            #page-content .stat-note {
+              margin: 8px 0 0;
+              font-size: 13px;
+              color: #d26132;
+            }
+
+            #page-content .trip-list {
+              display: grid;
+              gap: 14px;
+            }
+
+            #page-content .trip-card {
+              display: grid;
+              grid-template-columns: 1.2fr 0.8fr 0.7fr;
+              gap: 16px;
+              border: 1px solid #b4bbbf;
+              padding: 18px;
+              text-decoration: none;
+              color: inherit;
+              transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+            }
+
+            #page-content .trip-card:hover,
+            #page-content .booking-row:hover,
+            #page-content .action-row:hover,
+            #page-content .shortcut-card:hover {
+              border-color: #d26132;
+            }
+
+            #page-content .trip-title {
+              margin: 0;
+              font-size: 18px;
+              line-height: 1.35;
+            }
+
+            #page-content .trip-meta,
+            #page-content .trip-side,
+            #page-content .trip-sales {
+              display: grid;
+              gap: 8px;
+              align-content: start;
+            }
+
+            #page-content .trip-kv {
+              font-size: 14px;
+              color: #6e767a;
+              line-height: 1.5;
+            }
+
+            #page-content .trip-kv strong {
+              color: #000000;
+            }
+
+            #page-content .status-pill {
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              min-height: 32px;
+              padding: 6px 12px;
+              border-radius: 999px;
+              font-size: 13px;
+              font-weight: 700;
+              width: fit-content;
+            }
+
+            #page-content .status-open {
+              background: rgba(221, 198, 154, 0.22);
+              color: #000000;
+              border: 1px solid #ddc69a;
+            }
+
+            #page-content .status-almost {
+              background: rgba(210, 97, 50, 0.12);
+              color: #d26132;
+              border: 1px solid rgba(210, 97, 50, 0.36);
+            }
+
+            #page-content .status-closed {
+              background: rgba(110, 118, 122, 0.12);
+              color: #6e767a;
+              border: 1px solid #b4bbbf;
+            }
+
+            #page-content .mini-total {
+              margin: 0;
+              font-size: 22px;
+              color: #000000;
+              line-height: 1.15;
+            }
+
+            #page-content .booking-list,
+            #page-content .action-list,
+            #page-content .shortcut-grid {
+              display: grid;
+              gap: 12px;
+            }
+
+            #page-content .booking-row,
+            #page-content .action-row,
+            #page-content .shortcut-card {
+              border: 1px solid #6e767a;
+              padding: 16px;
+              transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+            }
+
+            #page-content .booking-row {
+              background: rgba(255,255,255,0.02);
+            }
+
+            #page-content .booking-top,
+            #page-content .action-top {
+              display: flex;
+              align-items: flex-start;
+              justify-content: space-between;
+              gap: 12px;
+            }
+
+            #page-content .booking-name,
+            #page-content .action-title,
+            #page-content .shortcut-title {
+              margin: 0;
+              font-size: 17px;
+              line-height: 1.4;
+            }
+
+            #page-content .booking-meta,
+            #page-content .action-meta,
+            #page-content .shortcut-desc {
+              margin: 6px 0 0;
+              font-size: 14px;
+              line-height: 1.6;
+              color: #b4bbbf;
+            }
+
+            #page-content .booking-amount {
+              margin: 10px 0 0;
+              font-size: 14px;
+              color: #ddc69a;
+            }
+
+            #page-content .booking-badge,
+            #page-content .action-badge {
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              min-height: 30px;
+              padding: 4px 10px;
+              border: 1px solid #6e767a;
+              border-radius: 999px;
+              font-size: 12px;
+              color: #ffffff;
+              white-space: nowrap;
+            }
+
+            #page-content .action-badge.is-hot,
+            #page-content .booking-badge.is-hot {
+              color: #ffffff;
+              border-color: #d26132;
+              background: rgba(210, 97, 50, 0.18);
+            }
+
+            #page-content .action-badge.is-soft {
+              color: #000000;
+              border-color: #ddc69a;
+              background: #ddc69a;
+            }
+
+            #page-content .action-row {
+              background: #ffffff;
+              color: #000000;
+              text-decoration: none;
+            }
+
+            #page-content .action-meta {
+              color: #6e767a;
+            }
+
+            #page-content .shortcut-grid {
+              grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            #page-content .shortcut-card {
+              background: #ffffff;
+              text-decoration: none;
+              color: #000000;
+              min-height: 150px;
+              display: grid;
+              align-content: space-between;
+            }
+
+            #page-content .shortcut-kicker {
+              display: inline-block;
+              font-size: 12px;
+              letter-spacing: 0.08em;
+              text-transform: uppercase;
+              color: #d26132;
+              margin-bottom: 10px;
+            }
+
+            #page-content .shortcut-footer {
+              font-size: 14px;
+              font-weight: 700;
+              color: #000000;
+            }
+
+            @media (max-width: 1120px) {
+              #page-content .section-grid {
+                grid-template-columns: 1fr;
+              }
+
+              #page-content .stats-grid,
+              #page-content .shortcut-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+              }
+            }
+
+            @media (max-width: 720px) {
+              #page-content .hero-title {
+                font-size: 30px;
+              }
+
+              #page-content .stats-grid,
+              #page-content .shortcut-grid {
+                grid-template-columns: 1fr;
+              }
+
+              #page-content .trip-card {
+                grid-template-columns: 1fr;
+              }
+
+              #page-content .panel-head,
+              #page-content .booking-top,
+              #page-content .action-top {
+                flex-direction: column;
+              }
+            }
+          </style>
+
+          <div class="dashboard-page">
+            <section class="hero-panel" aria-labelledby="dashboard-title">
+              <div class="hero-eyebrow">Organizer Dashboard • ผู้จัดทัวร์</div>
+              <h2 class="hero-title" id="dashboard-title">ภาพรวมการขาย การจอง และงานที่ต้องจัดการวันนี้</h2>
+              <p class="hero-subtitle">ติดตามทริปที่เปิดขายอยู่ ดู booking ล่าสุด ตรวจสอบสถานะที่ต้องดำเนินการ และเข้าถึงทางลัดสำหรับสร้างทริป รับชำระเงิน และจัดการข้อมูลการจองได้จากหน้าหลักเดียว</p>
+
+              <div class="hero-meta" aria-label="ข้อมูลสรุปผู้จัด">
+                <span>บัญชีผู้จัด: อรรถพล เอาท์ดอร์ทริป</span>
+                <span>อัปเดตล่าสุด 27 พฤษภาคม 2026 • 10:42 น.</span>
+                <span>Service fee เป้าหมาย 3%</span>
+              </div>
+
+              <div class="hero-actions">
+                <a class="cta-btn cta-primary" href="./trip-create-edit.html">สร้างทริป</a>
+                <a class="cta-btn cta-secondary" href="./booking-management.html">ดู booking</a>
+                <a class="cta-btn cta-secondary" href="./bank-account-and-promptpay.html">จัดการบัญชีรับเงิน</a>
+              </div>
+            </section>
+
+            <section class="panel" aria-labelledby="overview-stats-title">
+              <div class="panel-head">
+                <div>
+                  <h3 class="panel-title" id="overview-stats-title">สรุปภาพรวมเดือนนี้</h3>
+                  <p class="panel-desc">ภาพรวมเชิงปฏิบัติการสำหรับผู้จัดทริปที่กำลังเปิดขายและรับจองอยู่ในระบบ</p>
+                </div>
+              </div>
+
+              <div class="stats-grid">
+                <article class="stat-card">
+                  <p class="stat-label">ทริปที่เปิดขาย</p>
+                  <p class="stat-value">8 ทริป</p>
+                  <p class="stat-note">+2 จากเดือนก่อน</p>
+                </article>
+                <article class="stat-card">
+                  <p class="stat-label">ยอด booking ใหม่</p>
+                  <p class="stat-value">23 รายการ</p>
+                  <p class="stat-note">รออนุมัติ 5 รายการ</p>
+                </article>
+                <article class="stat-card">
+                  <p class="stat-label">ยอดขายรวมคาดการณ์</p>
+                  <p class="stat-value">฿428,500</p>
+                  <p class="stat-note">รวมมัดจำและชำระเต็ม</p>
+                </article>
+                <article class="stat-card">
+                  <p class="stat-label">งานที่ต้องดำเนินการ</p>
+                  <p class="stat-value">7 งาน</p>
+                  <p class="stat-note">เร่งด่วน 2 งาน</p>
+                </article>
+              </div>
+            </section>
+
+            <div class="section-grid">
+              <div class="stack">
+                <section class="panel" aria-labelledby="my-trips-title">
+                  <div class="panel-head">
+                    <div>
+                      <h3 class="panel-title" id="my-trips-title">ทริปของฉัน</h3>
+                      <p class="panel-desc">รายการทริปสำคัญที่กำลังเปิดรับจอง พร้อมข้อมูลผู้สมัครและยอดขายโดยย่อ</p>
+                    </div>
+                    <a class="panel-link" href="./trip-list.html">ดูทั้งหมด</a>
+                  </div>
+
+                  <div class="trip-list">
+                    <a class="trip-card" href="./trip-list.html">
+                      <div class="trip-meta">
+                        <h4 class="trip-title">เดินป่าภูกระดึง 3 วัน 2 คืน • ฤดูฝนสายเขียว</h4>
+                        <div class="trip-kv">วันที่เดินทาง: <strong>14–16 มิ.ย. 2026</strong></div>
+                        <div class="trip-kv">ประเภท: <strong>เดินป่า / แคมป์ปิ้ง</strong></div>
+                      </div>
+                      <div class="trip-side">
+                        <span class="status-pill status-open">เปิดรับจอง</span>
+                        <div class="trip-kv">ผู้จองแล้ว: <strong>18 / 24 คน</strong></div>
+                        <div class="trip-kv">ราคาต่อคน: <strong>฿4,900</strong></div>
+                      </div>
+                      <div class="trip-sales">
+                        <p class="mini-total">฿88,200</p>
+                        <div class="trip-kv">ยอดขายปัจจุบัน</div>
+                        <div class="trip-kv">รอชำระ 3 คน</div>
+                      </div>
+                    </a>
+
+                    <a class="trip-card" href="./trip-list.html">
+                      <div class="trip-meta">
+                        <h4 class="trip-title">ดำน้ำเกาะเต่า Advanced Weekend สำหรับนักดำน้ำสายลึก</h4>
+                        <div class="trip-kv">วันที่เดินทาง: <strong>03–05 ก.ค. 2026</strong></div>
+                        <div class="trip-kv">ประเภท: <strong>ดำน้ำ / ทะเล</strong></div>
+                      </div>
+                      <div class="trip-side">
+                        <span class="status-pill status-almost">ใกล้เต็ม</span>
+                        <div class="trip-kv">ผู้จองแล้ว: <strong>11 / 12 คน</strong></div>
+                        <div class="trip-kv">ราคาต่อคน: <strong>฿8,700</strong></div>
+                      </div>
+                      <div class="trip-sales">
+                        <p class="mini-total">฿95,700</p>
+                        <div class="trip-kv">ยอดขายปัจจุบัน</div>
+                        <div class="trip-kv">รออนุมัติ 1 คน</div>
+                      </div>
+                    </a>
+
+                    <a class="trip-card" href="./trip-list.html">
+                      <div class="trip-meta">
+                        <h4 class="trip-title">เทรลเขาใหญ่ Half Marathon Camp</h4>
+                        <div class="trip-kv">วันที่เดินทาง: <strong>22–23 ส.ค. 2026</strong></div>
+                        <div class="trip-kv">ประเภท: <strong>วิ่งเทรล / ฟิตเนสแคมป์</strong></div>
+                      </div>
+                      <div class="trip-side">
+                        <span class="status-pill status-closed">ปิดชั่วคราว</span>
+                        <div class="trip-kv">ผู้จองแล้ว: <strong>26 / 30 คน</strong></div>
+                        <div class="trip-kv">ราคาต่อคน: <strong>฿3,200</strong></div>
+                      </div>
+                      <div class="trip-sales">
+                        <p class="mini-total">฿83,200</p>
+                        <div class="trip-kv">ยอดขายปัจจุบัน</div>
+                        <div class="trip-kv">รอตรวจรับเงิน 2 คน</div>
+                      </div>
+                    </a>
+                  </div>
+                </section>
+
+                <section class="panel" aria-labelledby="shortcut-title">
+                  <div class="panel-head">
+                    <div>
+                      <h3 class="panel-title" id="shortcut-title">Shortcut ไปหน้าจัดการ</h3>
+                      <p class="panel-desc">เข้าใช้งานหน้าหลักที่ใช้บ่อยในการจัดทริป ต้นทุน การจอง และการรับชำระเงิน</p>
+                    </div>
+                  </div>
+
+                  <div class="shortcut-grid">
+                    <a class="shortcut-card" href="./trip-create-edit.html">
+                      <div>
+                        <span class="shortcut-kicker">Create</span>
+                        <h4 class="shortcut-title">สร้างหรือแก้ไขทริป</h4>
+                        <p class="shortcut-desc">เพิ่มรายละเอียดทริป รูปภาพ ราคา จำนวนคน และเปิด/ปิดรับจอง</p>
+                      </div>
+                      <div class="shortcut-footer">ไปหน้าสร้างทริป →</div>
+                    </a>
+
+                    <a class="shortcut-card" href="./cost-and-price-management.html">
+                      <div>
+                        <span class="shortcut-kicker">Cost &amp; Price</span>
+                        <h4 class="shortcut-title">จัดการต้นทุนและกำไร</h4>
+                        <p class="shortcut-desc">กรอกค่าที่พัก รถ อาหาร และคำนวณราคาขาย รายได้ และกำไร</p>
+                      </div>
+                      <div class="shortcut-footer">ไปหน้าต้นทุน →</div>
+                    </a>
+
+                    <a class="shortcut-card" href="./traveler-detail-remarks.html">
+                      <div>
+                        <span class="shortcut-kicker">Traveler</span>
+                        <h4 class="shortcut-title">ดูข้อมูลนักท่องเที่ยว</h4>
+                        <p class="shortcut-desc">ตรวจสอบ remark ภายใน ประวัติการจอง และข้อมูลเฉพาะของลูกค้า</p>
+                      </div>
+                      <div class="shortcut-footer">ไปหน้ารายละเอียดนักท่องเที่ยว →</div>
+                    </a>
+                  </div>
+                </section>
+              </div>
+
+              <div class="stack">
+                <section class="panel panel-dark" aria-labelledby="latest-booking-title">
+                  <div class="panel-head">
+                    <div>
+                      <h3 class="panel-title" id="latest-booking-title">booking ล่าสุด</h3>
+                      <p class="panel-desc">รายการจองใหม่ที่เพิ่งเข้ามาและควรตรวจสอบต่อทันที</p>
+                    </div>
+                    <a class="panel-link" href="./booking-management.html">ดูทั้งหมด</a>
+                  </div>
+
+                  <div class="booking-list">
+                    <article class="booking-row">
+                      <div class="booking-top">
+                        <div>
+                          <h4 class="booking-name">ณัฐพงษ์ รัตนกิจ • ภูกระดึง 3 วัน 2 คืน</h4>
+                          <p class="booking-meta">จองเมื่อ 27 พ.ค. 2026 • 09:58 น. • 2 ที่นั่ง</p>
+                        </div>
+                        <span class="booking-badge is-hot">รออนุมัติ</span>
+                      </div>
+                      <p class="booking-amount">ยอดชำระมัดจำ: ฿4,000 ผ่าน PromptPay QR</p>
+                    </article>
+
+                    <article class="booking-row">
+                      <div class="booking-top">
+                        <div>
+                          <h4 class="booking-name">พิชชาภา สุวรรณรัตน์ • ดำน้ำเกาะเต่า Advanced Weekend</h4>
+                          <p class="booking-meta">จองเมื่อ 27 พ.ค. 2026 • 08:21 น. • 1 ที่นั่ง</p>
+                        </div>
+                        <span class="booking-badge">รอตรวจรับเงิน</span>
+                      </div>
+                      <p class="booking-amount">ยอดโอน: ฿8,700 ผ่านบัญชีธนาคารไทยพาณิชย์</p>
+                    </article>
+
+                    <article class="booking-row">
+                      <div class="booking-top">
+                        <div>
+                          <h4 class="booking-name">ธนภัทร ใจดี • เทรลเขาใหญ่ Half Marathon Camp</h4>
+                          <p class="booking-meta">จองเมื่อ 26 พ.ค. 2026 • 19:47 น. • 3 ที่นั่ง</p>
+                        </div>
+                        <span class="booking-badge">ชำระบางส่วน</span>
+                      </div>
+                      <p class="booking-amount">ยอดชำระแล้ว: ฿4,800 • คงเหลือ ฿4,800</p>
+                    </article>
+                  </div>
+                </section>
+
+                <section class="panel" aria-labelledby="todo-title">
+                  <div class="panel-head">
+                    <div>
+                      <h3 class="panel-title" id="todo-title">สถานะต้องดำเนินการ</h3>
+                      <p class="panel-desc">งานที่ต้องทำเพื่อให้การรับจองและการเปิดขายทริปเดินต่อได้อย่างราบรื่น</p>
+                    </div>
+                  </div>
+
+                  <div class="action-list">
+                    <a class="action-row" href="./booking-management.html">
+                      <div class="action-top">
+                        <div>
+                          <h4 class="action-title">อนุมัติ booking ใหม่ 5 รายการ</h4>
+                          <p class="action-meta">มีนักท่องเที่ยวรอการยืนยันเข้าทริปจาก 3 ทริป</p>
+                        </div>
+                        <span class="action-badge is-hot">เร่งด่วน</span>
+                      </div>
+                    </a>
+
+                    <a class="action-row" href="./bank-account-and-promptpay.html">
+                      <div class="action-top">
+                        <div>
+                          <h4 class="action-title">ตรวจสอบบัญชีรับเงินและ PromptPay</h4>
+                          <p class="action-meta">บัญชีกรุงไทยยังไม่ได้อัปโหลดภาพ QR เวอร์ชันล่าสุด</p>
+                        </div>
+                        <span class="action-badge is-soft">วันนี้</span>
+                      </div>
+                    </a>
+
+                    <a class="action-row" href="./cost-and-price-management.html">
+                      <div class="action-top">
+                        <div>
+                          <h4 class="action-title">อัปเดตต้นทุนทริปดำน้ำเกาะเต่า</h4>
+                          <p class="action-meta">ค่าที่พักใหม่จากผู้ให้บริการยังไม่ถูกบันทึกในระบบ</p>
+                        </div>
+                        <span class="action-badge">ติดตาม</span>
+                      </div>
+                    </a>
+
+                    <a class="action-row" href="./trip-create-edit.html">
+                      <div class="action-top">
+                        <div>
+                          <h4 class="action-title">เปิดรับจองทริปใหม่สำหรับเดือนกันยายน</h4>
+                          <p class="action-meta">ยังไม่มีทริปใหม่ในหมวดปีนผาและ outdoor skill camp</p>
+                        </div>
+                        <span class="action-badge">วางแผน</span>
+                      </div>
+                    </a>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </main>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <h3>Tripder</h3>
+          <p>แพลตฟอร์มจัดการทริปผจญภัยสำหรับผู้จัดทัวร์ ไกด์ และผู้ประกอบการทัวร์ขนาดเล็ก</p>
+          <p>ออกแบบเพื่อให้การสร้างทริป รับจอง และติดตามการชำระเงินเป็นเรื่องง่ายในที่เดียว</p>
+        </div>
+
+        <div class="footer-meta">
+          <h4>ข้อมูลระบบ</h4>
+          <p>พื้นที่ระบบ: Organizer Portal</p>
+          <p>ผลิตภัณฑ์: TRIP</p>
+          <p>เวอร์ชัน: 0.0.1</p>
+        </div>
+
+        <div class="footer-contact">
+          <h4>ติดต่อ</h4>
+          <p>อีเมล: support@tripder.local</p>
+          <p>โทร: 02-000-0000</p>
+          <p>เวลาทำการ: จันทร์–ศุกร์ 09:00–18:00 น.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Tripder. ระบบสำหรับบริหารจัดการทริปและการจองของผู้จัดทัวร์
+      </div>
+    </footer>
+  </div>
+
+  <script src="./shared.js"></script>
+</body>
+</html>

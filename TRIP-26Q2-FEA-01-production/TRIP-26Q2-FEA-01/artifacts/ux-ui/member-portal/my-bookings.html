@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tripder Member Portal</title>
+  <meta name="description" content="เทมเพลตโครงสร้างร่วมสำหรับพื้นที่สมาชิกของ Tripder" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./shared.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">T</div>
+          <div class="brand-text">
+            <p class="brand-name">Tripder</p>
+            <p class="brand-tagline">พื้นที่สมาชิกสำหรับนักท่องเที่ยวและผู้จัดทัวร์ผจญภัย</p>
+          </div>
+        </div>
+
+        <nav class="top-nav" aria-label="เมนูหลักสมาชิก">
+          <a class="top-nav-link nav-link" href="./member-dashboard.html">แดชบอร์ดสมาชิก</a>
+          <a class="top-nav-link nav-link" href="./profile-settings.html">ตั้งค่าโปรไฟล์</a>
+          <a class="top-nav-link nav-link" href="./my-bookings.html">การจองของฉัน</a>
+          <a class="top-nav-link nav-link" href="./booking-detail-payment.html">รายละเอียดการจองและชำระเงิน</a>
+          <a class="top-nav-link nav-link" href="./organizer-upgrade-request.html">คำขออัปเกรดเป็นผู้จัดทัวร์</a>
+          <a class="top-nav-link nav-link" href="./notification-center.html">ศูนย์การแจ้งเตือน</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="app-layout">
+      <aside class="sidebar">
+        <p class="sidebar-label">Member Portal</p>
+        <h2 class="sidebar-title">เมนูการใช้งานสมาชิก</h2>
+
+        <nav class="side-nav" aria-label="เมนูนำทางภายในพื้นที่สมาชิก">
+          <a class="side-nav-link nav-link" href="./member-dashboard.html">
+            <span class="side-nav-name">Member Dashboard</span>
+            <span class="side-nav-desc">หน้า landing หลังเข้าสู่ระบบของสมาชิก</span>
+          </a>
+
+          <a class="side-nav-link nav-link" href="./profile-settings.html">
+            <span class="side-nav-name">Profile Settings</span>
+            <span class="side-nav-desc">จัดการข้อมูลสมาชิก</span>
+          </a>
+
+          <a class="side-nav-link nav-link" href="./my-bookings.html">
+            <span class="side-nav-name">My Bookings</span>
+            <span class="side-nav-desc">ติดตามรายการ booking ของตนเอง</span>
+          </a>
+
+          <a class="side-nav-link nav-link" href="./booking-detail-payment.html">
+            <span class="side-nav-name">Booking Detail / Payment</span>
+            <span class="side-nav-desc">แสดงข้อมูลการจองและการชำระเงิน</span>
+          </a>
+
+          <a class="side-nav-link nav-link" href="./organizer-upgrade-request.html">
+            <span class="side-nav-name">Organizer Upgrade Request</span>
+            <span class="side-nav-desc">ยื่นคำขอเป็นผู้จัดทัวร์</span>
+          </a>
+
+          <a class="side-nav-link nav-link" href="./notification-center.html">
+            <span class="side-nav-name">Notification Center</span>
+            <span class="side-nav-desc">ดูแจ้งเตือนภายในระบบ</span>
+          </a>
+        </nav>
+      </aside>
+
+      <section class="content-panel">
+        <div class="content-head">
+          <div class="content-kicker">Tripder สมาชิก</div>
+          <h1 class="content-title">ศูนย์กลางการใช้งานสำหรับสมาชิก Tripder</h1>
+          <p class="content-subtitle">โครงสร้างหน้านี้ถูกออกแบบให้ใช้งานร่วมกันทุกหน้าในพื้นที่สมาชิก เพื่อให้ประสบการณ์ใช้งานสม่ำเสมอ ชัดเจน และรองรับทั้งมือถือและเดสก์ท็อป</p>
+        </div>
+
+        <main id="page-content">
+          <style>
+            #page-content {
+              font-family: "DB Heavent", "Noto Sans Thai", Arial, Helvetica, sans-serif;
+              color: #000000;
+            }
+
+            #page-content .bookings-page {
+              display: grid;
+              gap: 24px;
+            }
+
+            #page-content .hero-shell {
+              background: #000000;
+              color: #ffffff;
+              border: 1px solid #6e767a;
+              border-radius: 24px;
+              overflow: hidden;
+              position: relative;
+            }
+
+            #page-content .hero-shell::after {
+              content: "";
+              position: absolute;
+              inset: 0;
+              background:
+                radial-gradient(circle at top right, rgba(221, 198, 154, 0.16), transparent 34%),
+                radial-gradient(circle at bottom left, rgba(210, 97, 50, 0.18), transparent 36%);
+              pointer-events: none;
+            }
+
+            #page-content .hero-inner {
+              position: relative;
+              z-index: 1;
+              display: grid;
+              grid-template-columns: 1.4fr 0.9fr;
+              gap: 20px;
+              padding: 28px;
+              align-items: end;
+            }
+
+            #page-content .hero-kicker {
+              display: inline-flex;
+              align-items: center;
+              gap: 8px;
+              border: 1px solid rgba(221, 198, 154, 0.4);
+              color: #ddc69a;
+              border-radius: 999px;
+              padding: 7px 14px;
+              font-size: 13px;
+              letter-spacing: 0.06em;
+              text-transform: uppercase;
+              margin-bottom: 16px;
+            }
+
+            #page-content .hero-title {
+              margin: 0 0 10px;
+              font-size: 40px;
+              line-height: 1.08;
+              letter-spacing: -0.03em;
+              font-weight: 700;
+            }
+
+            #page-content .hero-desc {
+              margin: 0;
+              color: #b4bbbf;
+              font-size: 17px;
+              line-height: 1.6;
+              max-width: 700px;
+            }
+
+            #page-content .hero-metrics {
+              display: grid;
+              grid-template-columns: repeat(2, minmax(0, 1fr));
+              gap: 12px;
+            }
+
+            #page-content .metric-card {
+              background: #ffffff;
+              color: #000000;
+              border-radius: 18px;
+              padding: 18px;
+              min-height: 116px;
+              display: flex;
+              flex-direction: column;
+              justify-content: space-between;
+              transition: transform 0.25s ease, border-color 0.25s ease;
+              border: 1px solid #b4bbbf;
+            }
+
+            #page-content .metric-card:hover {
+              transform: translateY(-2px);
+              border-color: #d26132;
+            }
+
+            #page-content .metric-label {
+              font-size: 14px;
+              color: #6e767a;
+              margin: 0;
+            }
+
+            #page-content .metric-value {
+              margin: 0;
+              font-size: 32px;
+              line-height: 1;
+              letter-spacing: -0.03em;
+              font-weight: 700;
+            }
+
+            #page-content .metric-sub {
+              margin: 0;
+              font-size: 14px;
+              color: #6e767a;
+            }
+
+            #page-content .summary-grid,
+            #page-content .bookings-grid {
+              display: grid;
+              gap: 18px;
+            }
+
+            #page-content .summary-grid {
+              grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+
+            #page-content .summary-card,
+            #page-content .section-card,
+            #page-content .booking-card {
+              background: #ffffff;
+              border: 1px solid #b4bbbf;
+              border-radius: 22px;
+            }
+
+            #page-content .summary-card {
+              padding: 20px;
+              transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+            }
+
+            #page-content .summary-card:hover {
+              transform: translateY(-2px);
+              border-color: #d26132;
+              background: #fffdfa;
+            }
+
+            #page-content .summary-card p {
+              margin: 0;
+            }
+
+            #page-content .summary-card .label {
+              color: #6e767a;
+              font-size: 14px;
+              margin-bottom: 12px;
+            }
+
+            #page-content .summary-card .value {
+              font-size: 34px;
+              line-height: 1;
+              font-weight: 700;
+              letter-spacing: -0.03em;
+              margin-bottom: 8px;
+            }
+
+            #page-content .summary-card .note {
+              color: #6e767a;
+              font-size: 14px;
+              line-height: 1.5;
+            }
+
+            #page-content .section-card {
+              padding: 22px;
+            }
+
+            #page-content .section-head {
+              display: flex;
+              justify-content: space-between;
+              align-items: flex-end;
+              gap: 12px;
+              margin-bottom: 18px;
+            }
+
+            #page-content .section-title {
+              margin: 0;
+              font-size: 24px;
+              line-height: 1.15;
+              letter-spacing: -0.02em;
+            }
+
+            #page-content .section-subtitle {
+              margin: 6px 0 0;
+              color: #6e767a;
+              font-size: 15px;
+              line-height: 1.5;
+            }
+
+            #page-content .booking-toolbar {
+              display: grid;
+              grid-template-columns: 1.4fr 1fr 1fr auto;
+              gap: 12px;
+              margin-bottom: 18px;
+            }
+
+            #page-content .field {
+              display: flex;
+              flex-direction: column;
+              gap: 8px;
+            }
+
+            #page-content .field label {
+              font-size: 13px;
+              color: #6e767a;
+              font-weight: 700;
+            }
+
+            #page-content .field input,
+            #page-content .field select {
+              height: 48px;
+              border-radius: 999px;
+              border: 1px solid #b4bbbf;
+              padding: 0 16px;
+              font-family: inherit;
+              font-size: 15px;
+              color: #000000;
+              background: #ffffff;
+              outline: none;
+              transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            }
+
+            #page-content .field input:focus,
+            #page-content .field select:focus {
+              border-color: #d26132;
+              box-shadow: 0 0 0 3px rgba(210, 97, 50, 0.12);
+            }
+
+            #page-content .toolbar-action {
+              display: flex;
+              align-items: end;
+            }
+
+            #page-content .btn {
+              appearance: none;
+              border: none;
+              border-radius: 999px;
+              height: 48px;
+              padding: 0 18px;
+              font-family: inherit;
+              font-size: 15px;
+              cursor: pointer;
+              text-decoration: none;
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              gap: 8px;
+              transition: transform 0.18s ease, background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+              white-space: nowrap;
+            }
+
+            #page-content .btn:active {
+              transform: scale(0.96);
+            }
+
+            #page-content .btn-primary {
+              background: #d26132;
+              color: #ffffff;
+            }
+
+            #page-content .btn-primary:hover {
+              background: #b8532a;
+            }
+
+            #page-content .btn-secondary {
+              background: #ffffff;
+              color: #000000;
+              border: 1px solid #b4bbbf;
+            }
+
+            #page-content .btn-secondary:hover {
+              border-color: #d26132;
+              color: #d26132;
+            }
+
+            #page-content .bookings-grid {
+              grid-template-columns: 1fr;
+            }
+
+            #page-content .booking-card {
+              padding: 22px;
+              transition: transform 0.24s ease, border-color 0.24s ease;
+            }
+
+            #page-content .booking-card:hover {
+              transform: translateY(-2px);
+              border-color: #6e767a;
+            }
+
+            #page-content .booking-top {
+              display: grid;
+              grid-template-columns: 1.2fr auto;
+              gap: 18px;
+              align-items: start;
+              margin-bottom: 16px;
+            }
+
+            #page-content .booking-code {
+              display: inline-flex;
+              align-items: center;
+              gap: 8px;
+              border-radius: 999px;
+              padding: 7px 12px;
+              background: #f5f5f5;
+              color: #6e767a;
+              font-size: 13px;
+              margin-bottom: 10px;
+            }
+
+            #page-content .booking-name {
+              margin: 0 0 6px;
+              font-size: 28px;
+              line-height: 1.15;
+              letter-spacing: -0.02em;
+            }
+
+            #page-content .booking-meta {
+              margin: 0;
+              color: #6e767a;
+              font-size: 15px;
+              line-height: 1.65;
+            }
+
+            #page-content .status-stack {
+              display: flex;
+              flex-wrap: wrap;
+              gap: 10px;
+              justify-content: flex-end;
+            }
+
+            #page-content .status-pill {
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              min-height: 36px;
+              padding: 8px 14px;
+              border-radius: 999px;
+              font-size: 14px;
+              font-weight: 700;
+              border: 1px solid transparent;
+            }
+
+            #page-content .status-paid {
+              background: rgba(221, 198, 154, 0.22);
+              color: #7a5b22;
+              border-color: rgba(221, 198, 154, 0.6);
+            }
+
+            #page-content .status-pending {
+              background: rgba(210, 97, 50, 0.12);
+              color: #a34a24;
+              border-color: rgba(210, 97, 50, 0.38);
+            }
+
+            #page-content .status-approved {
+              background: rgba(110, 118, 122, 0.12);
+              color: #353c40;
+              border-color: rgba(110, 118, 122, 0.3);
+            }
+
+            #page-content .status-review {
+              background: rgba(180, 187, 191, 0.18);
+              color: #4f585d;
+              border-color: rgba(180, 187, 191, 0.6);
+            }
+
+            #page-content .status-rejected {
+              background: rgba(0, 0, 0, 0.06);
+              color: #000000;
+              border-color: rgba(0, 0, 0, 0.14);
+            }
+
+            #page-content .booking-details {
+              display: grid;
+              grid-template-columns: repeat(4, minmax(0, 1fr));
+              gap: 12px;
+              margin-bottom: 18px;
+            }
+
+            #page-content .detail-box {
+              background: #fafafa;
+              border: 1px solid #ececec;
+              border-radius: 16px;
+              padding: 14px 16px;
+            }
+
+            #page-content .detail-box .detail-label {
+              margin: 0 0 6px;
+              font-size: 13px;
+              color: #6e767a;
+            }
+
+            #page-content .detail-box .detail-value {
+              margin: 0;
+              font-size: 17px;
+              font-weight: 700;
+              line-height: 1.35;
+            }
+
+            #page-content .booking-bottom {
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              gap: 16px;
+              flex-wrap: wrap;
+            }
+
+            #page-content .booking-note {
+              margin: 0;
+              color: #6e767a;
+              font-size: 14px;
+              line-height: 1.6;
+              flex: 1 1 320px;
+            }
+
+            #page-content .booking-actions {
+              display: flex;
+              gap: 10px;
+              flex-wrap: wrap;
+            }
+
+            #page-content .quick-links {
+              display: grid;
+              grid-template-columns: repeat(3, minmax(0, 1fr));
+              gap: 14px;
+            }
+
+            #page-content .quick-link-card {
+              text-decoration: none;
+              color: #000000;
+              background: #ffffff;
+              border: 1px solid #b4bbbf;
+              border-radius: 18px;
+              padding: 18px;
+              transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+            }
+
+            #page-content .quick-link-card:hover {
+              transform: translateY(-2px);
+              border-color: #d26132;
+              background: #fffdfa;
+            }
+
+            #page-content .quick-link-title {
+              margin: 0 0 8px;
+              font-size: 18px;
+              font-weight: 700;
+            }
+
+            #page-content .quick-link-desc {
+              margin: 0;
+              color: #6e767a;
+              font-size: 14px;
+              line-height: 1.55;
+            }
+
+            @media (max-width: 1080px) {
+              #page-content .hero-inner,
+              #page-content .summary-grid,
+              #page-content .booking-details,
+              #page-content .quick-links {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+              }
+
+              #page-content .hero-inner {
+                align-items: stretch;
+              }
+
+              #page-content .booking-toolbar {
+                grid-template-columns: 1fr 1fr;
+              }
+            }
+
+            @media (max-width: 720px) {
+              #page-content .hero-inner,
+              #page-content .summary-grid,
+              #page-content .hero-metrics,
+              #page-content .booking-toolbar,
+              #page-content .booking-top,
+              #page-content .booking-details,
+              #page-content .quick-links {
+                grid-template-columns: 1fr;
+              }
+
+              #page-content .hero-title {
+                font-size: 31px;
+              }
+
+              #page-content .section-card,
+              #page-content .booking-card {
+                padding: 18px;
+              }
+
+              #page-content .section-head,
+              #page-content .booking-bottom {
+                align-items: flex-start;
+                flex-direction: column;
+              }
+
+              #page-content .status-stack {
+                justify-content: flex-start;
+              }
+
+              #page-content .booking-name {
+                font-size: 24px;
+              }
+
+              #page-content .booking-actions {
+                width: 100%;
+              }
+
+              #page-content .booking-actions .btn {
+                flex: 1 1 auto;
+              }
+            }
+          </style>
+
+          <div class="bookings-page">
+            <section class="hero-shell" aria-labelledby="booking-overview-title">
+              <div class="hero-inner">
+                <div>
+                  <div class="hero-kicker">My Bookings</div>
+                  <h2 class="hero-title" id="booking-overview-title">ติดตามทุกการจองทริปของคุณในที่เดียว</h2>
+                  <p class="hero-desc">
+                    ดูสถานะการชำระเงิน สถานะการอนุมัติ และเข้าถึงรายละเอียดแต่ละ booking ได้อย่างรวดเร็ว
+                    สำหรับทริปแนวผจญภัยที่คุณกำลังรอออกเดินทาง
+                  </p>
+                </div>
+
+                <div class="hero-metrics" aria-label="สรุปสถานะการจอง">
+                  <article class="metric-card">
+                    <p class="metric-label">Booking ทั้งหมด</p>
+                    <p class="metric-value">8</p>
+                    <p class="metric-sub">รวมทุกทริปที่เคยจองในปี 2026</p>
+                  </article>
+                  <article class="metric-card">
+                    <p class="metric-label">รอชำระ / ส่งหลักฐาน</p>
+                    <p class="metric-value">2</p>
+                    <p class="metric-sub">ยังต้องดำเนินการก่อนผู้จัดตรวจสอบ</p>
+                  </article>
+                  <article class="metric-card">
+                    <p class="metric-label">อนุมัติแล้ว</p>
+                    <p class="metric-value">4</p>
+                    <p class="metric-sub">พร้อมเตรียมตัวสำหรับวันเดินทาง</p>
+                  </article>
+                  <article class="metric-card">
+                    <p class="metric-label">ยอดชำระรวม</p>
+                    <p class="metric-value">฿41,700</p>
+                    <p class="metric-sub">รวม booking ที่ชำระแล้วทั้งหมด</p>
+                  </article>
+                </div>
+              </div>
+            </section>
+
+            <section class="summary-grid" aria-label="สรุปภาพรวมการจอง">
+              <article class="summary-card">
+                <p class="label">ทริปใกล้ออกเดินทางที่สุด</p>
+                <p class="value">12 มิ.ย.</p>
+                <p class="note">ทริปพิชิตดอยหลวงเชียงดาว 2 วัน 1 คืน</p>
+              </article>
+              <article class="summary-card">
+                <p class="label">รอการอนุมัติ</p>
+                <p class="value">1 รายการ</p>
+                <p class="note">ผู้จัดยังอยู่ระหว่างตรวจสอบข้อมูลและการชำระเงิน</p>
+              </article>
+              <article class="summary-card">
+                <p class="label">ชำระครบแล้ว</p>
+                <p class="value">5 รายการ</p>
+                <p class="note">สามารถเปิดดูรายละเอียด booking และแผนเดินทางได้</p>
+              </article>
+              <article class="summary-card">
+                <p class="label">ต้องอัปโหลดหลักฐาน</p>
+                <p class="value">1 รายการ</p>
+                <p class="note">กรุณาส่งสลิปโอนเพื่อให้ผู้จัดทัวร์ยืนยันรายการ</p>
+              </article>
+            </section>
+
+            <section class="section-card" aria-labelledby="booking-list-title">
+              <div class="section-head">
+                <div>
+                  <h2 class="section-title" id="booking-list-title">รายการ Booking</h2>
+                  <p class="section-subtitle">ค้นหาและกรองรายการจองของคุณตามชื่อทริป สถานะการชำระเงิน และสถานะอนุมัติ</p>
+                </div>
+              </div>
+
+              <div class="booking-toolbar">
+                <div class="field">
+                  <label for="searchBooking">ค้นหาชื่อทริป / รหัสการจอง</label>
+                  <input id="searchBooking" type="text" placeholder="เช่น BK-2026-0142 หรือ หลีเป๊ะ" />
+                </div>
+                <div class="field">
+                  <label for="paymentStatus">สถานะชำระเงิน</label>
+                  <select id="paymentStatus">
+                    <option>ทั้งหมด</option>
+                    <option>ชำระแล้ว</option>
+                    <option>รอชำระ</option>
+                    <option>รอตรวจสอบหลักฐาน</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="approveStatus">สถานะอนุมัติ</label>
+                  <select id="approveStatus">
+                    <option>ทั้งหมด</option>
+                    <option>อนุมัติแล้ว</option>
+                    <option>รออนุมัติ</option>
+                    <option>ไม่อนุมัติ</option>
+                  </select>
+                </div>
+                <div class="toolbar-action">
+                  <button class="btn btn-secondary" type="button">ล้างตัวกรอง</button>
+                </div>
+              </div>
+
+              <div class="bookings-grid">
+                <article class="booking-card">
+                  <div class="booking-top">
+                    <div>
+                      <div class="booking-code">Booking #BK-2026-0142</div>
+                      <h3 class="booking-name">พิชิตดอยหลวงเชียงดาว 2 วัน 1 คืน</h3>
+                      <p class="booking-meta">
+                        ผู้จัดทริป: Chiang Dao Trek Club<br />
+                        วันเดินทาง: 12 - 13 มิ.ย. 2026 · ผู้เดินทาง 2 คน
+                      </p>
+                    </div>
+                    <div class="status-stack" aria-label="สถานะการจอง">
+                      <span class="status-pill status-paid">ชำระแล้ว</span>
+                      <span class="status-pill status-approved">อนุมัติแล้ว</span>
+                    </div>
+                  </div>
+
+                  <div class="booking-details">
+                    <div class="detail-box">
+                      <p class="detail-label">ยอดรวมที่ชำระ</p>
+                      <p class="detail-value">฿8,400</p>
+                    </div>
+                    <div class="detail-box">
+                      <p class="detail-label">ชำระเมื่อ</p>
+                      <p class="detail-value">28 พ.ค. 2026</p>
+                    </div>
+                    <div class="detail-box">
+                      <p class="detail-label">วิธีชำระเงิน</p>
+                      <p class="detail-value">PromptPay QR</p>
+                    </div>
+                    <div class="detail-box">
+                      <p class="detail-label">สถานะล่าสุด</p>
+                      <p class="detail-value">ยืนยันที่นั่งเรียบร้อย</p>
+                    </div>
+                  </div>
+
+                  <div class="booking-bottom">
+                    <p class="booking-note">เอกสารเตรียมตัวและจุดนัดพบจะถูกส่งผ่านศูนย์การแจ้งเตือนก่อนเดินทาง 5 วัน</p>
+                    <div class="booking-actions">
+                      <a class="btn btn-secondary" href="./booking-detail-payment.html">ดูรายละเอียด</a>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="booking-card">
+                  <div class="booking-top">
+                    <div>
+                      <div class="booking-code">Booking #BK-2026-0131</div>
+                      <h3 class="booking-name">ดำน้ำหมู่เกาะหลีเป๊ะ Adventure Dive Camp</h3>
+                      <p class="booking-meta">
+                        ผู้จัดทริป: Andaman Blue Explorer<br />
+                        วันเดินทาง: 26 - 28 ก.ค. 2026 · ผู้เดินทาง 1 คน
+                      </p>
+                    </div>
+                    <div class="status-stack" aria-label="สถานะการจอง">
+                      <span class="status-pill status-pending">รออัปโหลดหลักฐานชำระ</span>
+                      <span class="status-pill status-review">รออนุมัติ</span>
+                    </div>
+                  </div>
+
+                  <div class="booking-details">
+                    <div class="detail-box">
+                      <p class="detail-label">ยอดที่ต้องชำระ</p>
+                      <p class="detail-value">฿12,900</p>
+                    </div>
+                    <div class="detail-box">
+                      <p class="detail-label">กำหนดชำระ</p>
+                      <p class="detail-value">31 พ.ค. 2026</p>
+                    </div>
+                    <div class="detail-box">
+                      <p class="detail-label">วิธีชำระเงิน</p>
+                      <p class="detail-value">โอนผ่านบัญชีธนาคาร</p>
+                    </div>
+                    <div class="detail-box">
+                      <p class="detail-label">เงินมัดจำ</p>
+                      <p class="detail-value">฿5,000</p>
+                    </div>
+                  </div>
+
+                  <div class="booking-bottom">
+                    <p class="booking-note">หลังอัปโหลดสลิปแล้ว ผู้จัดทริปจะตรวจสอบและอัปเดตสถานะภายใน 24 ชั่วโมง</p>
+                    <div class="booking-actions">
+                      <a class="btn btn-secondary" href="./booking-detail-payment.html">ดูรายละเอียด</a>
+                      <a class="btn btn-primary" href="./booking-detail-payment.html">อัปโหลดหลักฐานชำระ</a>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="booking-card">
+                  <div class="booking-top">
+                    <div>
+                      <div class="booking-code">Booking #BK-2026-0118</div>
+                      <h3 class="booking-name">เทรลรันเขาใหญ่ Sunrise 15K</h3>
+                      <p class="booking-meta">
+                        ผู้จัดทริป: Wild Route Thailand<br />
+                        วันเดินทาง: 9 ส.ค. 2026 · ผู้เดินทาง 1 คน
+                      </p>
+                    </div>
+                    <div class="status-stack" aria-label="สถานะการจอง">
+                      <span class="status-pill status-pending">รอตรวจสอบหลักฐาน</span>
+                      <span class="status-pill status-review">รออนุมัติ</span>
+                    </div>
+                  </div>
+
+                  <div class="booking-details">
+                    <div class="detail-box">
+                      <p class="detail-label">ยอดรวม</p>
+                      <p class="detail-value">฿2,150</p>
+                    </div>
+                    <div class="detail-box">
+                      <p class="detail-label">ส่งสลิปเมื่อ</p>
+                      <p class="detail-value">27 พ.ค. 2026</p>
+                    </div>
+                    <div class="detail-box">
+                      <p class="detail-label">วิธีชำระเงิน</p>
+                      <p class="detail-value">PromptPay QR</p>
+                    </div>
+                    <div class="detail-box">
+                      <p class="detail-label">หมายเหตุ</p>
+                      <p class="detail-value">รอยืนยันจากผู้จัด</p>
+                    </div>
+                  </div>
+
+                  <div class="booking-bottom">
+                    <p class="booking-note">หากสถานะยังไม่เปลี่ยนภายในเวลาที่กำหนด สามารถตรวจสอบอัปเดตได้จากศูนย์การแจ้งเตือน</p>
+                    <div class="booking-actions">
+                      <a class="btn btn-secondary" href="./booking-detail-payment.html">ดูรายละเอียด</a>
+                      <a class="btn btn-primary" href="./booking-detail-payment.html">อัปโหลดหลักฐานชำระ</a>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="booking-card">
+                  <div class="booking-top">
+                    <div>
+                      <div class="booking-code">Booking #BK-2026-0097</div>
+                      <h3 class="booking-name">ปีนหน้าผากระบี่ Rock Climbing Weekend</h3>
+                      <p class="booking-meta">
+                        ผู้จัดทริป: Limestone Vertical Co.<br />
+                        วันเดินทาง: 18 - 19 เม.ย. 2026 · ผู้เดินทาง 2 คน
+                      </p>
+                    </div>
+                    <div class="status-stack" aria-label="สถานะการจอง">
+                      <span class="status-pill status-paid">ชำระแล้ว</span>
+                      <span class="status-pill status-rejected">ไม่อนุมัติ</span>
+                    </div>
+                  </div>
+
+                  <div class="booking-details">
+                    <div class="detail-box">
+                      <p class="detail-label">ยอดที่คืนเงิน</p>
+                      <p class="detail-value">฿6,200</p>
+                    </div>
+                    <div class="detail-box">
+                      <p class="detail-label">วันที่แจ้งผล</p>
+                      <p class="detail-value">10 เม.ย. 2026</p>
+                    </div>
+                    <div class="detail-box">
+                      <p class="detail-label">สาเหตุ</p>
+                      <p class="detail-value">จำนวนผู้ร่วมทริปไม่ครบ</p>
+                    </div>
+                    <div class="detail-box">
+                      <p class="detail-label">สถานะเงินคืน</p>
+                      <p class="detail-value">คืนแล้วเรียบร้อย</p>
+                    </div>
+                  </div>
+
+                  <div class="booking-bottom">
+                    <p class="booking-note">ผู้จัดทริปยกเลิกเนื่องจากจำนวนผู้เข้าร่วมไม่ถึงขั้นต่ำ ระบบได้บันทึกการคืนเงินเรียบร้อยแล้ว</p>
+                    <div class="booking-actions">
+                      <a class="btn btn-secondary" href="./booking-detail-payment.html">ดูรายละเอียด</a>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <section class="section-card" aria-labelledby="quick-action-title">
+              <div class="section-head">
+                <div>
+                  <h2 class="section-title" id="quick-action-title">ทางลัดที่เกี่ยวข้อง</h2>
+                  <p class="section-subtitle">เข้าถึงหน้าที่ใช้บ่อยสำหรับการติดตาม booking และการชำระเงิน</p>
+                </div>
+              </div>
+
+              <div class="quick-links">
+                <a class="quick-link-card" href="./booking-detail-payment.html">
+                  <h3 class="quick-link-title">รายละเอียดการจองและชำระเงิน</h3>
+                  <p class="quick-link-desc">ดูรายการชำระเงิน PromptPay QR บัญชีธนาคาร และอัปโหลดสลิปในหน้าเดียว</p>
+                </a>
+                <a class="quick-link-card" href="./notification-center.html">
+                  <h3 class="quick-link-title">ศูนย์การแจ้งเตือน</h3>
+                  <p class="quick-link-desc">ติดตามการอนุมัติ booking การเตือนชำระเงิน และประกาศจากผู้จัดทัวร์</p>
+                </a>
+                <a class="quick-link-card" href="./member-dashboard.html">
+                  <h3 class="quick-link-title">กลับไปแดชบอร์ดสมาชิก</h3>
+                  <p class="quick-link-desc">ดูภาพรวมกิจกรรมล่าสุด ทริปที่กำลังจะมาถึง และสถานะสำคัญของบัญชีสมาชิก</p>
+                </a>
+              </div>
+            </section>
+          </div>
+        </main>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <h3 class="footer-brand-name">Tripder</h3>
+          <p class="footer-text">แพลตฟอร์มจัดการทริปท่องเที่ยวแนวผจญภัยสำหรับนักเดินทางและผู้จัดทัวร์ขนาดเล็ก</p>
+          <p class="footer-text">ติดต่อทีมงาน: support@tripder.co</p>
+          <p class="footer-text">เวลาทำการ: ทุกวัน 09:00 - 18:00 น.</p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">เมนูสมาชิก</h4>
+          <div class="footer-links">
+            <a class="footer-link" href="./member-dashboard.html">แดชบอร์ดสมาชิก</a>
+            <a class="footer-link" href="./profile-settings.html">ตั้งค่าโปรไฟล์</a>
+            <a class="footer-link" href="./my-bookings.html">การจองของฉัน</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">บริการและการติดตาม</h4>
+          <div class="footer-links">
+            <a class="footer-link" href="./booking-detail-payment.html">รายละเอียดการจองและชำระเงิน</a>
+            <a class="footer-link" href="./organizer-upgrade-request.html">คำขออัปเกรดเป็นผู้จัดทัวร์</a>
+            <a class="footer-link" href="./notification-center.html">ศูนย์การแจ้งเตือน</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./shared.js"></script>
+</body>
+</html>

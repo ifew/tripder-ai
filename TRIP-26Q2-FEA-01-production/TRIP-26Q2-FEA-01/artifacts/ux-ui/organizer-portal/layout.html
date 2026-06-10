@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tripder Organizer Portal</title>
+  <meta name="description" content="เทมเพลตร่วมสำหรับพื้นที่ผู้จัดทริปของ Tripder" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Arial:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./shared.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">T</div>
+          <div class="brand-text">
+            <h1 class="brand-name">Tripder Organizer Portal</h1>
+            <p class="brand-tagline">ศูนย์กลางจัดการทริป จองทริป และรับชำระเงินสำหรับผู้จัดทัวร์</p>
+          </div>
+        </div>
+
+        <nav class="header-nav" aria-label="เมนูหลักพื้นที่ผู้จัด">
+          <a href="./organizer-dashboard.html">แดชบอร์ด</a>
+          <a href="./trip-list.html">รายการทริป</a>
+          <a href="./trip-create-edit.html">สร้าง/แก้ไขทริป</a>
+          <a href="./booking-management.html">การจอง</a>
+          <a href="./bank-account-and-promptpay.html">บัญชีรับเงิน</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="app-frame">
+      <aside class="sidebar">
+        <div class="sidebar-head">
+          <p class="sidebar-label">Organizer Area</p>
+          <h2 class="sidebar-title">เมนูการทำงาน</h2>
+          <p class="sidebar-desc">เข้าถึงทุกหน้าที่ใช้จัดการทริป ต้นทุน การจอง และข้อมูลนักท่องเที่ยว</p>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="เมนูนำทางพื้นที่ผู้จัดทริป">
+          <a class="nav-link" href="./organizer-dashboard.html">
+            <span class="nav-link-title">Organizer Dashboard</span>
+            <span class="nav-link-desc">สรุปภาพรวมการขายและการจัดการทริป</span>
+          </a>
+          <a class="nav-link" href="./trip-list.html">
+            <span class="nav-link-title">Trip List</span>
+            <span class="nav-link-desc">แสดงรายการทริปที่ผู้จัดสร้าง</span>
+          </a>
+          <a class="nav-link" href="./trip-create-edit.html">
+            <span class="nav-link-title">Trip Create / Edit</span>
+            <span class="nav-link-desc">สร้างและแก้ไขข้อมูลทริป</span>
+          </a>
+          <a class="nav-link" href="./cost-and-price-management.html">
+            <span class="nav-link-title">Cost &amp; Price Management</span>
+            <span class="nav-link-desc">จัดการต้นทุน ราคา รายได้ กำไร</span>
+          </a>
+          <a class="nav-link" href="./booking-management.html">
+            <span class="nav-link-title">Booking Management</span>
+            <span class="nav-link-desc">จัดการ booking ของแต่ละทริป</span>
+          </a>
+          <a class="nav-link" href="./traveler-detail-remarks.html">
+            <span class="nav-link-title">Traveler Detail / Remarks</span>
+            <span class="nav-link-desc">ดูข้อมูลเชิงลึกของนักท่องเที่ยวและ remark ภายใน</span>
+          </a>
+          <a class="nav-link" href="./bank-account-and-promptpay.html">
+            <span class="nav-link-title">Bank Account &amp; PromptPay</span>
+            <span class="nav-link-desc">จัดการข้อมูลรับเงินของผู้จัด</span>
+          </a>
+        </nav>
+      </aside>
+
+      <section class="content-panel">
+        <div class="content-topbar">
+          <div class="content-heading">
+            <span class="content-eyebrow">Tripder • พื้นที่ผู้จัดทริป</span>
+            <h2 class="content-title">เทมเพลตโครงสร้างหน้าร่วม</h2>
+            <p class="content-subtitle">ส่วนหัว เมนูนำทาง และส่วนท้ายจะคงรูปแบบเดียวกันทุกหน้าในระบบนี้</p>
+          </div>
+          <div class="content-status">พร้อมใช้งานสำหรับทุกหน้าภายในระบบ</div>
+        </div>
+
+        <main id="page-content">
+          <div class="placeholder-wrap">
+            <div class="placeholder-card">
+              <h2>พื้นที่เนื้อหาของหน้า</h2>
+              <p>หน้านี้เป็นตำแหน่งกลางสำหรับวางเนื้อหาจริงของแต่ละฟังก์ชัน โดยคงส่วนหัว เมนู และส่วนท้ายให้สอดคล้องกันทั้งระบบ</p>
+            </div>
+          </div>
+        </main>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <h3>Tripder</h3>
+          <p>แพลตฟอร์มจัดการทริปผจญภัยสำหรับผู้จัดทัวร์ ไกด์ และผู้ประกอบการทัวร์ขนาดเล็ก</p>
+          <p>ออกแบบเพื่อให้การสร้างทริป รับจอง และติดตามการชำระเงินเป็นเรื่องง่ายในที่เดียว</p>
+        </div>
+
+        <div class="footer-meta">
+          <h4>ข้อมูลระบบ</h4>
+          <p>พื้นที่ระบบ: Organizer Portal</p>
+          <p>ผลิตภัณฑ์: TRIP</p>
+          <p>เวอร์ชัน: 0.0.1</p>
+        </div>
+
+        <div class="footer-contact">
+          <h4>ติดต่อ</h4>
+          <p>อีเมล: support@tripder.local</p>
+          <p>โทร: 02-000-0000</p>
+          <p>เวลาทำการ: จันทร์–ศุกร์ 09:00–18:00 น.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Tripder. ระบบสำหรับบริหารจัดการทริปและการจองของผู้จัดทัวร์
+      </div>
+    </footer>
+  </div>
+
+  <script src="./shared.js"></script>
+</body>
+</html>

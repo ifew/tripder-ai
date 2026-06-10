@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tripder Executive Deck</title>
+  <style>
+    *{ box-sizing:border-box; margin:0; padding:0; }
+    :root{
+      --c-primary:#d26132;
+      --c-bg-dark:#6e767a;
+      --c-bg-light:#ffffff;
+      --c-secondary:#ddc69a;
+      --c-muted:#6e767a;
+      --c-border:#b4bbbf;
+      --c-text:#000000;
+      --c-success:#2f855a;
+      --c-warn:#b7791f;
+      --c-danger:#c53030;
+      --font:"DB Heavent", Arial, Helvetica, sans-serif;
+      --nav-h:56px;
+    }
+    html,body{
+      width:100%;
+      height:100%;
+      font-family:var(--font);
+      background:var(--c-bg-light);
+      color:var(--c-text);
+      overflow:hidden;
+    }
+    body{ position:relative; }
+
+    .top-progress{
+      position:fixed;
+      top:0; left:0;
+      height:4px;
+      background:var(--c-primary);
+      width:0%;
+      z-index:110;
+      transition:width .35s ease;
+    }
+
+    .slide{
+      box-sizing:border-box;
+      height:100vh;
+      overflow-y:auto;
+      display:none;
+      flex-direction:column;
+      padding:48px 64px 96px;
+      background:var(--c-bg-light);
+      opacity:0;
+      animation:fadeIn .35s ease forwards;
+    }
+    @keyframes fadeIn{
+      from{ opacity:0; transform:translateY(6px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+
+    .slide.hero{
+      background:var(--c-bg-dark);
+      color:#fff;
+      justify-content:space-between;
+    }
+    .slide.section{
+      background:var(--c-primary);
+      color:#fff;
+      justify-content:center;
+    }
+    .slide.dark{
+      background:var(--c-bg-dark);
+      color:#fff;
+    }
+
+    .brand-geo{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      margin-bottom:28px;
+    }
+    .brand-geo span{
+      display:block;
+      height:6px;
+      border-radius:999px;
+    }
+    .brand-geo .g1{ width:84px; background:var(--c-primary); }
+    .brand-geo .g2{ width:66px; background:var(--c-secondary); }
+    .brand-geo .g3{ width:48px; background:#fff; opacity:.8; }
+
+    .kicker{
+      font-size:24px;
+      font-weight:600;
+      letter-spacing:.02em;
+      color:var(--c-secondary);
+      margin-bottom:18px;
+    }
+    h1{
+      font-size:78px;
+      line-height:1.08;
+      font-weight:700;
+      margin-bottom:16px;
+    }
+    h2{
+      font-size:44px;
+      line-height:1.2;
+      font-weight:600;
+    }
+    .hero-tagline{
+      font-size:29px;
+      line-height:1.6;
+      color:#f4eee7;
+      max-width:1200px;
+      margin-top:10px;
+    }
+    .section-title{
+      font-size:76px;
+      line-height:1.1;
+      font-weight:700;
+      margin-bottom:20px;
+    }
+    .section-sub{
+      font-size:30px;
+      line-height:1.6;
+      max-width:1200px;
+      color:rgba(255,255,255,.92);
+    }
+    .underline{
+      width:56px;
+      height:3px;
+      background:var(--c-primary);
+      margin:14px 0 30px;
+    }
+    .section .underline{ background:#fff; }
+
+    .badges{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px;
+      margin-top:28px;
+    }
+    .badge{
+      font-size:22px;
+      padding:10px 18px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.28);
+      color:#fff;
+      background:rgba(255,255,255,.08);
+    }
+
+    .content-title{
+      font-size:66px;
+      font-weight:700;
+      line-height:1.1;
+      color:var(--c-text);
+    }
+    .content-sub{
+      font-size:29px;
+      line-height:1.6;
+      color:var(--c-muted);
+      margin-top:10px;
+    }
+
+    .grid-2{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:24px;
+      margin-top:28px;
+    }
+    .grid-3{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:22px;
+      margin-top:28px;
+    }
+    .grid-4{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:20px;
+      margin-top:28px;
+    }
+
+    .card{
+      background:#fff;
+      border-radius:8px;
+      padding:24px;
+      box-shadow:0 2px 8px rgba(0,0,0,.08);
+      border-left:5px solid var(--c-primary);
+    }
+    .card h3{
+      font-size:34px;
+      line-height:1.25;
+      margin-bottom:14px;
+      font-weight:700;
+    }
+    .card p, .card li{
+      font-size:27px;
+      line-height:1.6;
+      color:#111;
+    }
+    .card ul{
+      padding-left:26px;
+    }
+    .light-note{
+      font-size:24px;
+      line-height:1.5;
+      color:var(--c-muted);
+    }
+
+    .pain-list, .op-list, .bullet-big{
+      margin-top:22px;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+    .item-row{
+      display:flex;
+      gap:16px;
+      align-items:flex-start;
+    }
+    .icon{
+      width:40px;
+      min-width:40px;
+      height:40px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:20px;
+      font-weight:700;
+      color:#fff;
+      margin-top:4px;
+    }
+    .danger{ background:var(--c-danger); }
+    .warn{ background:var(--c-warn); }
+    .success{ background:var(--c-success); }
+    .primary{ background:var(--c-primary); }
+
+    .item-row .text{
+      font-size:28px;
+      line-height:1.55;
+    }
+
+    .accent-box{
+      margin-top:26px;
+      background:var(--c-primary);
+      color:#fff;
+      padding:20px 24px;
+      border-radius:10px;
+      font-size:29px;
+      line-height:1.5;
+      font-weight:600;
+    }
+
+    .metric-card{
+      background:#fff;
+      border-radius:8px;
+      padding:26px 24px;
+      box-shadow:0 2px 8px rgba(0,0,0,.08);
+      border-top:5px solid var(--c-primary);
+      min-height:270px;
+    }
+    .metric-num{
+      font-size:84px;
+      line-height:1;
+      color:var(--c-primary);
+      font-weight:800;
+      margin-bottom:14px;
+    }
+    .metric-title{
+      font-size:30px;
+      font-weight:700;
+      margin-bottom:8px;
+    }
+    .metric-desc{
+      font-size:27px;
+      line-height:1.55;
+      color:#111;
+    }
+
+    .persona-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:24px;
+      margin-top:28px;
+    }
+    .persona-card{
+      background:#fff;
+      border-radius:8px;
+      padding:24px;
+      box-shadow:0 2px 8px rgba(0,0,0,.08);
+      border-left:5px solid var(--c-primary);
+      min-height:330px;
+    }
+    .persona-top{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      margin-bottom:12px;
+    }
+    .persona-emoji{ font-size:40px; }
+    .persona-role{
+      font-size:36px;
+      font-weight:700;
+      line-height:1.2;
+    }
+    .persona-block{
+      margin-top:10px;
+    }
+    .persona-label{
+      font-size:22px;
+      color:var(--c-muted);
+      margin-bottom:4px;
+      font-weight:600;
+    }
+    .persona-text{
+      font-size:27px;
+      line-height:1.5;
+    }
+    .freq-badge{
+      display:inline-block;
+      margin-top:14px;
+      font-size:21px;
+      padding:8px 14px;
+      border-radius:999px;
+      background:var(--c-secondary);
+      color:#000;
+      font-weight:700;
+    }
+
+    .journey-wrap{
+      margin-top:28px;
+      display:flex;
+      flex-direction:column;
+      gap:28px;
+    }
+    .journey-row{
+      display:grid;
+      grid-template-columns:160px 1fr;
+      gap:20px;
+      align-items:center;
+    }
+    .journey-role{
+      font-size:30px;
+      font-weight:700;
+      color:var(--c-primary);
+      line-height:1.3;
+    }
+    .steps{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .step{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      background:#fff;
+      border:1px solid var(--c-border);
+      border-radius:999px;
+      padding:12px 18px 12px 12px;
+      min-height:64px;
+    }
+    .step.highlight{
+      border-color:var(--c-secondary);
+      box-shadow:0 0 0 4px rgba(221,198,154,.45);
+      background:#fffaf1;
+    }
+    .step-label{
+      font-size:26px;
+      line-height:1.35;
+      white-space:normal;
+    }
+    .step-line{
+      height:2px;
+      width:28px;
+      background:var(--c-border);
+      flex:0 0 28px;
+    }
+    .num-circle{
+      border-radius:50%;
+      background:var(--c-primary);
+      color:#fff;
+      font-size:20px;
+      width:40px;
+      height:40px;
+      line-height:40px;
+      text-align:center;
+      font-weight:700;
+      flex:0 0 40px;
+    }
+
+    .condition-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:22px;
+      margin-top:28px;
+    }
+    .condition-card{
+      border:1px solid rgba(255,255,255,.28);
+      border-left:5px solid rgba(255,255,255,.88);
+      border-radius:10px;
+      padding:22px;
+      background:rgba(255,255,255,.08);
+    }
+    .condition-card.authority{
+      border-left:5px solid var(--c-secondary);
+      box-shadow:inset 0 0 0 1px rgba(221,198,154,.45);
+    }
+    .condition-card h3{
+      font-size:29px;
+      line-height:1.3;
+      color:#fff;
+      margin-bottom:10px;
+      font-weight:700;
+    }
+    .condition-card p{
+      font-size:24px;
+      line-height:1.55;
+      color:rgba(255,255,255,.92);
+    }
+
+    .impact-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px;
+      margin-top:28px;
+    }
+    .impact-cell{
+      background:#fff;
+      border:1px solid var(--c-border);
+      border-radius:10px;
+      padding:20px;
+      box-shadow:0 2px 8px rgba(0,0,0,.06);
+    }
+    .impact-head{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      align-items:flex-start;
+      margin-bottom:10px;
+    }
+    .impact-name{
+      font-size:28px;
+      line-height:1.35;
+      font-weight:700;
+    }
+    .impact-desc{
+      font-size:24px;
+      line-height:1.5;
+      color:#222;
+    }
+    .mini-badge{
+      font-size:21px;
+      border-radius:999px;
+      padding:7px 12px;
+      font-weight:700;
+      white-space:nowrap;
+    }
+    .b-primary{ background:var(--c-primary); color:#fff; }
+    .b-secondary{ background:var(--c-secondary); color:#000; }
+    .b-muted{ background:#e9ecef; color:#333; }
+
+    .risk-strip{
+      margin-top:26px;
+      display:grid;
+      grid-template-columns:1fr;
+      gap:14px;
+    }
+    .risk-row{
+      display:grid;
+      grid-template-columns:150px 1.1fr 1.4fr;
+      gap:18px;
+      align-items:start;
+      background:#fff;
+      border:1px solid var(--c-border);
+      border-radius:10px;
+      padding:18px 20px;
+    }
+    .sev{
+      font-size:24px;
+      font-weight:700;
+    }
+    .risk-title{
+      font-size:27px;
+      font-weight:700;
+      line-height:1.45;
+    }
+    .risk-mit{
+      font-size:24px;
+      line-height:1.5;
+      color:#222;
+    }
+
+    .timeline{
+      margin-top:26px;
+      position:relative;
+      padding:26px 0 10px;
+    }
+    .timeline-line{
+      position:absolute;
+      left:4%;
+      right:4%;
+      top:46px;
+      height:4px;
+      background:rgba(255,255,255,.22);
+    }
+    .timeline-line::after{
+      content:"";
+      position:absolute;
+      left:0; top:0; bottom:0;
+      width:100%;
+      background:var(--c-primary);
+    }
+    .timeline-nodes{
+      display:grid;
+      grid-template-columns:repeat(6,1fr);
+      gap:10px;
+      position:relative;
+    }
+    .node{
+      text-align:center;
+      color:#fff;
+      padding:0 6px;
+    }
+    .node .period{
+      font-size:22px;
+      color:#e8e8e8;
+      min-height:56px;
+      line-height:1.4;
+      margin-bottom:10px;
+    }
+    .node .dot{
+      width:22px; height:22px;
+      border-radius:50%;
+      background:var(--c-primary);
+      margin:0 auto 14px;
+      border:4px solid rgba(255,255,255,.18);
+      position:relative;
+      z-index:2;
+    }
+    .node .label{
+      font-size:27px;
+      line-height:1.45;
+      font-weight:700;
+    }
+
+    .divider{
+      margin:28px 0 20px;
+      height:1px;
+      background:rgba(255,255,255,.18);
+    }
+
+    .team-chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px;
+      margin-top:16px;
+    }
+    .team-chip{
+      border:1px solid rgba(255,255,255,.28);
+      border-radius:999px;
+      padding:10px 16px;
+      font-size:22px;
+      color:#fff;
+      background:rgba(255,255,255,.06);
+    }
+    .big-est{
+      margin-top:16px;
+      font-size:40px;
+      line-height:1.3;
+      color:var(--c-secondary);
+      font-weight:700;
+    }
+
+    .nav{
+      position:fixed;
+      left:0; right:0; bottom:0;
+      height:56px;
+      z-index:100;
+      background:var(--c-bg-light);
+      box-shadow:0 -2px 10px rgba(0,0,0,.06);
+      border-top:1px solid var(--c-border);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:18px;
+      padding:0 18px;
+    }
+    .nav-btn{
+      border:none;
+      background:transparent;
+      font-size:24px;
+      color:var(--c-text);
+      cursor:pointer;
+      width:36px; height:36px;
+      border-radius:50%;
+    }
+    .nav-btn:hover{ background:#f3f4f6; }
+    .nav-dots{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:center;
+      max-width:70vw;
+    }
+    .nav-dot{
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background:var(--c-border);
+      cursor:pointer;
+      transition:all .25s ease;
+    }
+    .nav-dot.active{
+      width:14px;
+      height:14px;
+      background:var(--c-primary);
+    }
+    .nav-counter{
+      font-size:21px;
+      color:var(--c-muted);
+      min-width:72px;
+      text-align:right;
+      font-weight:700;
+    }
+
+    @media print{
+      .slide{ display:flex !important; page-break-after:always; height:auto; opacity:1 !important; }
+      .nav, .top-progress{ display:none !important; }
+      body{ overflow:visible; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-progress"></div>
+
+  <div class="slide hero">
+    <div>
+      <div class="brand-geo">
+        <span class="g1"></span>
+        <span class="g2"></span>
+        <span class="g3"></span>
+      </div>
+      <div class="kicker">โครงการฟีเจอร์ใหม่เพื่อขยายธุรกิจท่องเที่ยวผจญภัย</div>
+      <h1>Tripder</h1>
+      <div class="hero-tagline">
+        แพลตฟอร์มกลางที่ทำให้ผู้จัดทัวร์และนักท่องเที่ยวสามารถค้นหา สร้าง จอง ชำระเงิน และติดตามสถานะทริปผจญภัยได้ครบในระบบเดียว
+      </div>
+    </div>
+    <div class="badges">
+      <div class="badge">Change ID: TRIP-26Q2-FEA-01</div>
+      <div class="badge">Product: TRIP</div>
+      <div class="badge">Period: 26Q2</div>
+      <div class="badge">Priority: High</div>
+      <div class="badge">วันที่จัดทำ: 30 พ.ค. 2026</div>
+    </div>
+  </div>
+
+  <div class="slide section">
+    <div class="section-title">ปัญหาปัจจุบัน</div>
+    <div class="underline"></div>
+    <div class="bullet-big">
+      <div class="item-row"><div class="text">การจัดทริปยังใช้ Facebook Event, comment, post และ discussion เป็นช่องทางหลัก ทำให้ข้อมูลกระจัดกระจายและค้นหาทริปยาก</div></div>
+      <div class="item-row"><div class="text">นักท่องเที่ยวไม่สามารถจองทริปในระบบได้ ต้องคุยนอกระบบและติดตามสถานะเอง</div></div>
+      <div class="item-row"><div class="text">ไม่มีระบบชำระเงินและติดตามการจ่ายเงินอย่างเป็นทางการ ผู้จัดต้องเช็กสลิปและอัปเดตสถานะด้วยตนเอง</div></div>
+      <div class="item-row"><div class="text">ผู้จัดทัวร์ไม่สามารถเก็บข้อมูลนักท่องเที่ยวหรือบันทึก remark ได้อย่างเป็นระบบ ต้องคอยอ่านตาม comment และโพสต์</div></div>
+      <div class="item-row"><div class="text">ยังไม่มีฐานข้อมูลธุรกิจที่พร้อมต่อยอดไปสู่รายได้จาก service fee 3% และการรวมทริปจากผู้จัดทั่วโลกในอนาคต</div></div>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="content-title">ปัญหาและโอกาสที่เราแก้ได้</div>
+    <div class="underline"></div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>สิ่งที่เกิดขึ้นวันนี้</h3>
+        <div class="pain-list">
+          <div class="item-row"><div class="icon danger">!</div><div class="text">หาทริปยาก เพราะข้อมูลอยู่ตามโพสต์และคอมเมนต์หลายจุด</div></div>
+          <div class="item-row"><div class="icon warn">!</div><div class="text">การจองไม่เป็นทางการ ทำให้ปิดการขายได้ยาก</div></div>
+          <div class="item-row"><div class="icon warn">!</div><div class="text">การชำระเงินไม่ชัดเจน เสี่ยงตกหล่นและตอบลูกค้าล่าช้า</div></div>
+          <div class="item-row"><div class="icon danger">!</div><div class="text">ข้อมูลผู้เดินทางสำคัญ เช่น โรคประจำตัว หรือเบอร์ฉุกเฉิน ถูกเก็บแบบไม่เป็นระบบ</div></div>
+          <div class="item-row"><div class="icon danger">!</div><div class="text">ผู้จัดขยายจำนวนทริปและบริหารหลายทริปพร้อมกันได้ยาก</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>โอกาส / สิ่งที่เราจะเปลี่ยน</h3>
+        <div class="op-list">
+          <div class="item-row"><div class="icon success">✓</div><div class="text">มีหน้าเว็บไซต์กลางให้ค้นหาและดูรายละเอียดทริปได้ด้วยตัวกรองหลักที่ธุรกิจต้องใช้จริง</div></div>
+          <div class="item-row"><div class="icon success">✓</div><div class="text">นักท่องเที่ยวจองทริปได้ครบ flow พร้อมติดตามสถานะการจองในระบบ</div></div>
+          <div class="item-row"><div class="icon success">✓</div><div class="text">ผู้จัดมีเครื่องมือรับชำระเงินผ่าน PromptPay QR และโอนบัญชี พร้อมบันทึกสถานะการจ่ายเงิน</div></div>
+          <div class="item-row"><div class="icon success">✓</div><div class="text">เก็บข้อมูลนักท่องเที่ยว รายละเอียดสุขภาพ และหมายเหตุภายในได้อย่างเป็นระบบ</div></div>
+          <div class="item-row"><div class="icon success">✓</div><div class="text">สร้างฐานข้อมูลทริป ผู้จัด และการจอง เพื่อรองรับการเติบโตและรายได้ในอนาคต</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="accent-box">นี่คือเหตุผลที่เราต้องดำเนินการ: หากยังปล่อยให้การขายทริปอยู่บน social workflow แบบเดิม ธุรกิจจะเสียทั้งโอกาสการจอง ความน่าเชื่อถือ และศักยภาพในการขยายตลาด</div>
+  </div>
+
+  <div class="slide section">
+    <div class="section-title">วัตถุประสงค์หลัก</div>
+    <div class="underline"></div>
+    <div class="section-sub">
+      ระบบนี้ถูกออกแบบเพื่อเป็นแพลตฟอร์มจัดการทริปท่องเที่ยวแนวผจญภัยสำหรับผู้จัดทริป ไกด์ และบริษัททัวร์ขนาดเล็ก
+    </div>
+    <div class="bullet-big" style="margin-top:28px;">
+      <div class="item-row"><div class="text">รองรับกิจกรรมหลัก เช่น เดินป่า ปีนเขา ดำน้ำ ปีนหน้าผา วิ่ง วิ่งเทรล และไตรกีฬา</div></div>
+      <div class="item-row"><div class="text">ทำให้ผู้จัดทัวร์สามารถสร้างทริป เปิดขาย จัดการต้นทุน ราคา การจอง และสถานะการชำระเงินได้จากระบบเดียว</div></div>
+      <div class="item-row"><div class="text">ทำให้นักท่องเที่ยวสามารถค้นหา ดูรายละเอียด จอง และชำระเงินได้ครบกระบวนการบนเว็บไซต์</div></div>
+      <div class="item-row"><div class="text">วางรากฐานข้อมูลและกระบวนการธุรกิจเพื่อรองรับรายได้จาก service fee 3% ในอนาคต แม้เฟสแรกยังไม่เรียกเก็บจริง</div></div>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="content-title">Business Value & Expected Benefits</div>
+    <div class="underline"></div>
+    <div class="grid-4">
+      <div class="metric-card">
+        <div class="metric-num">3%</div>
+        <div class="metric-title">โอกาสสร้างรายได้ในอนาคต</div>
+        <div class="metric-desc">เตรียมโครงสร้างธุรกิจเพื่อรองรับการเก็บ service fee 3% ต่อการจองต่อคนเมื่อพร้อมเชิงพาณิชย์</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">1</div>
+        <div class="metric-title">ศูนย์กลางเดียวของการทำงาน</div>
+        <div class="metric-desc">รวมการค้นหา จอง ชำระเงิน ติดตามสถานะ ต้นทุน ราคา และข้อมูลผู้เดินทางไว้ในที่เดียว</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">24 ชม.</div>
+        <div class="metric-title">เป้าหมายการตอบสนองที่เร็วขึ้น</div>
+        <div class="metric-desc">ตั้งเป้าลดเวลาจากการส่งหลักฐานชำระเงินถึงผู้จัดอัปเดตสถานะ จาก baseline 4 วัน เหลือไม่เกิน 24 ชั่วโมงสำหรับ 80% ของรายการ</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">ทั่วโลก</div>
+        <div class="metric-title">ขยายฐานผู้จัดและทริป</div>
+        <div class="metric-desc">ต่อยอดสู่การเป็นแหล่งรวมคนจัดทัวร์และทริปผจญภัยจากหลายพื้นที่ เพื่อเพิ่มทั้ง supply และ demand ในระบบ</div>
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="metric-card">
+        <div class="metric-num">≥ 30</div>
+        <div class="metric-title">ทริปเปิดขายใน 90 วัน</div>
+        <div class="metric-desc">เป้าหมายเพื่อให้ตลาดเริ่มมีความน่าสนใจและเพียงพอสำหรับการค้นหาและเปรียบเทียบของนักท่องเที่ยว</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">≥ 50</div>
+        <div class="metric-title">Booking ภายใน 90 วัน</div>
+        <div class="metric-desc">ชี้วัดว่าระบบไม่ได้เป็นเพียงหน้าแสดงข้อมูล แต่สามารถปิดการจองได้จริง</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">≥ 80%</div>
+        <div class="metric-title">อัตราสมัครสำเร็จ</div>
+        <div class="metric-desc">ยกระดับการเริ่มต้นใช้งานจาก baseline 50% ไปสู่ประสบการณ์สมัครที่ลื่นไหลและพร้อมใช้งานธุรกิจ</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide section">
+    <div class="section-title">ผู้ใช้งานระบบ</div>
+    <div class="underline"></div>
+    <div class="section-sub">
+      โครงการนี้มีผู้ใช้งานหลัก 4 กลุ่มที่ทำงานเชื่อมกันตลอดวงจรธุรกิจ ได้แก่ นักท่องเที่ยว ผู้จัดทัวร์ บริษัททัวร์ขนาดเล็ก และผู้ดูแลระบบ
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="content-title">ภาพรวม Personas และความต้องการหลัก</div>
+    <div class="underline"></div>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <div class="persona-top"><div class="persona-emoji">🧗</div><div class="persona-role">นักท่องเที่ยวสายผจญภัย</div></div>
+        <div class="persona-block"><div class="persona-label">สิ่งที่ต้องการทำให้สำเร็จ</div><div class="persona-text">ค้นหาทริปที่เหมาะกับความสนใจ ดูรายละเอียดครบ จองได้ง่าย และมั่นใจสถานะการชำระเงิน</div></div>
+        <div class="persona-block"><div class="persona-label">Pain ปัจจุบัน</div><div class="persona-text">หาทริปยาก ไม่มีระบบจองที่ชัดเจน และไม่แน่ใจว่าผู้จัดได้รับเงินหรืออนุมัติแล้วหรือไม่</div></div>
+        <div class="freq-badge">ความถี่ใช้งาน: เป็นช่วงตามการวางแผนทริป</div>
+      </div>
+      <div class="persona-card">
+        <div class="persona-top"><div class="persona-emoji">🧭</div><div class="persona-role">ผู้จัดทัวร์ / ไกด์</div></div>
+        <div class="persona-block"><div class="persona-label">สิ่งที่ต้องการทำให้สำเร็จ</div><div class="persona-text">สร้างทริป กำหนดแพ็กเกจ ราคา จำนวนรับ ต้นทุน บัญชีรับเงิน และบริหาร booking ได้เป็นระบบ</div></div>
+        <div class="persona-block"><div class="persona-label">Pain ปัจจุบัน</div><div class="persona-text">ต้องตอบลูกค้าผ่านโพสต์ แชต และเช็กสลิปเอง ทำให้ข้อมูลกระจัดกระจายและเสียเวลามาก</div></div>
+        <div class="freq-badge">ความถี่ใช้งาน: ต่อเนื่องทุกครั้งที่เปิดขายทริป</div>
+      </div>
+      <div class="persona-card">
+        <div class="persona-top"><div class="persona-emoji">🏕️</div><div class="persona-role">บริษัททัวร์ขนาดเล็ก</div></div>
+        <div class="persona-block"><div class="persona-label">สิ่งที่ต้องการทำให้สำเร็จ</div><div class="persona-text">บริหารหลายทริปพร้อมกัน มองเห็นต้นทุน รายได้ กำไร และข้อมูลลูกค้าในมุมธุรกิจ</div></div>
+        <div class="persona-block"><div class="persona-label">Pain ปัจจุบัน</div><div class="persona-text">ไม่มีระบบรวมศูนย์สำหรับการขายและปฏิบัติการ ทำให้ขยายจำนวนทริปได้จำกัด</div></div>
+        <div class="freq-badge">ความถี่ใช้งาน: ประจำทุกวันในการดำเนินงาน</div>
+      </div>
+      <div class="persona-card">
+        <div class="persona-top"><div class="persona-emoji">🛡️</div><div class="persona-role">Admin ผู้ดูแลระบบ</div></div>
+        <div class="persona-block"><div class="persona-label">สิ่งที่ต้องการทำให้สำเร็จ</div><div class="persona-text">ตรวจเอกสาร อนุมัติผู้จัด กำกับดูแลเนื้อหา และมองเห็นประเด็นปฏิบัติการที่ต้องจัดการ</div></div>
+        <div class="persona-block"><div class="persona-label">Pain ปัจจุบัน</div><div class="persona-text">ยังไม่มี workflow กลางในการตรวจสอบและกำกับผู้จัดหรือจัดการรายงานปัญหา</div></div>
+        <div class="freq-badge">ความถี่ใช้งาน: สม่ำเสมอตามคำขอและเหตุการณ์สำคัญ</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide section">
+    <div class="section-title">กระบวนการทำงาน</div>
+    <div class="underline"></div>
+    <div class="section-sub">
+      มี 3 บทบาทหลักที่โต้ตอบกันโดยตรงในระบบ ได้แก่ นักท่องเที่ยว ผู้จัดทัวร์ และผู้ดูแลระบบ โดยแต่ละบทบาทมี journey ที่ชัดเจนและเชื่อมถึงกัน
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="content-title">Journey ฝั่งนักท่องเที่ยว</div>
+    <div class="underline"></div>
+    <div class="journey-wrap">
+      <div class="journey-row">
+        <div class="journey-role">ค้นหาและตัดสินใจ</div>
+        <div class="steps">
+          <div class="step"><div class="num-circle">1</div><div class="step-label">เข้าหน้าเว็บค้นหาทริป</div></div>
+          <div class="step-line"></div>
+          <div class="step"><div class="num-circle">2</div><div class="step-label">กรองตามประเภทกิจกรรม สถานที่ และวันที่เดินทาง</div></div>
+          <div class="step-line"></div>
+          <div class="step highlight"><div class="num-circle">3</div><div class="step-label">ดูรายละเอียดทริปและแพ็กเกจอย่างครบถ้วน</div></div>
+        </div>
+      </div>
+      <div class="journey-row">
+        <div class="journey-role">เริ่มจอง</div>
+        <div class="steps">
+          <div class="step"><div class="num-circle">4</div><div class="step-label">สมัครหรือเข้าสู่ระบบ</div></div>
+          <div class="step-line"></div>
+          <div class="step"><div class="num-circle">5</div><div class="step-label">กรอกข้อมูลส่วนตัว เบอร์ฉุกเฉิน โรคประจำตัว และข้อมูลเพิ่มเติมตามที่ทริปกำหนด</div></div>
+          <div class="step-line"></div>
+          <div class="step"><div class="num-circle">6</div><div class="step-label">ยอมรับ PDPA เงื่อนไขความเสี่ยง และนโยบายยกเลิก/คืนเงิน</div></div>
+        </div>
+      </div>
+      <div class="journey-row">
+        <div class="journey-role">ชำระและติดตามผล</div>
+        <div class="steps">
+          <div class="step highlight"><div class="num-circle">7</div><div class="step-label">รับข้อมูลบัญชีธนาคารหรือ PromptPay QR</div></div>
+          <div class="step-line"></div>
+          <div class="step"><div class="num-circle">8</div><div class="step-label">ชำระเต็มจำนวนและอัปโหลดหลักฐาน</div></div>
+          <div class="step-line"></div>
+          <div class="step"><div class="num-circle">9</div><div class="step-label">ติดตามสถานะชำระเงินและผลอนุมัติ booking</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="accent-box">จุดที่เปลี่ยนมากที่สุด: นักท่องเที่ยวไม่ต้องพึ่งคอมเมนต์หรือแชตเพื่อปิดการจองอีกต่อไป แต่สามารถทำทุกอย่างผ่าน workflow ที่ติดตามได้จริง</div>
+  </div>
+
+  <div class="slide">
+    <div class="content-title">Journey ฝั่งผู้จัดทัวร์และผู้ดูแลระบบ</div>
+    <div class="underline"></div>
+    <div class="journey-wrap">
+      <div class="journey-row">
+        <div class="journey-role">ผู้จัดทัวร์</div>
+        <div class="steps">
+          <div class="step"><div class="num-circle">1</div><div class="step-label">สมัครสมาชิกในบทบาทนักท่องเที่ยวก่อน</div></div>
+          <div class="step-line"></div>
+          <div class="step highlight"><div class="num-circle">2</div><div class="step-label">ส่งคำขออัปเกรดเป็นผู้จัดพร้อมเอกสาร</div></div>
+          <div class="step-line"></div>
+          <div class="step"><div class="num-circle">3</div><div class="step-label">เมื่ออนุมัติแล้ว สร้างทริป แพ็กเกจ ต้นทุน และบัญชีรับเงิน</div></div>
+          <div class="step-line"></div>
+          <div class="step"><div class="num-circle">4</div><div class="step-label">เปิดขาย แชร์ลิงก์ และรับ booking</div></div>
+          <div class="step-line"></div>
+          <div class="step highlight"><div class="num-circle">5</div><div class="step-label">ตรวจหลักฐานชำระเงินและอัปเดตสถานะ</div></div>
+          <div class="step-line"></div>
+          <div class="step"><div class="num-circle">6</div><div class="step-label">ระบบอนุมัติอัตโนมัติเมื่อเงื่อนไขครบ</div></div>
+        </div>
+      </div>
+      <div class="journey-row">
+        <div class="journey-role">Admin</div>
+        <div class="steps">
+          <div class="step"><div class="num-circle">1</div><div class="step-label">รับแจ้งคำขออัปเกรดผู้จัดใหม่</div></div>
+          <div class="step-line"></div>
+          <div class="step highlight"><div class="num-circle">2</div><div class="step-label">ตรวจเอกสาร บัตรประชาชน ใบอนุญาต และสมุดบัญชี</div></div>
+          <div class="step-line"></div>
+          <div class="step"><div class="num-circle">3</div><div class="step-label">อนุมัติหรือปฏิเสธคำขอ</div></div>
+          <div class="step-line"></div>
+          <div class="step"><div class="num-circle">4</div><div class="step-label">ติดตามรายงานปัญหาและดูแลคุณภาพการใช้งานระบบ</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="light-note" style="margin-top:24px;">หมายเหตุสำคัญ: แม้ระบบจะช่วยให้ booking อนุมัติอัตโนมัติเมื่อเงื่อนไขครบ แต่ในเฟสแรกการตรวจสอบหลักฐานการชำระเงินยังเป็นงาน manual ของผู้จัดทัวร์</div>
+  </div>
+
+  <div class="slide section">
+    <div class="section-title">เงื่อนไขทางธุรกิจ</div>
+    <div class="underline"></div>
+    <div class="condition-grid">
+      <div class="condition-card authority">
+        <h3>บทบาทผู้ใช้และสิทธิ์การใช้งาน</h3>
+        <p>ผู้ใช้ทุกคนเริ่มจากนักท่องเที่ยวก่อน และต้องยื่นคำขออัปเกรดเพื่อเป็นผู้จัดทัวร์ในบัญชีเดียวกัน</p>
+      </div>
+      <div class="condition-card authority">
+        <h3>การอนุมัติผู้จัดทัวร์</h3>
+        <p>ผู้จัดจะใช้งานฝั่งสร้างและเปิดขายทริปได้ต่อเมื่อ admin อนุมัติแล้วเท่านั้น โดยใช้บัตรประชาชน ใบอนุญาต และสมุดบัญชีเป็นเอกสารขั้นต่ำ</p>
+      </div>
+      <div class="condition-card">
+        <h3>รูปแบบทริปและแพ็กเกจ</h3>
+        <p>1 ทริปรองรับ 1 วันเดินทาง และสามารถมีหลายแพ็กเกจได้ โดยแพ็กเกจต่างกันอย่างน้อยด้านราคาและสิ่งที่รวม/ไม่รวม</p>
+      </div>
+      <div class="condition-card">
+        <h3>จำนวนที่นั่ง</h3>
+        <p>จำกัดจำนวนรวมทั้งทริป ไม่แยกตามแพ็กเกจ และจะไม่กันที่นั่งจนกว่าผู้จัดจะยืนยันว่าชำระเงินแล้ว</p>
+      </div>
+      <div class="condition-card">
+        <h3>การจอง</h3>
+        <p>1 booking จองได้เฉพาะตัวเอง 1 คน ต้องกรอกข้อมูลขั้นต่ำและข้อมูลเพิ่มเติมตามที่ผู้จัดกำหนดรายทริป</p>
+      </div>
+      <div class="condition-card">
+        <h3>การชำระเงิน</h3>
+        <p>เฟสแรกชำระเต็มจำนวนเท่านั้น รองรับ PromptPay QR และโอนบัญชีธนาคาร โดยผู้จัดตรวจสอบหลักฐานเองทั้งหมด</p>
+      </div>
+      <div class="condition-card">
+        <h3>กติกาอนุมัติ booking</h3>
+        <p>ระบบอนุมัติอัตโนมัติเมื่อมีที่ว่าง ผู้จัดยืนยันชำระเงินแล้ว ข้อมูลครบ และผ่านเกณฑ์อายุหรือข้อจำกัดของทริป</p>
+      </div>
+      <div class="condition-card">
+        <h3>นโยบายและการคุ้มครองข้อมูล</h3>
+        <p>ต้องมี PDPA การยอมรับความเสี่ยงกิจกรรม การเก็บข้อมูลสุขภาพ อายุขั้นต่ำ 20 ปีบริบูรณ์ และนโยบายยกเลิก/คืนเงิน</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="content-title">Impact Summary</div>
+    <div class="underline"></div>
+    <div class="impact-grid">
+      <div class="impact-cell">
+        <div class="impact-head"><div class="impact-name">TRIP Public Website</div><div class="mini-badge b-primary">โดยตรง</div></div>
+        <div class="impact-desc">เพิ่มหน้า browse/search trip, trip detail, login/register เพื่อรองรับการหาทริปและเริ่มต้นการจอง</div>
+      </div>
+      <div class="impact-cell">
+        <div class="impact-head"><div class="impact-name">TRIP Member Portal</div><div class="mini-badge b-primary">โดยตรง</div></div>
+        <div class="impact-desc">เพิ่ม profile, my bookings, notification center และคำขออัปเกรดเป็นผู้จัดทัวร์</div>
+      </div>
+      <div class="impact-cell">
+        <div class="impact-head"><div class="impact-name">TRIP Organizer Portal</div><div class="mini-badge b-primary">โดยตรง</div></div>
+        <div class="impact-desc">เพิ่มเครื่องมือสร้างทริป จัดการต้นทุน ราคา booking บัญชีธนาคาร และ PromptPay</div>
+      </div>
+      <div class="impact-cell">
+        <div class="impact-head"><div class="impact-name">TRIP Admin Console</div><div class="mini-badge b-primary">โดยตรง</div></div>
+        <div class="impact-desc">เพิ่มคิวงานอนุมัติผู้จัด ตรวจเอกสาร และรองรับการกำกับดูแลเนื้อหาและเหตุการณ์สำคัญ</div>
+      </div>
+      <div class="impact-cell">
+        <div class="impact-head"><div class="impact-name">Business Process</div><div class="mini-badge b-secondary">โดยอ้อม</div></div>
+        <div class="impact-desc">เปลี่ยนจากการทำงานบน Facebook และแชต ไปเป็น workflow กลางที่ติดตามสถานะได้ทุกขั้นตอน</div>
+      </div>
+      <div class="impact-cell">
+        <div class="impact-head"><div class="impact-name">ข้อมูลและความปลอดภัย</div><div class="mini-badge b-muted">เฝ้าระวัง</div></div>
+        <div class="impact-desc">มีข้อมูลอ่อนไหวเพิ่มขึ้น เช่น สุขภาพ เลขบัตรประชาชน เอกสารยืนยันตัวตน และบัญชีธนาคาร ต้องควบคุมสิทธิ์อย่างเข้มงวด</div>
+      </div>
+      <div class="impact-cell">
+        <div class="impact-head"><div class="impact-name">Notification & Reminder</div><div class="mini-badge b-secondary">โดยอ้อม</div></div>
+        <div class="impact-desc">เพิ่ม Email และแจ้งเตือนในระบบ รวมถึงงานเตือนอัตโนมัติเรื่องชำระเงิน cut-off และวันเดินทาง</div>
+      </div>
+      <div class="impact-cell">
+        <div class="impact-head"><div class="impact-name">Reporting</div><div class="mini-badge b-secondary">โดยอ้อม</div></div>
+        <div class="impact-desc">เพิ่มรายงานยอดจอง ยอดชำระ ต้นทุน กำไร refund และ performance ของผู้จัดทัวร์</div>
+      </div>
+      <div class="impact-cell">
+        <div class="impact-head"><div class="impact-name">Operation Load</div><div class="mini-badge b-muted">เฝ้าระวัง</div></div>
+        <div class="impact-desc">เพิ่มภาระงานฝั่ง admin และผู้จัดในการอนุมัติ ตรวจเอกสาร ตรวจสลิป และจัดการข้อพิพาทเรื่องการคืนเงิน</div>
+      </div>
+    </div>
+
+    <div class="risk-strip">
+      <div class="risk-row">
+        <div class="sev">🔴 สูง</div>
+        <div class="risk-title">ผู้จัดอัปเดตสถานะการชำระเงินล่าช้า</div>
+        <div class="risk-mit">บรรเทาด้วย reminder job, dashboard งานค้าง และ KPI เวลาอัปเดตสถานะ</div>
+      </div>
+      <div class="risk-row">
+        <div class="sev">🔴 สูง</div>
+        <div class="risk-title">ข้อมูลอ่อนไหวรั่วไหล</div>
+        <div class="risk-mit">บังคับสิทธิ์ตามบทบาท เข้ารหัสข้อมูลและไฟล์อ่อนไหว พร้อมบันทึกการเข้าถึงที่สำคัญ</div>
+      </div>
+      <div class="risk-row">
+        <div class="sev">🟡 กลาง</div>
+        <div class="risk-title">Local file storage เต็มหรือจัดการไม่พอ</div>
+        <div class="risk-mit">ต้องวางแผน capacity, retention 90 วัน และควบคุมการเข้าถึงไฟล์ผ่านระบบกลาง</div>
+      </div>
+      <div class="risk-row">
+        <div class="sev">🟡 กลาง</div>
+        <div class="risk-title">ข้อพิพาทเรื่อง refund</div>
+        <div class="risk-mit">ติดตามสถานะ วันที่ และจำนวนเงินคืนอย่างชัดเจน พร้อมนโยบายรายทริปที่สื่อสารก่อนจอง</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide dark">
+    <div>
+      <div class="content-title" style="color:#fff;">Timeline & ทีมงาน</div>
+      <div class="underline" style="background:var(--c-primary);"></div>
+      <div class="timeline">
+        <div class="timeline-line"></div>
+        <div class="timeline-nodes">
+          <div class="node">
+            <div class="period">1–7 มิ.ย. 2026</div>
+            <div class="dot"></div>
+            <div class="label">สรุปความต้องการและขอบเขต</div>
+          </div>
+          <div class="node">
+            <div class="period">8–18 มิ.ย. 2026</div>
+            <div class="dot"></div>
+            <div class="label">ออกแบบ UX/UI และ user flow</div>
+          </div>
+          <div class="node">
+            <div class="period">19 มิ.ย.–2 ก.ค. 2026</div>
+            <div class="dot"></div>
+            <div class="label">พัฒนา Sprint 1 ด้านสมาชิกและอนุมัติผู้จัด</div>
+          </div>
+          <div class="node">
+            <div class="period">3–16 ก.ค. 2026</div>
+            <div class="dot"></div>
+            <div class="label">พัฒนา Sprint 2 ด้านทริปและการตั้งค่ารับเงิน</div>
+          </div>
+          <div class="node">
+            <div class="period">17–30 ก.ค. 2026</div>
+            <div class="dot"></div>
+            <div class="label">พัฒนา Sprint 3 ด้าน booking payment และ notification</div>
+          </div>
+          <div class="node">
+            <div class="period">31 ก.ค.–15 ส.ค. 2026</div>
+            <div class="dot"></div>
+            <div class="label">ทดสอบ UAT เตรียมปล่อยใช้งาน Q3 2026</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div>
+      <h2>ทีมงานที่เกี่ยวข้อง</h2>
+      <div class="team-chips">
+        <div class="team-chip">Product Owner / เจ้าของความต้องการธุรกิจ</div>
+        <div class="team-chip">Business Stakeholder / ผู้ตัดสินใจเชิงธุรกิจ</div>
+        <div class="team-chip">Admin Operation / ผู้อนุมัติผู้จัดทัวร์</div>
+        <div class="team-chip">UX/UI Design / ออกแบบประสบการณ์ใช้งาน</div>
+        <div class="team-chip">Frontend / พัฒนาหน้าใช้งาน</div>
+        <div class="team-chip">Backend / พัฒนากระบวนการธุรกิจและข้อมูล</div>
+        <div class="team-chip">QA / UAT / รับรองความพร้อมก่อนเปิดใช้</div>
+      </div>
+      <div class="big-est">ช่วงเวลาโดยประมาณ: 30 วันทำการ</div>
+    </div>
+  </div>
+
+  <div class="nav">
+    <button class="nav-btn nav-prev" aria-label="Previous">◀</button>
+    <div class="nav-dots">
+      <span class="nav-dot"></span>
+      <span class="nav-dot"></span>
+      <span class="nav-dot"></span>
+      <span class="nav-dot"></span>
+      <span class="nav-dot"></span>
+      <span class="nav-dot"></span>
+      <span class="nav-dot"></span>
+      <span class="nav-dot"></span>
+      <span class="nav-dot"></span>
+      <span class="nav-dot"></span>
+      <span class="nav-dot"></span>
+      <span class="nav-dot"></span>
+      <span class="nav-dot"></span>
+    </div>
+    <button class="nav-btn nav-next" aria-label="Next">▶</button>
+    <div class="nav-counter"></div>
+  </div>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    const dots   = [...document.querySelectorAll('.nav-dot')];
+    const counter = document.querySelector('.nav-counter');
+    const progress = document.querySelector('.top-progress');
+    let cur = 0;
+    function showSlide(n){
+      cur = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => s.style.display = i === cur ? 'flex' : 'none');
+      dots.forEach((d, i) => d.classList.toggle('active', i === cur));
+      if (counter) counter.textContent = (cur + 1) + ' / ' + slides.length;
+      if (progress) progress.style.width = ((cur + 1) / slides.length * 100) + '%';
+      slides[cur].scrollTop = 0;
+    }
+    dots.forEach((d, i) => d.addEventListener('click', () => showSlide(i)));
+    document.querySelector('.nav-prev').addEventListener('click', () => showSlide(cur - 1));
+    document.querySelector('.nav-next').addEventListener('click', () => showSlide(cur + 1));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') showSlide(cur + 1);
+      if (e.key === 'ArrowLeft')  showSlide(cur - 1);
+    });
+    showSlide(0);
+  </script>
+</body>
+</html>

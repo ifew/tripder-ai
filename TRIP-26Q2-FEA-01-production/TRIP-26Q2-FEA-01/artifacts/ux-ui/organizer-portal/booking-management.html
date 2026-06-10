@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tripder Organizer Portal</title>
+  <meta name="description" content="เทมเพลตร่วมสำหรับพื้นที่ผู้จัดทริปของ Tripder" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Arial:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./shared.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">T</div>
+          <div class="brand-text">
+            <h1 class="brand-name">Tripder Organizer Portal</h1>
+            <p class="brand-tagline">ศูนย์กลางจัดการทริป จองทริป และรับชำระเงินสำหรับผู้จัดทัวร์</p>
+          </div>
+        </div>
+
+        <nav class="header-nav" aria-label="เมนูหลักพื้นที่ผู้จัด">
+          <a href="./organizer-dashboard.html">แดชบอร์ด</a>
+          <a href="./trip-list.html">รายการทริป</a>
+          <a href="./trip-create-edit.html">สร้าง/แก้ไขทริป</a>
+          <a href="./booking-management.html">การจอง</a>
+          <a href="./bank-account-and-promptpay.html">บัญชีรับเงิน</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="app-frame">
+      <aside class="sidebar">
+        <div class="sidebar-head">
+          <p class="sidebar-label">Organizer Area</p>
+          <h2 class="sidebar-title">เมนูการทำงาน</h2>
+          <p class="sidebar-desc">เข้าถึงทุกหน้าที่ใช้จัดการทริป ต้นทุน การจอง และข้อมูลนักท่องเที่ยว</p>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="เมนูนำทางพื้นที่ผู้จัดทริป">
+          <a class="nav-link" href="./organizer-dashboard.html">
+            <span class="nav-link-title">Organizer Dashboard</span>
+            <span class="nav-link-desc">สรุปภาพรวมการขายและการจัดการทริป</span>
+          </a>
+          <a class="nav-link" href="./trip-list.html">
+            <span class="nav-link-title">Trip List</span>
+            <span class="nav-link-desc">แสดงรายการทริปที่ผู้จัดสร้าง</span>
+          </a>
+          <a class="nav-link" href="./trip-create-edit.html">
+            <span class="nav-link-title">Trip Create / Edit</span>
+            <span class="nav-link-desc">สร้างและแก้ไขข้อมูลทริป</span>
+          </a>
+          <a class="nav-link" href="./cost-and-price-management.html">
+            <span class="nav-link-title">Cost &amp; Price Management</span>
+            <span class="nav-link-desc">จัดการต้นทุน ราคา รายได้ กำไร</span>
+          </a>
+          <a class="nav-link" href="./booking-management.html">
+            <span class="nav-link-title">Booking Management</span>
+            <span class="nav-link-desc">จัดการ booking ของแต่ละทริป</span>
+          </a>
+          <a class="nav-link" href="./traveler-detail-remarks.html">
+            <span class="nav-link-title">Traveler Detail / Remarks</span>
+            <span class="nav-link-desc">ดูข้อมูลเชิงลึกของนักท่องเที่ยวและ remark ภายใน</span>
+          </a>
+          <a class="nav-link" href="./bank-account-and-promptpay.html">
+            <span class="nav-link-title">Bank Account &amp; PromptPay</span>
+            <span class="nav-link-desc">จัดการข้อมูลรับเงินของผู้จัด</span>
+          </a>
+        </nav>
+      </aside>
+
+      <section class="content-panel">
+        <div class="content-topbar">
+          <div class="content-heading">
+            <span class="content-eyebrow">Tripder • พื้นที่ผู้จัดทริป</span>
+            <h2 class="content-title">เทมเพลตโครงสร้างหน้าร่วม</h2>
+            <p class="content-subtitle">ส่วนหัว เมนูนำทาง และส่วนท้ายจะคงรูปแบบเดียวกันทุกหน้าในระบบนี้</p>
+          </div>
+          <div class="content-status">พร้อมใช้งานสำหรับทุกหน้าภายในระบบ</div>
+        </div>
+
+        <main id="page-content">
+          <style>
+            #page-content{
+              --bm-black:#000000;
+              --bm-white:#ffffff;
+              --bm-cement:#6e767a;
+              --bm-steel:#b4bbbf;
+              --bm-orange:#d26132;
+              --bm-sand:#ddc69a;
+              --bm-surface:#f8f8f8;
+              --bm-border:rgba(0,0,0,.12);
+              --bm-soft:rgba(110,118,122,.12);
+              --bm-shadow:0 0 0 1px rgba(0,0,0,.03);
+              font-family: Arial, Helvetica, sans-serif;
+              color:var(--bm-black);
+              background:var(--bm-white);
+            }
+            #page-content *{box-sizing:border-box}
+            .bm-page{
+              display:grid;
+              gap:24px;
+              padding:8px 2px 24px;
+            }
+            .bm-hero{
+              background:var(--bm-black);
+              color:var(--bm-white);
+              border:1px solid var(--bm-black);
+              padding:28px 28px 24px;
+              position:relative;
+              overflow:hidden;
+            }
+            .bm-hero::after{
+              content:"";
+              position:absolute;
+              inset:auto -40px -40px auto;
+              width:180px;
+              height:180px;
+              border-radius:50%;
+              background:rgba(210,97,50,.16);
+              pointer-events:none;
+            }
+            .bm-eyebrow{
+              display:inline-block;
+              font-size:12px;
+              letter-spacing:.12em;
+              text-transform:uppercase;
+              color:var(--bm-sand);
+              margin-bottom:10px;
+            }
+            .bm-hero-grid{
+              display:grid;
+              grid-template-columns:1.4fr .9fr;
+              gap:20px;
+              align-items:end;
+            }
+            .bm-hero h1{
+              margin:0 0 10px;
+              font-size:38px;
+              line-height:1.05;
+              letter-spacing:-0.02em;
+            }
+            .bm-hero p{
+              margin:0;
+              font-size:17px;
+              line-height:1.6;
+              color:rgba(255,255,255,.82);
+              max-width:720px;
+            }
+            .bm-hero-metrics{
+              display:grid;
+              grid-template-columns:repeat(3,1fr);
+              gap:12px;
+            }
+            .bm-metric{
+              border:1px solid rgba(255,255,255,.14);
+              padding:14px 14px 12px;
+              min-height:92px;
+              transition:transform .22s ease,border-color .22s ease,background .22s ease;
+              background:rgba(255,255,255,.02);
+            }
+            .bm-metric:hover{
+              transform:translateY(-2px);
+              border-color:rgba(221,198,154,.55);
+              background:rgba(255,255,255,.05);
+            }
+            .bm-metric .label{
+              display:block;
+              font-size:12px;
+              color:rgba(255,255,255,.64);
+              margin-bottom:8px;
+            }
+            .bm-metric .value{
+              display:block;
+              font-size:28px;
+              font-weight:700;
+              line-height:1;
+              color:var(--bm-white);
+            }
+            .bm-metric .sub{
+              display:block;
+              margin-top:8px;
+              font-size:13px;
+              color:var(--bm-sand);
+            }
+
+            .bm-controls,
+            .bm-grid-2,
+            .bm-table-card,
+            .bm-traveler-card{
+              border:1px solid var(--bm-border);
+              background:var(--bm-white);
+              box-shadow:var(--bm-shadow);
+            }
+
+            .bm-controls{
+              padding:18px;
+              display:grid;
+              grid-template-columns:1.3fr 1fr auto;
+              gap:14px;
+              align-items:end;
+            }
+            .bm-field label{
+              display:block;
+              margin-bottom:8px;
+              font-size:13px;
+              color:var(--bm-cement);
+              font-weight:700;
+            }
+            .bm-field input,
+            .bm-field select,
+            .bm-field textarea{
+              width:100%;
+              border:1px solid var(--bm-steel);
+              background:var(--bm-white);
+              color:var(--bm-black);
+              padding:12px 14px;
+              font-size:15px;
+              outline:none;
+              transition:border-color .2s ease, background .2s ease;
+            }
+            .bm-field input:focus,
+            .bm-field select:focus,
+            .bm-field textarea:focus{
+              border-color:var(--bm-orange);
+              background:#fffdfb;
+            }
+
+            .bm-btn-row{
+              display:flex;
+              gap:10px;
+              flex-wrap:wrap;
+              align-items:center;
+              justify-content:flex-end;
+            }
+            .bm-btn{
+              appearance:none;
+              border:1px solid var(--bm-black);
+              background:var(--bm-black);
+              color:var(--bm-white);
+              padding:12px 18px;
+              font-size:14px;
+              font-weight:700;
+              cursor:pointer;
+              transition:transform .16s ease, background .2s ease, color .2s ease, border-color .2s ease;
+              min-height:44px;
+            }
+            .bm-btn:hover{transform:translateY(-1px)}
+            .bm-btn:active{transform:scale(.97)}
+            .bm-btn-accent{
+              background:var(--bm-orange);
+              border-color:var(--bm-orange);
+              color:var(--bm-white);
+            }
+            .bm-btn-light{
+              background:var(--bm-white);
+              color:var(--bm-black);
+              border-color:var(--bm-steel);
+            }
+            .bm-btn-danger{
+              background:var(--bm-white);
+              color:var(--bm-orange);
+              border-color:var(--bm-orange);
+            }
+
+            .bm-grid-2{
+              display:grid;
+              grid-template-columns:1.25fr .95fr;
+              gap:0;
+            }
+            .bm-panel{
+              padding:22px;
+              border-right:1px solid var(--bm-border);
+            }
+            .bm-panel:last-child{border-right:none}
+            .bm-panel h3{
+              margin:0 0 8px;
+              font-size:24px;
+              letter-spacing:-0.02em;
+            }
+            .bm-panel p{
+              margin:0 0 18px;
+              color:var(--bm-cement);
+              line-height:1.6;
+              font-size:15px;
+            }
+            .bm-trip-meta{
+              display:grid;
+              grid-template-columns:repeat(2,minmax(0,1fr));
+              gap:12px;
+            }
+            .bm-meta-box{
+              border:1px solid var(--bm-border);
+              padding:14px;
+              background:var(--bm-surface);
+            }
+            .bm-meta-box strong{
+              display:block;
+              font-size:12px;
+              color:var(--bm-cement);
+              margin-bottom:6px;
+            }
+            .bm-meta-box span{
+              display:block;
+              font-size:16px;
+              font-weight:700;
+              color:var(--bm-black);
+            }
+
+            .bm-status-list{
+              display:grid;
+              gap:12px;
+            }
+            .bm-status-item{
+              display:flex;
+              justify-content:space-between;
+              gap:12px;
+              padding:14px;
+              border:1px solid var(--bm-border);
+              background:linear-gradient(180deg,#fff 0%,#fbfbfb 100%);
+            }
+            .bm-status-item strong{
+              display:block;
+              margin-bottom:4px;
+              font-size:15px;
+            }
+            .bm-status-item span{
+              color:var(--bm-cement);
+              font-size:13px;
+            }
+
+            .bm-chip{
+              display:inline-flex;
+              align-items:center;
+              justify-content:center;
+              min-height:28px;
+              padding:6px 10px;
+              border:1px solid var(--bm-border);
+              font-size:12px;
+              font-weight:700;
+              white-space:nowrap;
+            }
+            .bm-chip.payment-paid{background:rgba(221,198,154,.25); color:var(--bm-black); border-color:var(--bm-sand)}
+            .bm-chip.payment-pending{background:rgba(210,97,50,.08); color:var(--bm-orange); border-color:rgba(210,97,50,.4)}
+            .bm-chip.payment-review{background:rgba(110,118,122,.12); color:var(--bm-black); border-color:var(--bm-steel)}
+            .bm-chip.booking-confirmed{background:var(--bm-black); color:var(--bm-white); border-color:var(--bm-black)}
+            .bm-chip.booking-waiting{background:var(--bm-white); color:var(--bm-black); border-color:var(--bm-steel)}
+            .bm-chip.booking-rejected{background:#fff5f0; color:var(--bm-orange); border-color:rgba(210,97,50,.35)}
+
+            .bm-table-card{
+              overflow:hidden;
+            }
+            .bm-table-head{
+              display:flex;
+              justify-content:space-between;
+              gap:14px;
+              align-items:center;
+              padding:18px 20px;
+              border-bottom:1px solid var(--bm-border);
+              background:var(--bm-black);
+              color:var(--bm-white);
+            }
+            .bm-table-head h3{
+              margin:0;
+              font-size:24px;
+              letter-spacing:-0.02em;
+            }
+            .bm-table-head p{
+              margin:4px 0 0;
+              font-size:14px;
+              color:rgba(255,255,255,.72);
+            }
+            .bm-table-wrap{
+              overflow:auto;
+            }
+            table.bm-table{
+              width:100%;
+              border-collapse:collapse;
+              min-width:1080px;
+            }
+            .bm-table th,
+            .bm-table td{
+              padding:14px 16px;
+              border-bottom:1px solid var(--bm-border);
+              text-align:left;
+              vertical-align:top;
+              font-size:14px;
+            }
+            .bm-table thead th{
+              font-size:12px;
+              text-transform:uppercase;
+              letter-spacing:.08em;
+              color:var(--bm-cement);
+              background:#fbfbfb;
+            }
+            .bm-table tbody tr{
+              transition:background .2s ease;
+            }
+            .bm-table tbody tr:hover{
+              background:#fcfbf9;
+            }
+            .bm-name{
+              font-weight:700;
+              display:block;
+              margin-bottom:4px;
+            }
+            .bm-sub{
+              color:var(--bm-cement);
+              font-size:13px;
+              line-height:1.5;
+            }
+            .bm-remark{
+              max-width:220px;
+              line-height:1.5;
+            }
+            .bm-actions{
+              display:flex;
+              flex-wrap:wrap;
+              gap:8px;
+            }
+            .bm-mini-btn{
+              appearance:none;
+              border:1px solid var(--bm-steel);
+              background:var(--bm-white);
+              color:var(--bm-black);
+              padding:8px 10px;
+              font-size:12px;
+              font-weight:700;
+              cursor:pointer;
+              transition:transform .16s ease,border-color .2s ease,color .2s ease,background .2s ease;
+            }
+            .bm-mini-btn:hover{
+              transform:translateY(-1px);
+              border-color:var(--bm-orange);
+            }
+            .bm-mini-btn:active{transform:scale(.97)}
+            .bm-mini-btn.primary{
+              background:var(--bm-orange);
+              border-color:var(--bm-orange);
+              color:var(--bm-white);
+            }
+            .bm-mini-btn.reject{
+              color:var(--bm-orange);
+              border-color:rgba(210,97,50,.45);
+              background:#fffaf7;
+            }
+
+            .bm-traveler-card{
+              padding:0;
+            }
+            .bm-traveler-head{
+              padding:18px 20px;
+              border-bottom:1px solid var(--bm-border);
+              display:flex;
+              justify-content:space-between;
+              gap:12px;
+              align-items:center;
+            }
+            .bm-traveler-head h3{
+              margin:0;
+              font-size:24px;
+            }
+            .bm-traveler-head p{
+              margin:4px 0 0;
+              color:var(--bm-cement);
+              font-size:14px;
+            }
+            .bm-traveler-body{
+              display:grid;
+              grid-template-columns:1fr 1fr;
+            }
+            .bm-person{
+              padding:20px;
+              border-right:1px solid var(--bm-border);
+            }
+            .bm-person:last-child{border-right:none}
+            .bm-person h4{
+              margin:0 0 14px;
+              font-size:18px;
+            }
+            .bm-person dl{
+              margin:0;
+              display:grid;
+              grid-template-columns:130px 1fr;
+              gap:10px 14px;
+              font-size:14px;
+            }
+            .bm-person dt{
+              color:var(--bm-cement);
+            }
+            .bm-person dd{
+              margin:0;
+              font-weight:700;
+            }
+            .bm-note-box{
+              margin-top:18px;
+              padding:14px;
+              border:1px solid var(--bm-border);
+              background:var(--bm-surface);
+            }
+            .bm-note-box strong{
+              display:block;
+              margin-bottom:6px;
+            }
+
+            .bm-bottom-actions{
+              display:flex;
+              justify-content:flex-end;
+              gap:10px;
+              flex-wrap:wrap;
+              padding-top:2px;
+            }
+
+            @media (max-width: 1100px){
+              .bm-hero-grid,
+              .bm-grid-2,
+              .bm-traveler-body{
+                grid-template-columns:1fr;
+              }
+              .bm-panel{
+                border-right:none;
+                border-bottom:1px solid var(--bm-border);
+              }
+              .bm-panel:last-child{border-bottom:none}
+              .bm-traveler-body .bm-person{
+                border-right:none;
+                border-bottom:1px solid var(--bm-border);
+              }
+              .bm-traveler-body .bm-person:last-child{border-bottom:none}
+              .bm-controls{
+                grid-template-columns:1fr 1fr;
+              }
+              .bm-btn-row{
+                grid-column:1 / -1;
+                justify-content:flex-start;
+              }
+            }
+            @media (max-width: 720px){
+              .bm-page{gap:18px}
+              .bm-hero{
+                padding:22px 18px 18px;
+              }
+              .bm-hero h1{font-size:30px}
+              .bm-hero-metrics{
+                grid-template-columns:1fr;
+              }
+              .bm-controls{
+                grid-template-columns:1fr;
+                padding:16px;
+              }
+              .bm-trip-meta{
+                grid-template-columns:1fr;
+              }
+              .bm-table-head,
+              .bm-traveler-head{
+                flex-direction:column;
+                align-items:flex-start;
+              }
+              .bm-person dl{
+                grid-template-columns:1fr;
+                gap:4px 0;
+              }
+            }
+          </style>
+
+          <div class="bm-page">
+            <section class="bm-hero" aria-labelledby="booking-page-title">
+              <div class="bm-eyebrow">Booking Management</div>
+              <div class="bm-hero-grid">
+                <div>
+                  <h1 id="booking-page-title">จัดการการจองของแต่ละทริปแบบชัดเจน รวดเร็ว และตรวจสอบได้</h1>
+                  <p>ติดตามรายการผู้จอง สถานะการชำระเงิน สถานะ booking ข้อมูลผู้เดินทาง และ remark ภายในในหน้าจอเดียว เพื่อให้ผู้จัดทัวร์อนุมัติหรือปฏิเสธได้อย่างมั่นใจ</p>
+                </div>
+                <div class="bm-hero-metrics" aria-label="สรุปสถานะการจอง">
+                  <div class="bm-metric">
+                    <span class="label">ผู้จองทั้งหมด</span>
+                    <span class="value">24</span>
+                    <span class="sub">ทริปที่เลือกอยู่</span>
+                  </div>
+                  <div class="bm-metric">
+                    <span class="label">รอตรวจสอบชำระเงิน</span>
+                    <span class="value">6</span>
+                    <span class="sub">ต้องดำเนินการวันนี้</span>
+                  </div>
+                  <div class="bm-metric">
+                    <span class="label">ยืนยันแล้ว</span>
+                    <span class="value">18</span>
+                    <span class="sub">ใกล้เต็ม 90%</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="bm-controls" aria-label="ตัวกรองรายการจอง">
+              <div class="bm-field">
+                <label for="trip-selector">เลือกทริป</label>
+                <select id="trip-selector" aria-label="เลือกทริปที่ต้องการดูรายการ booking">
+                  <option selected>ดอยหลวงเชียงดาว 3 วัน 2 คืน • 12–14 ก.ค. 2569</option>
+                  <option>เขาหลวงสุโขทัย Trek Weekend • 26–27 ก.ค. 2569</option>
+                  <option>หลีเป๊ะ Freedive Camp • 8–10 ส.ค. 2569</option>
+                </select>
+              </div>
+              <div class="bm-field">
+                <label for="booking-search">ค้นหาผู้จอง / รหัส booking</label>
+                <input id="booking-search" type="text" placeholder="เช่น BK-260712-014 หรือ กัญญารัตน์ สุขใจ" />
+              </div>
+              <div class="bm-btn-row">
+                <button class="bm-btn bm-btn-light" type="button">รีเซ็ตตัวกรอง</button>
+                <button class="bm-btn bm-btn-accent" type="button">ค้นหา</button>
+              </div>
+            </section>
+
+            <section class="bm-grid-2" aria-label="ข้อมูลสรุปทริปและสถานะ">
+              <div class="bm-panel">
+                <h3>ข้อมูลทริปที่กำลังดู</h3>
+                <p>สำหรับผู้จัดทัวร์ สามารถตรวจสอบจำนวนผู้จอง ยอดโอน และความพร้อมของรอบเดินทางก่อนอนุมัติ booking ได้ทันที</p>
+                <div class="bm-trip-meta">
+                  <div class="bm-meta-box">
+                    <strong>ชื่อทริป</strong>
+                    <span>ดอยหลวงเชียงดาว 3 วัน 2 คืน</span>
+                  </div>
+                  <div class="bm-meta-box">
+                    <strong>ช่วงเดินทาง</strong>
+                    <span>12–14 ก.ค. 2569</span>
+                  </div>
+                  <div class="bm-meta-box">
+                    <strong>ราคาต่อคน</strong>
+                    <span>฿4,900</span>
+                  </div>
+                  <div class="bm-meta-box">
+                    <strong>ความจุ</strong>
+                    <span>20 คน • เหลือ 2 ที่</span>
+                  </div>
+                  <div class="bm-meta-box">
+                    <strong>ช่องทางชำระหลัก</strong>
+                    <span>Thai PromptPay QR</span>
+                  </div>
+                  <div class="bm-meta-box">
+                    <strong>ยอดชำระแล้ว</strong>
+                    <span>฿88,200</span>
+                  </div>
+                </div>
+              </div>
+              <div class="bm-panel">
+                <h3>สรุปสถานะ booking</h3>
+                <p>ภาพรวมการอนุมัติและการชำระเงินของทริปนี้ ณ วันที่ 27 พ.ค. 2569</p>
+                <div class="bm-status-list">
+                  <div class="bm-status-item">
+                    <div>
+                      <strong>ชำระครบและยืนยันแล้ว</strong>
+                      <span>พร้อมส่งข้อมูลเตรียมตัวก่อนเดินทาง</span>
+                    </div>
+                    <div class="bm-chip payment-paid">18 รายการ</div>
+                  </div>
+                  <div class="bm-status-item">
+                    <div>
+                      <strong>รอตรวจสอบสลิป / การโอน</strong>
+                      <span>ควรพิจารณายืนยันหรือขอหลักฐานเพิ่ม</span>
+                    </div>
+                    <div class="bm-chip payment-review">4 รายการ</div>
+                  </div>
+                  <div class="bm-status-item">
+                    <div>
+                      <strong>รอชำระเงิน</strong>
+                      <span>ยังไม่ส่งหลักฐานภายในกำหนด</span>
+                    </div>
+                    <div class="bm-chip payment-pending">2 รายการ</div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="bm-table-card" aria-labelledby="booking-list-title">
+              <div class="bm-table-head">
+                <div>
+                  <h3 id="booking-list-title">รายการผู้จอง</h3>
+                  <p>จัดการสถานะ payment, booking, remark ภายใน และเข้าถึงข้อมูลผู้เดินทาง</p>
+                </div>
+                <div class="bm-btn-row">
+                  <button class="bm-btn bm-btn-accent" type="button">ยืนยันชำระเงิน</button>
+                  <button class="bm-btn bm-btn-danger" type="button">ปฏิเสธ</button>
+                  <button class="bm-btn bm-btn-light" type="button">เพิ่ม remark</button>
+                </div>
+              </div>
+
+              <div class="bm-table-wrap">
+                <table class="bm-table">
+                  <thead>
+                    <tr>
+                      <th>ผู้จอง / รหัส</th>
+                      <th>ข้อมูลผู้เดินทาง</th>
+                      <th>Payment</th>
+                      <th>Booking</th>
+                      <th>จำนวนเงิน</th>
+                      <th>Remark ภายใน</th>
+                      <th>ดำเนินการ</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <span class="bm-name">กัญญารัตน์ สุขใจ</span>
+                        <span class="bm-sub">BK-260712-014<br>จองเมื่อ 26 พ.ค. 2569 • 20:14 น.</span>
+                      </td>
+                      <td>
+                        <span class="bm-sub">ผู้เดินทาง 2 คน</span>
+                        <span class="bm-name">กัญญารัตน์ สุขใจ, พีรพัฒน์ ชูศรี</span>
+                      </td>
+                      <td><span class="bm-chip payment-review">รอตรวจสอบ</span></td>
+                      <td><span class="bm-chip booking-waiting">รออนุมัติ</span></td>
+                      <td>
+                        <span class="bm-name">฿9,800</span>
+                        <span class="bm-sub">PromptPay QR</span>
+                      </td>
+                      <td class="bm-remark">
+                        <span class="bm-sub">แจ้งโอนครบแล้ว แต่สลิปเบลอ ควรขอภาพใหม่ก่อนอนุมัติ</span>
+                      </td>
+                      <td>
+                        <div class="bm-actions">
+                          <button class="bm-mini-btn primary" type="button">ยืนยันชำระเงิน</button>
+                          <button class="bm-mini-btn reject" type="button">ปฏิเสธ</button>
+                          <button class="bm-mini-btn" type="button">เพิ่ม remark</button>
+                          <a class="bm-mini-btn" href="./traveler-detail-remarks.html">ดูข้อมูลผู้เดินทาง</a>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>
+                        <span class="bm-name">ณัฐวุฒิ ภูวนาถ</span>
+                        <span class="bm-sub">BK-260712-011<br>จองเมื่อ 25 พ.ค. 2569 • 09:32 น.</span>
+                      </td>
+                      <td>
+                        <span class="bm-sub">ผู้เดินทาง 1 คน</span>
+                        <span class="bm-name">ณัฐวุฒิ ภูวนาถ</span>
+                      </td>
+                      <td><span class="bm-chip payment-paid">ชำระครบแล้ว</span></td>
+                      <td><span class="bm-chip booking-confirmed">ยืนยันแล้ว</span></td>
+                      <td>
+                        <span class="bm-name">฿4,900</span>
+                        <span class="bm-sub">โอนผ่านบัญชีธนาคาร</span>
+                      </td>
+                      <td class="bm-remark">
+                        <span class="bm-sub">ลูกค้าเคยร่วมทริปวิ่งเทรลกับทีมแล้ว ฟิตเนสดีและตรงเวลา</span>
+                      </td>
+                      <td>
+                        <div class="bm-actions">
+                          <button class="bm-mini-btn" type="button">เพิ่ม remark</button>
+                          <a class="bm-mini-btn" href="./traveler-detail-remarks.html">ดูข้อมูลผู้เดินทาง</a>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>
+                        <span class="bm-name">ชลธิชา แสงทอง</span>
+                        <span class="bm-sub">BK-260712-017<br>จองเมื่อ 27 พ.ค. 2569 • 08:07 น.</span>
+                      </td>
+                      <td>
+                        <span class="bm-sub">ผู้เดินทาง 3 คน</span>
+                        <span class="bm-name">ชลธิชา แสงทอง, ธนภัทร ศรีเนตร, วิชชุดา คงมั่น</span>
+                      </td>
+                      <td><span class="bm-chip payment-pending">รอชำระเงิน</span></td>
+                      <td><span class="bm-chip booking-waiting">รออนุมัติ</span></td>
+                      <td>
+                        <span class="bm-name">฿14,700</span>
+                        <span class="bm-sub">ยังไม่อัปโหลดหลักฐาน</span>
+                      </td>
+                      <td class="bm-remark">
+                        <span class="bm-sub">ติดต่อทางไลน์ แจ้งว่าจะโอนภายในคืนนี้ ขอ hold ที่นั่งไว้ชั่วคราว</span>
+                      </td>
+                      <td>
+                        <div class="bm-actions">
+                          <button class="bm-mini-btn primary" type="button">ยืนยันชำระเงิน</button>
+                          <button class="bm-mini-btn reject" type="button">ปฏิเสธ</button>
+                          <button class="bm-mini-btn" type="button">เพิ่ม remark</button>
+                          <a class="bm-mini-btn" href="./traveler-detail-remarks.html">ดูข้อมูลผู้เดินทาง</a>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>
+                        <span class="bm-name">อภิชาติ เลิศดำรงค์</span>
+                        <span class="bm-sub">BK-260712-009<br>จองเมื่อ 24 พ.ค. 2569 • 14:51 น.</span>
+                      </td>
+                      <td>
+                        <span class="bm-sub">ผู้เดินทาง 1 คน</span>
+                        <span class="bm-name">อภิชาติ เลิศดำรงค์</span>
+                      </td>
+                      <td><span class="bm-chip payment-review">ตรวจสอบซ้ำ</span></td>
+                      <td><span class="bm-chip booking-waiting">รออนุมัติ</span></td>
+                      <td>
+                        <span class="bm-name">฿2,450</span>
+                        <span class="bm-sub">มัดจำ 50%</span>
+                      </td>
+                      <td class="bm-remark">
+                        <span class="bm-sub">ขอแบ่งชำระ 2 งวด มีประวัติยกเลิกกะทันหันในทริปก่อนหน้า</span>
+                      </td>
+                      <td>
+                        <div class="bm-actions">
+                          <button class="bm-mini-btn primary" type="button">ยืนยันชำระเงิน</button>
+                          <button class="bm-mini-btn reject" type="button">ปฏิเสธ</button>
+                          <button class="bm-mini-btn" type="button">เพิ่ม remark</button>
+                          <a class="bm-mini-btn" href="./traveler-detail-remarks.html">ดูข้อมูลผู้เดินทาง</a>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>
+                        <span class="bm-name">พรนภา ศิริกุล</span>
+                        <span class="bm-sub">BK-260712-005<br>จองเมื่อ 23 พ.ค. 2569 • 11:18 น.</span>
+                      </td>
+                      <td>
+                        <span class="bm-sub">ผู้เดินทาง 2 คน</span>
+                        <span class="bm-name">พรนภา ศิริกุล, อนุชิต มนัสชัย</span>
+                      </td>
+                      <td><span class="bm-chip payment-paid">ชำระครบแล้ว</span></td>
+                      <td><span class="bm-chip booking-rejected">ปฏิเสธแล้ว</span></td>
+                      <td>
+                        <span class="bm-name">฿9,800</span>
+                        <span class="bm-sub">คืนเงินบางส่วนแล้ว</span>
+                      </td>
+                      <td class="bm-remark">
+                        <span class="bm-sub">ส่งเอกสารสุขภาพไม่ครบตามเงื่อนไขทริปปีนเขาระดับสูง</span>
+                      </td>
+                      <td>
+                        <div class="bm-actions">
+                          <button class="bm-mini-btn" type="button">เพิ่ม remark</button>
+                          <a class="bm-mini-btn" href="./traveler-detail-remarks.html">ดูข้อมูลผู้เดินทาง</a>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="bm-traveler-card" aria-labelledby="traveler-preview-title">
+              <div class="bm-traveler-head">
+                <div>
+                  <h3 id="traveler-preview-title">ตัวอย่างข้อมูลผู้เดินทาง</h3>
+                  <p>ใช้ประกอบการพิจารณาอนุมัติ booking และการบันทึก remark ภายใน</p>
+                </div>
+                <a class="bm-btn bm-btn-light" href="./traveler-detail-remarks.html">เปิดหน้ารายละเอียดผู้เดินทาง</a>
+              </div>
+
+              <div class="bm-traveler-body">
+                <div class="bm-person">
+                  <h4>ข้อมูลติดต่อหลัก</h4>
+                  <dl>
+                    <dt>ชื่อ-นามสกุล</dt>
+                    <dd>กัญญารัตน์ สุขใจ</dd>
+                    <dt>เบอร์โทร</dt>
+                    <dd>089-451-7821</dd>
+                    <dt>อีเมล</dt>
+                    <dd>kanyarat.s@example.com</dd>
+                    <dt>จังหวัด</dt>
+                    <dd>เชียงใหม่</dd>
+                    <dt>ประสบการณ์</dt>
+                    <dd>เดินป่าระดับกลาง 4 ทริป</dd>
+                    <dt>โรคประจำตัว</dt>
+                    <dd>ไม่มี</dd>
+                  </dl>
+                  <div class="bm-note-box">
+                    <strong>remark ภายในล่าสุด</strong>
+                    <div class="bm-sub">ตอบแชตรวดเร็ว เตรียมอุปกรณ์เองได้ครบ แต่ควรย้ำเรื่องเวลาเช็กอินก่อนเดินทาง</div>
+                  </div>
+                </div>
+
+                <div class="bm-person">
+                  <h4>ข้อมูลผู้ร่วมเดินทาง</h4>
+                  <dl>
+                    <dt>ชื่อ-นามสกุล</dt>
+                    <dd>พีรพัฒน์ ชูศรี</dd>
+                    <dt>เบอร์โทรฉุกเฉิน</dt>
+                    <dd>081-772-4319</dd>
+                    <dt>กลุ่มเลือด</dt>
+                    <dd>O</dd>
+                    <dt>ข้อจำกัดอาหาร</dt>
+                    <dd>ไม่ทานเนื้อวัว</dd>
+                    <dt>อุปกรณ์ส่วนตัว</dt>
+                    <dd>มีเต็นท์และถุงนอน</dd>
+                    <dt>หมายเหตุสุขภาพ</dt>
+                    <dd>แพ้ยาบางชนิด <span class="bm-sub">(แจ้งเพิ่มเติมหน้างาน)</span></dd>
+                  </dl>
+                  <div class="bm-note-box">
+                    <strong>สถานะการประสานงาน</strong>
+                    <div class="bm-sub">รอผู้จองส่งสลิปใหม่เพื่อยืนยัน booking ให้สมบูรณ์</div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <div class="bm-bottom-actions">
+              <button class="bm-btn bm-btn-accent" type="button">ยืนยันชำระเงิน</button>
+              <button class="bm-btn bm-btn-danger" type="button">ปฏิเสธ</button>
+              <button class="bm-btn bm-btn-light" type="button">เพิ่ม remark</button>
+            </div>
+          </div>
+        </main>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <h3>Tripder</h3>
+          <p>แพลตฟอร์มจัดการทริปผจญภัยสำหรับผู้จัดทัวร์ ไกด์ และผู้ประกอบการทัวร์ขนาดเล็ก</p>
+          <p>ออกแบบเพื่อให้การสร้างทริป รับจอง และติดตามการชำระเงินเป็นเรื่องง่ายในที่เดียว</p>
+        </div>
+
+        <div class="footer-meta">
+          <h4>ข้อมูลระบบ</h4>
+          <p>พื้นที่ระบบ: Organizer Portal</p>
+          <p>ผลิตภัณฑ์: TRIP</p>
+          <p>เวอร์ชัน: 0.0.1</p>
+        </div>
+
+        <div class="footer-contact">
+          <h4>ติดต่อ</h4>
+          <p>อีเมล: support@tripder.local</p>
+          <p>โทร: 02-000-0000</p>
+          <p>เวลาทำการ: จันทร์–ศุกร์ 09:00–18:00 น.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Tripder. ระบบสำหรับบริหารจัดการทริปและการจองของผู้จัดทัวร์
+      </div>
+    </footer>
+  </div>
+
+  <script src="./shared.js"></script>
+</body>
+</html>

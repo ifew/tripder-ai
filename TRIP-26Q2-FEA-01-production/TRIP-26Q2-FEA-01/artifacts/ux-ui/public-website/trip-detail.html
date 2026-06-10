@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tripder - เทมเพลตส่วนกลางเว็บไซต์สาธารณะ</title>
+  <meta name="description" content="Tripder ระบบจัดการและค้นหาทริปท่องเที่ยวแนวผจญภัยสำหรับนักท่องเที่ยวและผู้จัดทัวร์" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./shared.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="./home.html" aria-label="Tripder หน้าแรก">
+          <span class="brand-mark" aria-hidden="true">T</span>
+          <span class="brand-text">
+            <span class="brand-name">Tripder</span>
+            <span class="brand-tagline">ค้นหาทริปผจญภัยทั่วโลก จองง่าย จัดการครบในที่เดียว</span>
+          </span>
+        </a>
+
+        <nav class="primary-nav" aria-label="เมนูหลักเว็บไซต์">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="./home.html" data-page="home.html">หน้าแรก</a></li>
+            <li><a class="nav-link" href="./trip-search-listing.html" data-page="trip-search-listing.html">ค้นหาทริป</a></li>
+            <li><a class="nav-link" href="./trip-detail.html" data-page="trip-detail.html">รายละเอียดทริป</a></li>
+            <li><a class="nav-link" href="./login-register.html" data-page="login-register.html">เข้าสู่ระบบ / สมัครสมาชิก</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <a class="action-link" href="./login-register.html">เข้าสู่ระบบ</a>
+          <a class="action-link primary" href="./login-register.html">สมัครสมาชิก</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="page-content">
+      <style>
+        #page-content{
+          --td-black:#000000;
+          --td-white:#ffffff;
+          --td-gray:#6e767a;
+          --td-steel:#b4bbbf;
+          --td-orange:#d26132;
+          --td-sand:#ddc69a;
+          --td-border:rgba(180,187,191,.28);
+          --td-soft:rgba(221,198,154,.12);
+          --td-soft-dark:rgba(110,118,122,.14);
+          background: var(--td-white);
+          color: var(--td-black);
+          font-family:"Noto Sans Thai", Arial, Helvetica, sans-serif;
+        }
+        #page-content *{box-sizing:border-box}
+        #page-content a{text-decoration:none}
+        .trip-page{
+          width:min(1240px, calc(100% - 32px));
+          margin:0 auto;
+          padding:28px 0 84px;
+        }
+        .trip-breadcrumb{
+          display:flex;
+          flex-wrap:wrap;
+          gap:8px;
+          align-items:center;
+          font-size:14px;
+          color:var(--td-gray);
+          margin-bottom:22px;
+        }
+        .trip-breadcrumb a{
+          color:var(--td-gray);
+          transition:color .25s ease;
+        }
+        .trip-breadcrumb a:hover{color:var(--td-orange)}
+        .trip-hero{
+          display:grid;
+          grid-template-columns:1.35fr .85fr;
+          gap:24px;
+          align-items:stretch;
+          margin-bottom:24px;
+        }
+        .hero-gallery{
+          background:var(--td-black);
+          border:1px solid var(--td-border);
+          min-height:620px;
+          position:relative;
+          overflow:hidden;
+        }
+        .gallery-main{
+          position:relative;
+          min-height:480px;
+          padding:32px;
+          display:flex;
+          align-items:flex-end;
+          background:
+            linear-gradient(180deg, rgba(0,0,0,.12), rgba(0,0,0,.62)),
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='900' viewBox='0 0 1200 900'%3E%3Crect fill='%23111416' width='1200' height='900'/%3E%3Cpath fill='%23272b30' d='M0 568L150 482l94 45 98-145 110 73 87-127 84 57 147-145 96 83 91-62 158 250V900H0z'/%3E%3Cpath fill='%23363a40' d='M0 649l102-58 86 26 141-102 114 64 156-149 120 83 112-53 169 189V900H0z'/%3E%3Cpath fill='%23d26132' fill-opacity='.78' d='M807 181c0-49 41-90 92-90s92 41 92 90-41 89-92 89-92-40-92-89z'/%3E%3C/svg%3E") center/cover no-repeat;
+        }
+        .gallery-labels{
+          display:flex;
+          gap:10px;
+          flex-wrap:wrap;
+          position:absolute;
+          top:24px;
+          left:24px;
+          right:24px;
+        }
+        .tag-chip{
+          display:inline-flex;
+          align-items:center;
+          min-height:36px;
+          padding:8px 14px;
+          border-radius:999px;
+          font-size:13px;
+          font-weight:700;
+          letter-spacing:.02em;
+          color:var(--td-white);
+          border:1px solid rgba(255,255,255,.18);
+          background:rgba(0,0,0,.36);
+          backdrop-filter:blur(10px);
+        }
+        .tag-chip.accent{
+          color:var(--td-black);
+          background:var(--td-sand);
+          border-color:transparent;
+        }
+        .gallery-caption{
+          max-width:560px;
+          color:var(--td-white);
+        }
+        .gallery-kicker{
+          display:block;
+          margin-bottom:10px;
+          color:var(--td-sand);
+          font-size:14px;
+          font-weight:700;
+          letter-spacing:.06em;
+          text-transform:uppercase;
+        }
+        .gallery-caption h1{
+          margin:0 0 12px;
+          font-size:clamp(32px,4vw,58px);
+          line-height:1.02;
+          letter-spacing:-.03em;
+          font-weight:800;
+        }
+        .gallery-caption p{
+          margin:0;
+          font-size:17px;
+          line-height:1.7;
+          color:rgba(255,255,255,.82);
+          max-width:52ch;
+        }
+        .gallery-thumbs{
+          display:grid;
+          grid-template-columns:repeat(4,1fr);
+          gap:1px;
+          background:var(--td-border);
+          border-top:1px solid var(--td-border);
+        }
+        .thumb{
+          border:0;
+          margin:0;
+          min-height:138px;
+          cursor:pointer;
+          position:relative;
+          color:var(--td-white);
+          text-align:left;
+          padding:16px;
+          background:
+            linear-gradient(180deg, rgba(0,0,0,.18), rgba(0,0,0,.72)),
+            var(--bg, #222);
+          transition:transform .25s ease, opacity .25s ease;
+        }
+        .thumb:hover{transform:translateY(-2px)}
+        .thumb.active{
+          outline:2px solid var(--td-orange);
+          outline-offset:-2px;
+        }
+        .thumb strong{
+          display:block;
+          font-size:15px;
+          margin-bottom:4px;
+        }
+        .thumb span{
+          display:block;
+          font-size:12px;
+          color:rgba(255,255,255,.76);
+        }
+
+        .booking-panel{
+          border:1px solid var(--td-border);
+          background:var(--td-white);
+          display:flex;
+          flex-direction:column;
+          min-height:620px;
+        }
+        .panel-head{
+          padding:28px 28px 20px;
+          border-bottom:1px solid var(--td-border);
+        }
+        .panel-status{
+          display:flex;
+          flex-wrap:wrap;
+          gap:10px;
+          margin-bottom:14px;
+        }
+        .status-pill{
+          display:inline-flex;
+          align-items:center;
+          border-radius:999px;
+          min-height:34px;
+          padding:7px 12px;
+          font-size:13px;
+          font-weight:700;
+        }
+        .status-pill.open{
+          background:rgba(210,97,50,.12);
+          color:var(--td-orange);
+        }
+        .status-pill.seat{
+          background:rgba(221,198,154,.26);
+          color:var(--td-black);
+        }
+        .price-block{
+          display:flex;
+          justify-content:space-between;
+          gap:16px;
+          align-items:flex-end;
+        }
+        .price-block h2{
+          margin:0;
+          font-size:18px;
+          line-height:1.3;
+          font-weight:700;
+        }
+        .price-main{
+          text-align:right;
+        }
+        .price-main strong{
+          display:block;
+          font-size:40px;
+          line-height:1;
+          letter-spacing:-.03em;
+          color:var(--td-black);
+        }
+        .price-main span{
+          font-size:14px;
+          color:var(--td-gray);
+        }
+        .panel-body{
+          padding:24px 28px 28px;
+          display:grid;
+          gap:18px;
+        }
+        .fact-grid{
+          display:grid;
+          grid-template-columns:repeat(2,1fr);
+          gap:12px;
+        }
+        .fact-card{
+          border:1px solid var(--td-border);
+          background:var(--td-soft);
+          padding:14px;
+        }
+        .fact-card span{
+          display:block;
+          font-size:12px;
+          color:var(--td-gray);
+          margin-bottom:6px;
+        }
+        .fact-card strong{
+          display:block;
+          font-size:16px;
+          line-height:1.45;
+        }
+        .panel-note{
+          border-left:3px solid var(--td-orange);
+          padding:0 0 0 14px;
+          color:var(--td-gray);
+          font-size:15px;
+          line-height:1.7;
+        }
+        .cta-stack{
+          display:grid;
+          gap:12px;
+          margin-top:4px;
+        }
+        .btn-cta{
+          min-height:52px;
+          border-radius:999px;
+          display:inline-flex;
+          justify-content:center;
+          align-items:center;
+          padding:0 22px;
+          font-size:16px;
+          font-weight:700;
+          transition:transform .18s ease, background .25s ease, color .25s ease, border-color .25s ease;
+        }
+        .btn-cta:active{transform:scale(.97)}
+        .btn-primary{
+          background:var(--td-orange);
+          color:var(--td-white);
+          border:1px solid var(--td-orange);
+        }
+        .btn-primary:hover{background:#b8532c;border-color:#b8532c}
+        .btn-secondary{
+          background:transparent;
+          color:var(--td-black);
+          border:1px solid var(--td-steel);
+        }
+        .btn-secondary:hover{border-color:var(--td-black)}
+        .mini-list{
+          display:grid;
+          gap:10px;
+          padding-top:4px;
+          border-top:1px solid var(--td-border);
+        }
+        .mini-row{
+          display:flex;
+          justify-content:space-between;
+          gap:14px;
+          font-size:14px;
+          color:var(--td-gray);
+        }
+        .mini-row strong{
+          color:var(--td-black);
+          font-size:14px;
+        }
+
+        .detail-layout{
+          display:grid;
+          grid-template-columns:minmax(0,1fr) 320px;
+          gap:24px;
+        }
+        .content-stack{
+          display:grid;
+          gap:24px;
+        }
+        .section-card{
+          border:1px solid var(--td-border);
+          background:var(--td-white);
+          overflow:hidden;
+        }
+        .section-head{
+          padding:24px 24px 0;
+        }
+        .section-kicker{
+          display:inline-block;
+          margin-bottom:8px;
+          color:var(--td-orange);
+          font-size:13px;
+          font-weight:700;
+          letter-spacing:.08em;
+          text-transform:uppercase;
+        }
+        .section-head h2{
+          margin:0;
+          font-size:30px;
+          line-height:1.1;
+          letter-spacing:-.02em;
+        }
+        .section-body{
+          padding:20px 24px 24px;
+        }
+        .trip-highlights{
+          display:grid;
+          grid-template-columns:repeat(3,1fr);
+          gap:14px;
+          margin-bottom:18px;
+        }
+        .highlight-box{
+          border-top:2px solid var(--td-orange);
+          padding-top:12px;
+        }
+        .highlight-box span{
+          display:block;
+          font-size:12px;
+          color:var(--td-gray);
+          margin-bottom:6px;
+        }
+        .highlight-box strong{
+          display:block;
+          font-size:18px;
+          line-height:1.45;
+        }
+        .body-copy{
+          display:grid;
+          gap:14px;
+        }
+        .body-copy p{
+          margin:0;
+          font-size:16px;
+          line-height:1.8;
+          color:#202020;
+        }
+
+        .meeting-card{
+          display:grid;
+          grid-template-columns:1.1fr .9fr;
+          gap:18px;
+        }
+        .map-box{
+          min-height:260px;
+          border:1px solid var(--td-border);
+          background:
+            linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.18)),
+            linear-gradient(135deg, #f4efe7 25%, #ebe2d4 25%, #ebe2d4 50%, #f4efe7 50%, #f4efe7 75%, #ebe2d4 75%, #ebe2d4 100%);
+          background-size:100% 100%, 32px 32px;
+          position:relative;
+          overflow:hidden;
+        }
+        .map-grid{
+          position:absolute;
+          inset:0;
+          background-image:
+            linear-gradient(rgba(0,0,0,.06) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(0,0,0,.06) 1px, transparent 1px);
+          background-size:44px 44px;
+        }
+        .map-pin{
+          position:absolute;
+          left:55%;
+          top:44%;
+          width:22px;
+          height:22px;
+          border-radius:50% 50% 50% 0;
+          transform:rotate(-45deg);
+          background:var(--td-orange);
+          box-shadow:0 0 0 8px rgba(210,97,50,.12);
+        }
+        .map-pin::after{
+          content:"";
+          position:absolute;
+          width:8px;
+          height:8px;
+          background:#fff;
+          border-radius:50%;
+          top:7px;
+          left:7px;
+        }
+        .map-link{
+          position:absolute;
+          left:16px;
+          right:16px;
+          bottom:16px;
+          display:flex;
+          justify-content:space-between;
+          align-items:center;
+          gap:14px;
+          background:rgba(255,255,255,.86);
+          border:1px solid rgba(0,0,0,.08);
+          padding:12px 14px;
+        }
+        .map-link strong{font-size:15px}
+        .map-link a{
+          color:var(--td-orange);
+          font-weight:700;
+          white-space:nowrap;
+        }
+        .meeting-info{
+          display:grid;
+          gap:14px;
+        }
+        .info-block{
+          border:1px solid var(--td-border);
+          padding:16px;
+          background:var(--td-soft);
+        }
+        .info-block span{
+          display:block;
+          color:var(--td-gray);
+          font-size:12px;
+          margin-bottom:6px;
+        }
+        .info-block strong{
+          display:block;
+          font-size:17px;
+          line-height:1.5;
+        }
+
+        .package-grid{
+          display:grid;
+          grid-template-columns:repeat(2,1fr);
+          gap:16px;
+        }
+        .package-card{
+          border:1px solid var(--td-border);
+          padding:20px;
+          background:var(--td-white);
+          transition:transform .2s ease, border-color .2s ease;
+        }
+        .package-card:hover{
+          transform:translateY(-3px);
+          border-color:rgba(210,97,50,.45);
+        }
+        .package-card.featured{
+          background:var(--td-black);
+          color:var(--td-white);
+          border-color:var(--td-black);
+        }
+        .package-card .badge{
+          display:inline-flex;
+          align-items:center;
+          padding:7px 12px;
+          min-height:32px;
+          border-radius:999px;
+          background:var(--td-soft);
+          color:var(--td-orange);
+          font-size:12px;
+          font-weight:700;
+          margin-bottom:14px;
+        }
+        .package-card.featured .badge{
+          background:rgba(221,198,154,.16);
+          color:var(--td-sand);
+        }
+        .package-card h3{
+          margin:0 0 8px;
+          font-size:24px;
+          line-height:1.15;
+          letter-spacing:-.02em;
+        }
+        .package-price{
+          margin-bottom:14px;
+          font-size:14px;
+          color:var(--td-gray);
+        }
+        .package-card.featured .package-price{color:rgba(255,255,255,.72)}
+        .package-price strong{
+          font-size:32px;
+          line-height:1;
+          color:inherit;
+          margin-right:6px;
+        }
+        .package-card.featured .package-price strong{color:var(--td-white)}
+        .package-card ul{
+          margin:0;
+          padding-left:18px;
+          display:grid;
+          gap:10px;
+          font-size:15px;
+          line-height:1.7;
+        }
+
+        .include-grid{
+          display:grid;
+          grid-template-columns:repeat(2,1fr);
+          gap:16px;
+        }
+        .include-box{
+          border:1px solid var(--td-border);
+          padding:20px;
+          min-height:100%;
+        }
+        .include-box h3{
+          margin:0 0 14px;
+          font-size:22px;
+          line-height:1.2;
+        }
+        .include-box.included{
+          background:var(--td-soft);
+        }
+        .include-box.excluded{
+          background:#fafafa;
+        }
+        .bullet-list{
+          margin:0;
+          padding:0;
+          list-style:none;
+          display:grid;
+          gap:12px;
+        }
+        .bullet-list li{
+          position:relative;
+          padding-left:22px;
+          font-size:15px;
+          line-height:1.7;
+        }
+        .bullet-list li::before{
+          content:"";
+          position:absolute;
+          left:0;
+          top:10px;
+          width:10px;
+          height:10px;
+          border-radius:50%;
+          background:var(--td-orange);
+        }
+        .excluded .bullet-list li::before{
+          background:var(--td-steel);
+        }
+
+        .side-stack{
+          display:grid;
+          gap:20px;
+          align-content:start;
+        }
+        .side-card{
+          border:1px solid var(--td-border);
+          background:var(--td-white);
+          padding:20px;
+        }
+        .side-card h3{
+          margin:0 0 16px;
+          font-size:22px;
+          line-height:1.2;
+        }
+        .host-card{
+          background:var(--td-black);
+          color:var(--td-white);
+          border-color:var(--td-black);
+        }
+        .host-top{
+          display:flex;
+          gap:14px;
+          align-items:center;
+          margin-bottom:14px;
+        }
+        .host-avatar{
+          width:58px;
+          height:58px;
+          border-radius:50%;
+          background:var(--td-sand);
+          color:var(--td-black);
+          display:flex;
+          align-items:center;
+          justify-content:center;
+          font-size:24px;
+          font-weight:800;
+          flex:0 0 auto;
+        }
+        .host-top strong{
+          display:block;
+          font-size:18px;
+          margin-bottom:2px;
+        }
+        .host-top span{
+          color:rgba(255,255,255,.7);
+          font-size:14px;
+        }
+        .host-card p{
+          margin:0;
+          color:rgba(255,255,255,.82);
+          font-size:15px;
+          line-height:1.7;
+        }
+        .timeline{
+          display:grid;
+          gap:14px;
+        }
+        .timeline-item{
+          display:grid;
+          grid-template-columns:58px 1fr;
+          gap:12px;
+          align-items:start;
+        }
+        .timeline-time{
+          font-size:13px;
+          color:var(--td-orange);
+          font-weight:700;
+          padding-top:3px;
+        }
+        .timeline-item strong{
+          display:block;
+          font-size:15px;
+          margin-bottom:3px;
+        }
+        .timeline-item span{
+          display:block;
+          font-size:14px;
+          color:var(--td-gray);
+          line-height:1.6;
+        }
+        .check-list{
+          margin:0;
+          padding:0;
+          list-style:none;
+          display:grid;
+          gap:10px;
+        }
+        .check-list li{
+          display:flex;
+          gap:10px;
+          font-size:15px;
+          line-height:1.6;
+          color:#232323;
+        }
+        .check-list li::before{
+          content:"●";
+          color:var(--td-orange);
+          flex:0 0 auto;
+        }
+        .sticky-cta{
+          position:sticky;
+          bottom:14px;
+          backdrop-filter:blur(18px);
+          background:rgba(255,255,255,.88);
+          border:1px solid var(--td-border);
+          padding:16px;
+        }
+        .sticky-cta-top{
+          display:flex;
+          justify-content:space-between;
+          gap:12px;
+          margin-bottom:14px;
+          align-items:flex-end;
+        }
+        .sticky-cta-top span{
+          font-size:13px;
+          color:var(--td-gray);
+        }
+        .sticky-cta-top strong{
+          display:block;
+          font-size:28px;
+          line-height:1;
+        }
+
+        @media (max-width: 1080px){
+          .trip-hero,
+          .detail-layout{
+            grid-template-columns:1fr;
+          }
+          .booking-panel,
+          .hero-gallery{min-height:auto}
+          .side-stack{grid-template-columns:repeat(2,1fr)}
+          .sticky-cta{position:static}
+        }
+        @media (max-width: 760px){
+          .trip-page{width:min(100% - 24px, 100%)}
+          .gallery-main{min-height:360px;padding:22px}
+          .gallery-thumbs{grid-template-columns:repeat(2,1fr)}
+          .fact-grid,
+          .trip-highlights,
+          .meeting-card,
+          .package-grid,
+          .include-grid,
+          .side-stack{
+            grid-template-columns:1fr;
+          }
+          .panel-head,
+          .panel-body,
+          .section-head,
+          .section-body,
+          .side-card{padding-left:18px;padding-right:18px}
+          .price-block{align-items:start;flex-direction:column}
+          .price-main{text-align:left}
+          .thumb{min-height:112px}
+        }
+      </style>
+
+      <div class="trip-page">
+        <nav class="trip-breadcrumb" aria-label="เส้นทางหน้าปัจจุบัน">
+          <a href="./home.html">หน้าแรก</a>
+          <span>/</span>
+          <a href="./trip-search-listing.html">ค้นหาทริป</a>
+          <span>/</span>
+          <span aria-current="page">ดอยหลวงเชียงดาว Summit Camp 2 วัน 1 คืน</span>
+        </nav>
+
+        <section class="trip-hero" aria-label="ข้อมูลเด่นของทริป">
+          <div class="hero-gallery">
+            <div class="gallery-main" id="gallery-main">
+              <div class="gallery-labels">
+                <span class="tag-chip accent">Adventure Hiking</span>
+                <span class="tag-chip">เปิดรับจองอยู่</span>
+                <span class="tag-chip">ระดับกลางถึงค่อนข้างยาก</span>
+              </div>
+
+              <div class="gallery-caption">
+                <span class="gallery-kicker">Trip Detail</span>
+                <h1 id="gallery-title">ดอยหลวงเชียงดาว Summit Camp</h1>
+                <p id="gallery-desc">ทริปเดินป่าขึ้นยอดดอยสำหรับนักเดินทางสายผจญภัย ชมทะเลหมอกยามเช้า นอนแคมป์กลางธรรมชาติ และเดินร่วมทีมเล็กที่ดูแลง่ายโดยไกด์ท้องถิ่นมากประสบการณ์</p>
+              </div>
+            </div>
+
+            <div class="gallery-thumbs" role="tablist" aria-label="รูปภาพทริป">
+              <button class="thumb active" type="button" role="tab" aria-selected="true"
+                data-title="ดอยหลวงเชียงดาว Summit Camp"
+                data-desc="ทริปเดินป่าขึ้นยอดดอยสำหรับนักเดินทางสายผจญภัย ชมทะเลหมอกยามเช้า นอนแคมป์กลางธรรมชาติ และเดินร่วมทีมเล็กที่ดูแลง่ายโดยไกด์ท้องถิ่นมากประสบการณ์"
+                data-bg="linear-gradient(180deg, rgba(0,0,0,.12), rgba(0,0,0,.62)), url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='900' viewBox='0 0 1200 900'%3E%3Crect fill='%23111416' width='1200' height='900'/%3E%3Cpath fill='%23272b30' d='M0 568L150 482l94 45 98-145 110 73 87-127 84 57 147-145 96 83 91-62 158 250V900H0z'/%3E%3Cpath fill='%23363a40' d='M0 649l102-58 86 26 141-102 114 64 156-149 120 83 112-53 169 189V900H0z'/%3E%3Cpath fill='%23d26132' fill-opacity='.78' d='M807 181c0-49 41-90 92-90s92 41 92 90-41 89-92 89-92-40-92-89z'/%3E%3C/svg%3E&quot;) center/cover no-repeat"
+                style="--bg:linear-gradient(135deg,#4b3b2c,#1c1f24);">
+                <strong>วิวซัมมิท</strong>
+                <span>ทะเลหมอกยามเช้า</span>
+              </button>
+              <button class="thumb" type="button" role="tab" aria-selected="false"
+                data-title="เส้นทางเดินป่าช่วงสันเขา"
+                data-desc="ระยะทางรวมประมาณ 8 กิโลเมตร ผ่านจุดชมวิวหลายช่วง เหมาะสำหรับผู้ที่มีประสบการณ์เดินเขาเบื้องต้นถึงปานกลางและต้องการทริปที่ท้าทายมากขึ้น"
+                data-bg="linear-gradient(180deg, rgba(0,0,0,.2), rgba(0,0,0,.6)), url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='900' viewBox='0 0 1200 900'%3E%3Crect fill='%2315171a' width='1200' height='900'/%3E%3Cpath fill='%2330393f' d='M0 625l104-74 146 69 127-163 110 61 140-114 103 54 102-85 268 252V900H0z'/%3E%3Cpath fill='%23464d54' d='M0 703l145-39 118-76 106 29 150-104 111 88 138-98 112 65 220 135V900H0z'/%3E%3Cpath fill='%23ddc69a' fill-opacity='.85' d='M228 202h186v32H228z'/%3E%3C/svg%3E&quot;) center/cover no-repeat"
+                style="--bg:linear-gradient(135deg,#586068,#202327);">
+                <strong>เส้นทางสันเขา</strong>
+                <span>วิวกว้าง 360 องศา</span>
+              </button>
+              <button class="thumb" type="button" role="tab" aria-selected="false"
+                data-title="แคมป์กลางคืนบนดอย"
+                data-desc="พักค้างคืนแบบเต็นท์บนพื้นที่กางแคมป์ที่ทีมงานเตรียมไว้ พร้อมอาหารเย็น เครื่องดื่มร้อน และบรีฟแผนการเดินขึ้นยอดเช้าวันถัดไป"
+                data-bg="linear-gradient(180deg, rgba(0,0,0,.18), rgba(0,0,0,.68)), url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='900' viewBox='0 0 1200 900'%3E%3Crect fill='%230f1114' width='1200' height='900'/%3E%3Cpath fill='%2325292d' d='M0 649l145-112 94 45 124-122 140 101 116-97 104 57 146-88 231 216V900H0z'/%3E%3Ccircle cx='884' cy='167' r='82' fill='%23ddc69a' fill-opacity='.92'/%3E%3Cpath fill='%23d26132' fill-opacity='.85' d='M367 646l56-91 54 91zM474 646l48-77 47 77zM583 646l61-105 60 105z'/%3E%3C/svg%3E&quot;) center/cover no-repeat"
+                style="--bg:linear-gradient(135deg,#27211d,#131416);">
+                <strong>โซนแคมป์</strong>
+                <span>พักเต็นท์พร้อมอาหารเย็น</span>
+              </button>
+              <button class="thumb" type="button" role="tab" aria-selected="false"
+                data-title="ทีมไกด์และการดูแลระหว่างทาง"
+                data-desc="มีไกด์นำทาง ผู้ช่วยประจำท้ายแถว และชุดปฐมพยาบาลเบื้องต้น ดูแลจังหวะเดินให้เหมาะกับสมาชิกในกรุ๊ปเพื่อความปลอดภัยตลอดทริป"
+                data-bg="linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,.64)), url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='900' viewBox='0 0 1200 900'%3E%3Crect fill='%23171717' width='1200' height='900'/%3E%3Cpath fill='%23353638' d='M0 589l155-84 124 95 133-132 126 53 104-74 108 69 121-92 229 165V900H0z'/%3E%3Ccircle cx='314' cy='349' r='58' fill='%23b4bbbf' fill-opacity='.55'/%3E%3Ccircle cx='458' cy='374' r='58' fill='%23b4bbbf' fill-opacity='.55'/%3E%3Ccircle cx='605' cy='358' r='58' fill='%23b4bbbf' fill-opacity='.55'/%3E%3C/svg%3E&quot;) center/cover no-repeat"
+                style="--bg:linear-gradient(135deg,#6e767a,#1f2123);">
+                <strong>ทีมดูแลทริป</strong>
+                <span>ไกด์ท้องถิ่นและผู้ช่วย</span>
+              </button>
+            </div>
+          </div>
+
+          <aside class="booking-panel" aria-label="กล่องจองทริป">
+            <div class="panel-head">
+              <div class="panel-status">
+                <span class="status-pill open">เปิดรับจอง</span>
+                <span class="status-pill seat">เหลือ 6 ที่นั่ง</span>
+              </div>
+              <div class="price-block">
+                <div>
+                  <h2>ราคาเริ่มต้นต่อคน</h2>
+                </div>
+                <div class="price-main">
+                  <strong>฿3,900</strong>
+                  <span>รวมค่าทีมดูแลและค่าเข้าอุทยาน</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-body">
+              <div class="fact-grid">
+                <div class="fact-card">
+                  <span>วันเดินทาง</span>
+                  <strong>14–15 พฤศจิกายน 2569</strong>
+                </div>
+                <div class="fact-card">
+                  <span>ระยะเวลา</span>
+                  <strong>2 วัน 1 คืน</strong>
+                </div>
+                <div class="fact-card">
+                  <span>ประเภททริป</span>
+                  <strong>เดินป่า / แคมป์</strong>
+                </div>
+                <div class="fact-card">
+                  <span>กลุ่มเป้าหมาย</span>
+                  <strong>อายุ 18–55 ปี</strong>
+                </div>
+              </div>
+
+              <p class="panel-note">
+                เหมาะสำหรับนักท่องเที่ยวที่ต้องการขึ้นดอยแบบมีทีมดูแลครบ พร้อมจุดนัดหมายชัดเจน รายละเอียดแพ็กเกจ และการชำระเงินหลังจองผ่านระบบ
+              </p>
+
+              <div class="cta-stack">
+                <a class="btn-cta btn-primary" href="./login-register.html">จองทริป</a>
+                <a class="btn-cta btn-secondary" href="./login-register.html">เข้าสู่ระบบ</a>
+              </div>
+
+              <div class="mini-list" aria-label="ข้อมูลเพิ่มเติม">
+                <div class="mini-row"><span>ผู้จัดทริป</span><strong>North Ridge Outdoor</strong></div>
+                <div class="mini-row"><span>จุดเริ่มเดิน</span><strong>หน่วยจัดการต้นน้ำแม่ตะมาน</strong></div>
+                <div class="mini-row"><span>การชำระเงิน</span><strong>PromptPay / โอนบัญชี</strong></div>
+                <div class="mini-row"><span>ระดับกิจกรรม</span><strong>ปานกลางถึงค่อนข้างยาก</strong></div>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="detail-layout" aria-label="รายละเอียดทริปทั้งหมด">
+          <div class="content-stack">
+            <article class="section-card">
+              <div class="section-head">
+                <span class="section-kicker">รายละเอียดทริป</span>
+                <h2>ประสบการณ์ขึ้นยอดดอยสำหรับสายลุยที่อยากได้ทั้งวิวและระบบจัดการที่ชัดเจน</h2>
+              </div>
+              <div class="section-body">
+                <div class="trip-highlights">
+                  <div class="highlight-box">
+                    <span>ระยะเดินรวม</span>
+                    <strong>ประมาณ 8 กม.</strong>
+                  </div>
+                  <div class="highlight-box">
+                    <span>จำนวนสมาชิก</span>
+                    <strong>12 คน / กรุ๊ป</strong>
+                  </div>
+                  <div class="highlight-box">
+                    <span>ความสูงสูงสุด</span>
+                    <strong>2,175 ม.</strong>
+                  </div>
+                </div>
+
+                <div class="body-copy">
+                  <p>ทริปนี้ออกแบบสำหรับนักท่องเที่ยวที่ชื่นชอบกิจกรรมกลางแจ้งและต้องการขึ้นดอยแบบมีการดูแลครบถ้วน ตั้งแต่การประสานจุดนัดหมาย การจัดทีมไกด์ การเตรียมแคมป์ และการจัดการรายชื่อผู้ร่วมเดินทางผ่านระบบเดียวกัน</p>
+                  <p>วันแรกเริ่มจากการรวมตัวที่เชียงใหม่ช่วงเช้า จากนั้นเดินทางต่อไปยังจุดลงทะเบียนและเริ่มเดินเข้าพื้นที่ เส้นทางมีทั้งช่วงป่าสน สันเขา และจุดชมวิวหลายตำแหน่ง ช่วงเย็นตั้งแคมป์ รับประทานอาหาร และพักผ่อนเพื่อขึ้นจุดชมวิวซันไรซ์ในวันถัดไป</p>
+                  <p>เหมาะกับผู้ที่ออกกำลังกายสม่ำเสมอ สามารถแบกสัมภาระส่วนตัวได้ และยอมรับสภาพอากาศกลางแจ้งบนภูเขาได้ดี หากเคยมีประสบการณ์เดินเขามาบ้างจะช่วยให้สนุกกับทริปมากขึ้น</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="section-card">
+              <div class="section-head">
+                <span class="section-kicker">จุดนัดหมายและแผนที่</span>
+                <h2>ขึ้นรถพร้อมกันที่เชียงใหม่ และมีลิงก์แผนที่สำหรับเดินทางไปจุดรวมตัว</h2>
+              </div>
+              <div class="section-body">
+                <div class="meeting-card">
+                  <div class="map-box" aria-label="แผนที่จุดนัดหมาย">
+                    <div class="map-grid" aria-hidden="true"></div>
+                    <div class="map-pin" aria-hidden="true"></div>
+                    <div class="map-link">
+                      <div>
+                        <strong>จุดนัดหมาย: ลานจอดรถหน้าปั๊ม ปตท. แม่ริม</strong>
+                      </div>
+                      <a href="https://maps.google.com" target="_blank" rel="noopener">เปิดแผนที่</a>
+                    </div>
+                  </div>
+
+                  <div class="meeting-info">
+                    <div class="info-block">
+                      <span>เวลานัดหมาย</span>
+                      <strong>05:30 น. วันศุกร์ที่ 14 พฤศจิกายน 2569</strong>
+                    </div>
+                    <div class="info-block">
+                      <span>การเดินทางไปจุดเริ่มเดิน</span>
+                      <strong>รถตู้ของทริปออกเวลา 06:00 น. ใช้เวลาประมาณ 2.5–3 ชั่วโมง</strong>
+                    </div>
+                    <div class="info-block">
+                      <span>หมายเหตุสำคัญ</span>
+                      <strong>กรุณามาถึงก่อนเวลานัดอย่างน้อย 20 นาที และเตรียมบัตรประชาชนสำหรับลงทะเบียนเข้าอุทยาน</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="section-card">
+              <div class="section-head">
+                <span class="section-kicker">ราคาแพ็กเกจ</span>
+                <h2>เลือกแพ็กเกจให้เหมาะกับรูปแบบการเดินทางของคุณ</h2>
+              </div>
+              <div class="section-body">
+                <div class="package-grid">
+                  <div class="package-card featured">
+                    <span class="badge">แพ็กเกจแนะนำ</span>
+                    <h3>Standard Join Trip</h3>
+                    <div class="package-price"><strong>฿3,900</strong>ต่อคน</div>
+                    <ul>
+                      <li>รวมรถตู้ไป-กลับจากเชียงใหม่</li>
+                      <li>รวมค่าธรรมเนียมเข้าพื้นที่และลูกหาบส่วนกลาง</li>
+                      <li>รวมอาหาร 3 มื้อ + เครื่องดื่มร้อนช่วงแคมป์</li>
+                      <li>รวมทีมไกด์ท้องถิ่นและประกันอุบัติเหตุการเดินทาง</li>
+                    </ul>
+                  </div>
+
+                  <div class="package-card">
+                    <span class="badge">สำหรับคนมีรถเอง</span>
+                    <h3>Self Drive Package</h3>
+                    <div class="package-price"><strong>฿3,200</strong>ต่อคน</div>
+                    <ul>
+                      <li>นัดพบที่จุดลงทะเบียนหน่วยจัดการต้นน้ำแม่ตะมาน</li>
+                      <li>รวมค่าเข้าอุทยานและทีมไกด์นำทาง</li>
+                      <li>รวมอาหารและอุปกรณ์แคมป์ส่วนกลาง</li>
+                      <li>เหมาะสำหรับผู้ที่ต้องการเดินทางเองและลดค่าเดินทางรวม</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="section-card">
+              <div class="section-head">
+                <span class="section-kicker">ข้อมูลรวม / ไม่รวม</span>
+                <h2>เช็กรายการให้ครบก่อนตัดสินใจจอง</h2>
+              </div>
+              <div class="section-body">
+                <div class="include-grid">
+                  <div class="include-box included">
+                    <h3>สิ่งที่รวมในแพ็กเกจ</h3>
+                    <ul class="bullet-list">
+                      <li>ค่าบริการทีมงานนำทริปและผู้ช่วยประจำกลุ่ม</li>
+                      <li>ค่าธรรมเนียมเข้าอุทยานและค่าอนุญาตขึ้นพื้นที่</li>
+                      <li>อาหารตามโปรแกรม น้ำดื่มส่วนกลาง และเครื่องดื่มร้อน</li>
+                      <li>เต็นท์นอน 2 คน / หลัง และอุปกรณ์แคมป์ส่วนกลาง</li>
+                      <li>ประกันอุบัติเหตุการเดินทางวงเงินตามเงื่อนไขบริษัทประกัน</li>
+                    </ul>
+                  </div>
+
+                  <div class="include-box excluded">
+                    <h3>สิ่งที่ไม่รวมในแพ็กเกจ</h3>
+                    <ul class="bullet-list">
+                      <li>รองเท้าเดินป่า เสื้อกันฝน และอุปกรณ์ส่วนตัว</li>
+                      <li>ค่าใช้จ่ายส่วนตัวนอกเหนือจากโปรแกรมหลัก</li>
+                      <li>ค่าลูกหาบสัมภาระส่วนตัวแบบรายบุคคล</li>
+                      <li>ค่าที่พักหรือการเดินทางก่อนและหลังวันทริปนอกเหนือจากที่ระบุ</li>
+                      <li>ค่าเสียหายจากอุปกรณ์ที่ผู้เดินทางยืมหรือใช้งานไม่เหมาะสม</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <aside class="side-stack" aria-label="ข้อมูลเสริมของทริป">
+            <section class="side-card host-card">
+              <h3>ผู้จัดทริป</h3>
+              <div class="host-top">
+                <div class="host-avatar" aria-hidden="true">N</div>
+                <div>
+                  <strong>North Ridge Outdoor</strong>
+                  <span>ไกด์เดินป่าและทัวร์ผจญภัยขนาดเล็ก</span>
+                </div>
+              </div>
+              <p>ดูแลทริปแนวเดินป่าและแคมป์ในภาคเหนือมากกว่า 6 ปี เน้นกรุ๊ปเล็ก บรีฟชัด และจัดการรายชื่อผู้ร่วมทริปอย่างเป็นระบบ</p>
+            </section>
+
+            <section class="side-card">
+              <h3>กำหนดการโดยสรุป</h3>
+              <div class="timeline">
+                <div class="timeline-item">
+                  <div class="timeline-time">05:30</div>
+                  <div>
+                    <strong>รวมตัวที่เชียงใหม่</strong>
+                    <span>เช็กชื่อ โหลดสัมภาระ และบรีฟการเดินทาง</span>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-time">09:15</div>
+                  <div>
+                    <strong>เริ่มเดินเข้าพื้นที่</strong>
+                    <span>แบ่งจังหวะเดินตามความพร้อมของสมาชิก</span>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-time">18:00</div>
+                  <div>
+                    <strong>ตั้งแคมป์และรับประทานอาหาร</strong>
+                    <span>พักค้างคืน เตรียมพร้อมสำหรับชมวิวเช้า</span>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-time">06:00</div>
+                  <div>
+                    <strong>ชมพระอาทิตย์ขึ้นและเดินลง</strong>
+                    <span>เก็บสัมภาระ เดินกลับ และเดินทางเข้าเมือง</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="side-card">
+              <h3>ควรเตรียมอะไรบ้าง</h3>
+              <ul class="check-list">
+                <li>รองเท้าเดินป่าดอกยึดเกาะดี</li>
+                <li>เสื้อกันฝนหรือเสื้อกันลม</li>
+                <li>ไฟฉายคาดหัวและพาวเวอร์แบงก์</li>
+                <li>ยาประจำตัวและของใช้ส่วนตัวจำเป็น</li>
+                <li>กระเป๋าเป้ขนาดเหมาะสมสำหรับค้างคืน</li>
+              </ul>
+            </section>
+
+            <section class="side-card sticky-cta">
+              <div class="sticky-cta-top">
+                <div>
+                  <span>แพ็กเกจเริ่มต้น</span>
+                  <strong>฿3,900</strong>
+                </div>
+                <span>เหลือ 6 ที่</span>
+              </div>
+              <div class="cta-stack">
+                <a class="btn-cta btn-primary" href="./login-register.html">จองทริป</a>
+                <a class="btn-cta btn-secondary" href="./login-register.html">เข้าสู่ระบบ</a>
+              </div>
+            </section>
+          </aside>
+        </section>
+      </div>
+
+      <script>
+        (function () {
+          const tabs = Array.from(document.querySelectorAll('.thumb'));
+          const main = document.getElementById('gallery-main');
+          const title = document.getElementById('gallery-title');
+          const desc = document.getElementById('gallery-desc');
+
+          tabs.forEach((tab) => {
+            tab.addEventListener('click', () => {
+              tabs.forEach((item) => {
+                item.classList.remove('active');
+                item.setAttribute('aria-selected', 'false');
+              });
+
+              tab.classList.add('active');
+              tab.setAttribute('aria-selected', 'true');
+              main.style.background = tab.dataset.bg;
+              title.textContent = tab.dataset.title;
+              desc.textContent = tab.dataset.desc;
+            });
+          });
+        })();
+      </script>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <h2>Tripder</h2>
+          <p>แพลตฟอร์มสำหรับนักท่องเที่ยวและผู้จัดทริปแนวผจญภัย</p>
+          <p>รวมทริป ค้นหาง่าย จองสะดวก และจัดการการเดินทางได้อย่างมืออาชีพ</p>
+        </div>
+
+        <div class="footer-meta">
+          <h3 class="footer-title">ติดต่อเรา</h3>
+          <p>อีเมล: hello@tripder.co</p>
+          <p>โทร: 02-000-0000</p>
+          <p>เวลาทำการ: ทุกวัน 09:00 - 18:00 น.</p>
+        </div>
+
+        <div>
+          <h3 class="footer-title">ลิงก์ด่วน</h3>
+          <nav class="footer-links" aria-label="ลิงก์ส่วนท้าย">
+            <a href="./home.html">หน้าแรก</a>
+            <a href="./trip-search-listing.html">ค้นหาทริป</a>
+            <a href="./trip-detail.html">รายละเอียดทริป</a>
+            <a href="./login-register.html">เข้าสู่ระบบ / สมัครสมาชิก</a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 Tripder. ระบบเว็บไซต์สาธารณะสำหรับการค้นหาและจองทริปท่องเที่ยวแนวผจญภัย</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./shared.js"></script>
+</body>
+</html>

@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tripder - เทมเพลตส่วนกลางเว็บไซต์สาธารณะ</title>
+  <meta name="description" content="Tripder ระบบจัดการและค้นหาทริปท่องเที่ยวแนวผจญภัยสำหรับนักท่องเที่ยวและผู้จัดทัวร์" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./shared.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="./home.html" aria-label="Tripder หน้าแรก">
+          <span class="brand-mark" aria-hidden="true">T</span>
+          <span class="brand-text">
+            <span class="brand-name">Tripder</span>
+            <span class="brand-tagline">ค้นหาทริปผจญภัยทั่วโลก จองง่าย จัดการครบในที่เดียว</span>
+          </span>
+        </a>
+
+        <nav class="primary-nav" aria-label="เมนูหลักเว็บไซต์">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="./home.html" data-page="home.html">หน้าแรก</a></li>
+            <li><a class="nav-link" href="./trip-search-listing.html" data-page="trip-search-listing.html">ค้นหาทริป</a></li>
+            <li><a class="nav-link" href="./trip-detail.html" data-page="trip-detail.html">รายละเอียดทริป</a></li>
+            <li><a class="nav-link" href="./login-register.html" data-page="login-register.html">เข้าสู่ระบบ / สมัครสมาชิก</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <a class="action-link" href="./login-register.html">เข้าสู่ระบบ</a>
+          <a class="action-link primary" href="./login-register.html">สมัครสมาชิก</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="page-content">
+      <style>
+        #page-content {
+          background: #ffffff;
+          color: #000000;
+        }
+
+        .trip-search-page {
+          font-family: "DB Heavent", "Noto Sans Thai", Arial, Helvetica, sans-serif;
+          color: #000000;
+          background: #ffffff;
+        }
+
+        .search-hero {
+          background: #000000;
+          color: #ffffff;
+          padding: 48px 24px 40px;
+        }
+
+        .search-hero__inner,
+        .search-layout,
+        .curated-strip__inner {
+          width: min(1200px, calc(100% - 32px));
+          margin: 0 auto;
+        }
+
+        .search-hero__kicker {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          padding: 8px 16px;
+          border: 1px solid rgba(221, 198, 154, 0.4);
+          border-radius: 999px;
+          color: #ddc69a;
+          font-size: 15px;
+          letter-spacing: 0.04em;
+          text-transform: uppercase;
+          margin-bottom: 18px;
+        }
+
+        .search-hero h1 {
+          margin: 0;
+          font-size: clamp(34px, 6vw, 68px);
+          line-height: 0.98;
+          letter-spacing: -0.03em;
+          font-weight: 800;
+          max-width: 760px;
+        }
+
+        .search-hero p {
+          margin: 18px 0 0;
+          font-size: 20px;
+          line-height: 1.5;
+          color: #b4bbbf;
+          max-width: 760px;
+        }
+
+        .search-layout {
+          display: grid;
+          grid-template-columns: 320px minmax(0, 1fr);
+          gap: 28px;
+          padding: 28px 0 56px;
+          align-items: start;
+        }
+
+        .filter-panel {
+          position: sticky;
+          top: 24px;
+          background: #ffffff;
+          border: 1px solid #b4bbbf;
+          border-radius: 24px;
+          padding: 24px;
+        }
+
+        .filter-panel__header {
+          display: flex;
+          align-items: flex-start;
+          justify-content: space-between;
+          gap: 16px;
+          margin-bottom: 18px;
+        }
+
+        .filter-panel__title {
+          margin: 0;
+          font-size: 30px;
+          line-height: 1.05;
+          letter-spacing: -0.02em;
+        }
+
+        .filter-panel__meta {
+          margin: 8px 0 0;
+          color: #6e767a;
+          font-size: 16px;
+        }
+
+        .filter-group {
+          border-top: 1px solid #b4bbbf;
+          padding-top: 18px;
+          margin-top: 18px;
+        }
+
+        .filter-group:first-of-type {
+          border-top: 0;
+          margin-top: 0;
+          padding-top: 0;
+        }
+
+        .filter-group h2 {
+          margin: 0 0 12px;
+          font-size: 20px;
+          line-height: 1.2;
+        }
+
+        .chip-grid {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+        }
+
+        .chip-option {
+          position: relative;
+        }
+
+        .chip-option input {
+          position: absolute;
+          opacity: 0;
+          pointer-events: none;
+        }
+
+        .chip-option span {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          min-height: 44px;
+          padding: 10px 16px;
+          border-radius: 999px;
+          border: 1px solid #b4bbbf;
+          background: #ffffff;
+          color: #000000;
+          font-size: 16px;
+          transition: all 0.22s ease;
+          cursor: pointer;
+        }
+
+        .chip-option input:checked + span,
+        .chip-option:hover span {
+          background: #000000;
+          color: #ffffff;
+          border-color: #000000;
+        }
+
+        .field-label {
+          display: block;
+          font-size: 16px;
+          color: #6e767a;
+          margin-bottom: 8px;
+        }
+
+        .filter-input,
+        .filter-select {
+          width: 100%;
+          min-height: 48px;
+          border-radius: 16px;
+          border: 1px solid #b4bbbf;
+          padding: 0 16px;
+          font-family: inherit;
+          font-size: 16px;
+          color: #000000;
+          background: #ffffff;
+          transition: border-color 0.2s ease, transform 0.2s ease;
+          box-sizing: border-box;
+        }
+
+        .filter-input:focus,
+        .filter-select:focus {
+          outline: none;
+          border-color: #d26132;
+          transform: translateY(-1px);
+        }
+
+        .filter-actions {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 12px;
+          margin-top: 22px;
+        }
+
+        .btn-search-page {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          min-height: 46px;
+          padding: 0 20px;
+          border-radius: 999px;
+          text-decoration: none;
+          border: 1px solid #000000;
+          font-size: 17px;
+          font-weight: 700;
+          transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+          cursor: pointer;
+          font-family: inherit;
+        }
+
+        .btn-search-page:active {
+          transform: scale(0.97);
+        }
+
+        .btn-search-page--primary {
+          background: #d26132;
+          border-color: #d26132;
+          color: #ffffff;
+        }
+
+        .btn-search-page--primary:hover {
+          background: #000000;
+          border-color: #000000;
+        }
+
+        .btn-search-page--secondary {
+          background: #ffffff;
+          color: #000000;
+        }
+
+        .btn-search-page--secondary:hover {
+          background: #ddc69a;
+          border-color: #ddc69a;
+        }
+
+        .results-panel {
+          min-width: 0;
+        }
+
+        .results-toolbar {
+          display: flex;
+          align-items: flex-end;
+          justify-content: space-between;
+          gap: 20px;
+          margin-bottom: 24px;
+          padding: 0 2px;
+        }
+
+        .results-toolbar h2 {
+          margin: 0;
+          font-size: 34px;
+          line-height: 1.05;
+          letter-spacing: -0.02em;
+        }
+
+        .results-toolbar p {
+          margin: 8px 0 0;
+          color: #6e767a;
+          font-size: 17px;
+        }
+
+        .results-stats {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+          justify-content: flex-end;
+        }
+
+        .stat-pill {
+          display: inline-flex;
+          align-items: center;
+          min-height: 40px;
+          padding: 0 14px;
+          border-radius: 999px;
+          background: #f7f7f7;
+          border: 1px solid #b4bbbf;
+          color: #000000;
+          font-size: 15px;
+        }
+
+        .trip-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 22px;
+        }
+
+        .trip-card {
+          background: #ffffff;
+          border: 1px solid #b4bbbf;
+          border-radius: 28px;
+          overflow: hidden;
+          transition: transform 0.22s ease, border-color 0.22s ease;
+        }
+
+        .trip-card:hover {
+          transform: translateY(-4px);
+          border-color: #d26132;
+        }
+
+        .trip-card__media {
+          position: relative;
+          height: 250px;
+          overflow: hidden;
+          background: #000000;
+        }
+
+        .trip-card__media img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+          transition: transform 0.35s ease, opacity 0.35s ease;
+        }
+
+        .trip-card:hover .trip-card__media img {
+          transform: scale(1.04);
+          opacity: 0.88;
+        }
+
+        .trip-card__badges {
+          position: absolute;
+          top: 16px;
+          left: 16px;
+          right: 16px;
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+
+        .badge {
+          display: inline-flex;
+          align-items: center;
+          min-height: 32px;
+          padding: 0 12px;
+          border-radius: 999px;
+          font-size: 14px;
+          font-weight: 700;
+        }
+
+        .badge--accent {
+          background: #d26132;
+          color: #ffffff;
+        }
+
+        .badge--soft {
+          background: rgba(255, 255, 255, 0.9);
+          color: #000000;
+        }
+
+        .trip-card__body {
+          padding: 22px;
+        }
+
+        .trip-card__location {
+          margin: 0 0 8px;
+          font-size: 15px;
+          color: #6e767a;
+        }
+
+        .trip-card__title {
+          margin: 0;
+          font-size: 29px;
+          line-height: 1.08;
+          letter-spacing: -0.02em;
+        }
+
+        .trip-card__desc {
+          margin: 12px 0 16px;
+          font-size: 17px;
+          line-height: 1.55;
+          color: #6e767a;
+        }
+
+        .trip-meta {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 12px;
+          margin-bottom: 18px;
+        }
+
+        .trip-meta__item {
+          padding: 14px 16px;
+          border-radius: 18px;
+          background: #f8f8f8;
+          border: 1px solid #ececec;
+        }
+
+        .trip-meta__label {
+          display: block;
+          font-size: 14px;
+          color: #6e767a;
+          margin-bottom: 4px;
+        }
+
+        .trip-meta__value {
+          display: block;
+          font-size: 18px;
+          font-weight: 700;
+          color: #000000;
+        }
+
+        .trip-card__footer {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 16px;
+          border-top: 1px solid #ececec;
+          padding-top: 18px;
+        }
+
+        .trip-price {
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+        }
+
+        .trip-price__label {
+          font-size: 14px;
+          color: #6e767a;
+        }
+
+        .trip-price__value {
+          font-size: 28px;
+          line-height: 1;
+          font-weight: 800;
+          color: #000000;
+        }
+
+        .trip-price__value small {
+          font-size: 15px;
+          font-weight: 500;
+          color: #6e767a;
+          margin-left: 4px;
+        }
+
+        .trip-cta {
+          white-space: nowrap;
+        }
+
+        .curated-strip {
+          background: #000000;
+          color: #ffffff;
+          padding: 44px 0 52px;
+        }
+
+        .curated-strip__inner {
+          display: grid;
+          grid-template-columns: 1.1fr 1fr;
+          gap: 24px;
+          align-items: center;
+        }
+
+        .curated-strip h2 {
+          margin: 0;
+          font-size: clamp(28px, 4vw, 48px);
+          line-height: 1.02;
+          letter-spacing: -0.02em;
+        }
+
+        .curated-strip p {
+          margin: 14px 0 0;
+          font-size: 18px;
+          line-height: 1.5;
+          color: #b4bbbf;
+          max-width: 700px;
+        }
+
+        .curated-tags {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+          justify-content: flex-start;
+        }
+
+        .curated-tag {
+          display: inline-flex;
+          align-items: center;
+          min-height: 40px;
+          padding: 0 14px;
+          border-radius: 999px;
+          border: 1px solid rgba(221, 198, 154, 0.45);
+          color: #ddc69a;
+          font-size: 15px;
+        }
+
+        @media (max-width: 1023px) {
+          .search-layout {
+            grid-template-columns: 1fr;
+          }
+
+          .filter-panel {
+            position: static;
+          }
+
+          .trip-grid {
+            grid-template-columns: 1fr;
+          }
+
+          .curated-strip__inner {
+            grid-template-columns: 1fr;
+          }
+        }
+
+        @media (max-width: 640px) {
+          .search-hero {
+            padding: 34px 16px 28px;
+          }
+
+          .search-hero__inner,
+          .search-layout,
+          .curated-strip__inner {
+            width: min(100% - 24px, 1200px);
+          }
+
+          .search-layout {
+            padding-top: 18px;
+            padding-bottom: 40px;
+          }
+
+          .filter-panel {
+            padding: 18px;
+            border-radius: 20px;
+          }
+
+          .results-toolbar {
+            flex-direction: column;
+            align-items: flex-start;
+          }
+
+          .results-stats {
+            justify-content: flex-start;
+          }
+
+          .trip-card__media {
+            height: 220px;
+          }
+
+          .trip-meta {
+            grid-template-columns: 1fr;
+          }
+
+          .trip-card__footer {
+            flex-direction: column;
+            align-items: stretch;
+          }
+
+          .trip-cta {
+            width: 100%;
+          }
+
+          .trip-cta .btn-search-page {
+            width: 100%;
+          }
+        }
+      </style>
+
+      <div class="trip-search-page">
+        <section class="search-hero" aria-labelledby="search-page-title">
+          <div class="search-hero__inner">
+            <span class="search-hero__kicker">Tripder Search</span>
+            <h1 id="search-page-title">ค้นหาทริปผจญภัยที่ใช่ สำหรับปลายทางต่อไปของคุณ</h1>
+            <p>เลือกประเภทกิจกรรม สถานที่ และช่วงเวลาเดินทาง เพื่อดูทริปที่เปิดรับจองจากผู้จัดทริปแนว adventure ทั่วไทยและต่างประเทศ</p>
+          </div>
+        </section>
+
+        <section class="curated-strip" aria-label="หมวดกิจกรรมยอดนิยม">
+          <div class="curated-strip__inner">
+            <div>
+              <h2>จากเทรลบนยอดดอย ถึงทะเลลึก เลือกสไตล์การผจญภัยในแบบของคุณ</h2>
+              <p>สำรวจทริปเดินป่า ปีนเขา ดำน้ำ วิ่งเทรล และกิจกรรม outdoor ที่กำลังเปิดขาย พร้อมรายละเอียดครบก่อนตัดสินใจจอง</p>
+            </div>
+            <div class="curated-tags">
+              <span class="curated-tag">เดินป่า</span>
+              <span class="curated-tag">ปีนเขา</span>
+              <span class="curated-tag">ดำน้ำ</span>
+              <span class="curated-tag">วิ่งเทรล</span>
+              <span class="curated-tag">แคมป์ปิ้ง</span>
+              <span class="curated-tag">ไตรกีฬา</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="search-layout" aria-label="ส่วนค้นหาและรายการทริป">
+          <aside class="filter-panel" aria-label="ตัวกรองค้นหาทริป">
+            <div class="filter-panel__header">
+              <div>
+                <h2 class="filter-panel__title">ตัวกรองทริป</h2>
+                <p class="filter-panel__meta">คัดเฉพาะทริปที่คุณสนใจได้ทันที</p>
+              </div>
+            </div>
+
+            <form>
+              <div class="filter-group">
+                <h2>ประเภทกิจกรรม</h2>
+                <div class="chip-grid">
+                  <label class="chip-option">
+                    <input type="radio" name="activity" checked />
+                    <span>ทั้งหมด</span>
+                  </label>
+                  <label class="chip-option">
+                    <input type="radio" name="activity" />
+                    <span>เดินป่า</span>
+                  </label>
+                  <label class="chip-option">
+                    <input type="radio" name="activity" />
+                    <span>ปีนเขา</span>
+                  </label>
+                  <label class="chip-option">
+                    <input type="radio" name="activity" />
+                    <span>ดำน้ำ</span>
+                  </label>
+                  <label class="chip-option">
+                    <input type="radio" name="activity" />
+                    <span>วิ่งเทรล</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="filter-group">
+                <h2>สถานที่ / ประเทศ</h2>
+                <label class="field-label" for="location-filter">เลือกปลายทาง</label>
+                <select class="filter-select" id="location-filter" name="location">
+                  <option>ทั้งหมด</option>
+                  <option>เชียงใหม่, ไทย</option>
+                  <option>เชียงราย, ไทย</option>
+                  <option>กระบี่, ไทย</option>
+                  <option>พังงา, ไทย</option>
+                  <option>เลห์ ลาดักห์, อินเดีย</option>
+                  <option>เนปาล</option>
+                  <option>บาหลี, อินโดนีเซีย</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <h2>วันที่เดินทาง</h2>
+                <label class="field-label" for="date-filter">เริ่มเดินทาง</label>
+                <input class="filter-input" id="date-filter" name="depart-date" type="date" value="2026-07-12" />
+              </div>
+
+              <div class="filter-actions">
+                <button class="btn-search-page btn-search-page--secondary" type="reset">ล้างตัวกรอง</button>
+              </div>
+            </form>
+          </aside>
+
+          <div class="results-panel">
+            <div class="results-toolbar">
+              <div>
+                <h2>รายการทริปที่เปิดขาย</h2>
+                <p>แสดงทริปที่ค้นหาได้สำหรับนักท่องเที่ยวทั่วไป พร้อมรายละเอียดวันเดินทาง ราคา และจำนวนที่นั่งคงเหลือ</p>
+              </div>
+              <div class="results-stats" aria-label="สรุปผลการค้นหา">
+                <span class="stat-pill">พบ 12 ทริป</span>
+                <span class="stat-pill">ช่วงเดินทาง ก.ค. 2026</span>
+                <span class="stat-pill">ยอดนิยมสูงสุด</span>
+              </div>
+            </div>
+
+            <div class="trip-grid">
+              <article class="trip-card">
+                <div class="trip-card__media">
+                  <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80" alt="ทริปเดินป่าดอยหลวงเชียงดาว" />
+                  <div class="trip-card__badges">
+                    <span class="badge badge--accent">เดินป่า</span>
+                    <span class="badge badge--soft">เปิดรับ 6 ที่นั่ง</span>
+                  </div>
+                </div>
+                <div class="trip-card__body">
+                  <p class="trip-card__location">เชียงใหม่, ไทย</p>
+                  <h3 class="trip-card__title">พิชิตดอยหลวงเชียงดาว 3 วัน 2 คืน</h3>
+                  <p class="trip-card__desc">ทริป trekking สำหรับสายภูเขา ชมทะเลหมอก เดินเส้นทางธรรมชาติ พร้อมทีมไกด์ท้องถิ่นและอุปกรณ์แคมป์พื้นฐาน</p>
+
+                  <div class="trip-meta">
+                    <div class="trip-meta__item">
+                      <span class="trip-meta__label">วันเดินทาง</span>
+                      <span class="trip-meta__value">12 - 14 ก.ค. 2026</span>
+                    </div>
+                    <div class="trip-meta__item">
+                      <span class="trip-meta__label">ระดับความยาก</span>
+                      <span class="trip-meta__value">ปานกลาง</span>
+                    </div>
+                    <div class="trip-meta__item">
+                      <span class="trip-meta__label">ผู้จัดทริป</span>
+                      <span class="trip-meta__value">Trail North Co.</span>
+                    </div>
+                    <div class="trip-meta__item">
+                      <span class="trip-meta__label">จำนวนคน</span>
+                      <span class="trip-meta__value">10 คน</span>
+                    </div>
+                  </div>
+
+                  <div class="trip-card__footer">
+                    <div class="trip-price">
+                      <span class="trip-price__label">ราคาเริ่มต้น</span>
+                      <span class="trip-price__value">฿4,900<small>/คน</small></span>
+                    </div>
+                    <div class="trip-cta">
+                      <a class="btn-search-page btn-search-page--primary" href="./trip-detail.html">ดูรายละเอียดทริป</a>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="trip-card">
+                <div class="trip-card__media">
+                  <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80" alt="ทริปดำน้ำหมู่เกาะสิมิลัน" />
+                  <div class="trip-card__badges">
+                    <span class="badge badge--accent">ดำน้ำ</span>
+                    <span class="badge badge--soft">ขายดี</span>
+                  </div>
+                </div>
+                <div class="trip-card__body">
+                  <p class="trip-card__location">พังงา, ไทย</p>
+                  <h3 class="trip-card__title">Scuba Weekend หมู่เกาะสิมิลัน</h3>
+                  <p class="trip-card__desc">แพ็กเกจดำน้ำสำหรับนักดำน้ำที่มีใบรับรองแล้ว รวมเรือสปีดโบ๊ต อาหารกลางวัน ค่าธรรมเนียมอุทยาน และ Dive Master ดูแลตลอดทริป</p>
+
+                  <div class="trip-meta">
+                    <div class="trip-meta__item">
+                      <span class="trip-meta__label">วันเดินทาง</span>
+                      <span class="trip-meta__value">19 - 20 ก.ค. 2026</span>
+                    </div>
+                    <div class="trip-meta__item">
+                      <span class="trip-meta__label">ระดับความยาก</span>
+                      <span class="trip-meta__value">เริ่มต้น - ปานกลาง</span>
+                    </div>
+                    <div class="trip-meta__item">
+                      <span class="trip-meta__label">ผู้จัดทริป</span>
+                      <span class="trip-meta__value">Blue Current Dive</span>
+                    </div>
+                    <div class="trip-meta__item">
+                      <span class="trip-meta__label">จำนวนคน</span>
+                      <span class="trip-meta__value">14 คน</span>
+                    </div>
+                  </div>
+
+                  <div class="trip-card__footer">
+                    <div class="trip-price">
+                      <span class="trip-price__label">ราคาเริ่มต้น</span>
+                      <span class="trip-price__value">฿8,700<small>/คน</small></span>
+                    </div>
+                    <div class="trip-cta">
+                      <a class="btn-search-page btn-search-page--primary" href="./trip-detail.html">ดูรายละเอียดทริป</a>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="trip-card">
+                <div class="trip-card__media">
+                  <img src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=1200&q=80" alt="ทริปวิ่งเทรลดอยอินทนนท์" />
+                  <div class="trip-card__badges">
+                    <span class="badge badge--accent">วิ่งเทรล</span>
+                    <span class="badge badge--soft">รับสมัครต่อเนื่อง</span>
+                  </div>
+                </div>
+                <div class="trip-card__body">
+                  <p class="trip-card__location">เชียงใหม่, ไทย</p>
+                  <h3 class="trip-card__title">Trail Camp อินทนนท์ เตรียมตัวลงสนาม</h3>
+                  <p class="trip-card__desc">ค่ายฝึกวิ่งเทรล 2 วัน พร้อมโค้ชวิ่ง โปรแกรมซ้อม hill repeat การประเมิน gear และการฟื้นฟูร่างกายหลังวิ่งระยะไกล</p>
+
+                  <div class="trip-meta">
+                    <div class="trip-meta__item">
+                      <span class="trip-meta__label">วันเดินทาง</span>
+                      <span class="trip-meta__value">26 - 27 ก.ค. 2026</span>
+                    </div>
+                    <div class="trip-meta__item">
+                      <span class="trip-meta__label">ระดับความยาก</span>
+                      <span class="trip-meta__value">ปานกลาง - สูง</span>
+                    </div>
+                    <div class="trip-meta__item">
+                      <span class="trip-meta__label">ผู้จัดทริป</span>
+                      <span class="trip-meta__value">Run Wild Studio</span>
+                    </div>
+                    <div class="trip-meta__item">
+                      <span class="trip-meta__label">จำนวนคน</span>
+                      <span class="trip-meta__value">18 คน</span>
+                    </div>
+                  </div>
+
+                  <div class="trip-card__footer">
+                    <div class="trip-price">
+                      <span class="trip-price__label">ราคาเริ่มต้น</span>
+                      <span class="trip-price__value">฿3,200<small>/คน</small></span>
+                    </div>
+                    <div class="trip-cta">
+                      <a class="btn-search-page btn-search-page--primary" href="./trip-detail.html">ดูรายละเอียดทริป</a>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="trip-card">
+                <div class="trip-card__media">
+                  <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80" alt="ทริปปีนเขาเลห์ลาดักห์" />
+                  <div class="trip-card__badges">
+                    <span class="badge badge--accent">ปีนเขา</span>
+                    <span class="badge badge--soft">ต่างประเทศ</span>
+                  </div>
+                </div>
+                <div class="trip-card__body">
+                  <p class="trip-card__location">เลห์ ลาดักห์, อินเดีย</p>
+                  <h3 class="trip-card__title">Ladakh High Pass Trek Expedition</h3>
+                  <p class="trip-card__desc">ทริปเดินเขาระดับสูงสำหรับสาย adventure ตัวจริง ผ่านหมู่บ้านบนเทือกเขาหิมาลัย พร้อมทีม local guide รถ support และแผน acclimatization</p>
+
+                  <div class="trip-meta">
+                    <div class="trip-meta__item">
+                      <span class="trip-meta__label">วันเดินทาง</span>
+                      <span class="trip-meta__value">05 - 12 ส.ค. 2026</span>
+                    </div>
+                    <div class="trip-meta__item">
+                      <span class="trip-meta__label">ระดับความยาก</span>
+                      <span class="trip-meta__value">สูง</span>
+                    </div>
+                    <div class="trip-meta__item">
+                      <span class="trip-meta__label">ผู้จัดทริป</span>
+                      <span class="trip-meta__value">Summit Beyond</span>
+                    </div>
+                    <div class="trip-meta__item">
+                      <span class="trip-meta__label">จำนวนคน</span>
+                      <span class="trip-meta__value">8 คน</span>
+                    </div>
+                  </div>
+
+                  <div class="trip-card__footer">
+                    <div class="trip-price">
+                      <span class="trip-price__label">ราคาเริ่มต้น</span>
+                      <span class="trip-price__value">฿42,500<small>/คน</small></span>
+                    </div>
+                    <div class="trip-cta">
+                      <a class="btn-search-page btn-search-page--primary" href="./trip-detail.html">ดูรายละเอียดทริป</a>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <h2>Tripder</h2>
+          <p>แพลตฟอร์มสำหรับนักท่องเที่ยวและผู้จัดทริปแนวผจญภัย</p>
+          <p>รวมทริป ค้นหาง่าย จองสะดวก และจัดการการเดินทางได้อย่างมืออาชีพ</p>
+        </div>
+
+        <div class="footer-meta">
+          <h3 class="footer-title">ติดต่อเรา</h3>
+          <p>อีเมล: hello@tripder.co</p>
+          <p>โทร: 02-000-0000</p>
+          <p>เวลาทำการ: ทุกวัน 09:00 - 18:00 น.</p>
+        </div>
+
+        <div>
+          <h3 class="footer-title">ลิงก์ด่วน</h3>
+          <nav class="footer-links" aria-label="ลิงก์ส่วนท้าย">
+            <a href="./home.html">หน้าแรก</a>
+            <a href="./trip-search-listing.html">ค้นหาทริป</a>
+            <a href="./trip-detail.html">รายละเอียดทริป</a>
+            <a href="./login-register.html">เข้าสู่ระบบ / สมัครสมาชิก</a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 Tripder. ระบบเว็บไซต์สาธารณะสำหรับการค้นหาและจองทริปท่องเที่ยวแนวผจญภัย</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./shared.js"></script>
+</body>
+</html>

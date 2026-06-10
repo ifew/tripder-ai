@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tripder Member Portal</title>
+  <meta name="description" content="เทมเพลตโครงสร้างร่วมสำหรับพื้นที่สมาชิกของ Tripder" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./shared.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">T</div>
+          <div class="brand-text">
+            <p class="brand-name">Tripder</p>
+            <p class="brand-tagline">พื้นที่สมาชิกสำหรับนักท่องเที่ยวและผู้จัดทัวร์ผจญภัย</p>
+          </div>
+        </div>
+
+        <nav class="top-nav" aria-label="เมนูหลักสมาชิก">
+          <a class="top-nav-link nav-link" href="./member-dashboard.html">แดชบอร์ดสมาชิก</a>
+          <a class="top-nav-link nav-link" href="./profile-settings.html">ตั้งค่าโปรไฟล์</a>
+          <a class="top-nav-link nav-link" href="./my-bookings.html">การจองของฉัน</a>
+          <a class="top-nav-link nav-link" href="./booking-detail-payment.html">รายละเอียดการจองและชำระเงิน</a>
+          <a class="top-nav-link nav-link" href="./organizer-upgrade-request.html">คำขออัปเกรดเป็นผู้จัดทัวร์</a>
+          <a class="top-nav-link nav-link" href="./notification-center.html">ศูนย์การแจ้งเตือน</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="app-layout">
+      <aside class="sidebar">
+        <p class="sidebar-label">Member Portal</p>
+        <h2 class="sidebar-title">เมนูการใช้งานสมาชิก</h2>
+
+        <nav class="side-nav" aria-label="เมนูนำทางภายในพื้นที่สมาชิก">
+          <a class="side-nav-link nav-link" href="./member-dashboard.html">
+            <span class="side-nav-name">Member Dashboard</span>
+            <span class="side-nav-desc">หน้า landing หลังเข้าสู่ระบบของสมาชิก</span>
+          </a>
+
+          <a class="side-nav-link nav-link" href="./profile-settings.html">
+            <span class="side-nav-name">Profile Settings</span>
+            <span class="side-nav-desc">จัดการข้อมูลสมาชิก</span>
+          </a>
+
+          <a class="side-nav-link nav-link" href="./my-bookings.html">
+            <span class="side-nav-name">My Bookings</span>
+            <span class="side-nav-desc">ติดตามรายการ booking ของตนเอง</span>
+          </a>
+
+          <a class="side-nav-link nav-link" href="./booking-detail-payment.html">
+            <span class="side-nav-name">Booking Detail / Payment</span>
+            <span class="side-nav-desc">แสดงข้อมูลการจองและการชำระเงิน</span>
+          </a>
+
+          <a class="side-nav-link nav-link" href="./organizer-upgrade-request.html">
+            <span class="side-nav-name">Organizer Upgrade Request</span>
+            <span class="side-nav-desc">ยื่นคำขอเป็นผู้จัดทัวร์</span>
+          </a>
+
+          <a class="side-nav-link nav-link" href="./notification-center.html">
+            <span class="side-nav-name">Notification Center</span>
+            <span class="side-nav-desc">ดูแจ้งเตือนภายในระบบ</span>
+          </a>
+        </nav>
+      </aside>
+
+      <section class="content-panel">
+        <div class="content-head">
+          <div class="content-kicker">Tripder สมาชิก</div>
+          <h1 class="content-title">ศูนย์กลางการใช้งานสำหรับสมาชิก Tripder</h1>
+          <p class="content-subtitle">โครงสร้างหน้านี้ถูกออกแบบให้ใช้งานร่วมกันทุกหน้าในพื้นที่สมาชิก เพื่อให้ประสบการณ์ใช้งานสม่ำเสมอ ชัดเจน และรองรับทั้งมือถือและเดสก์ท็อป</p>
+        </div>
+
+        <main id="page-content">
+          <style>
+            #page-content{
+              color:#000000;
+            }
+            #page-content *{
+              box-sizing:border-box;
+            }
+            .profile-page{
+              display:grid;
+              gap:24px;
+            }
+            .profile-hero{
+              background:#000000;
+              color:#ffffff;
+              border:1px solid #6e767a;
+              border-radius:24px;
+              padding:28px;
+              display:grid;
+              grid-template-columns:minmax(0,1.4fr) minmax(280px,0.9fr);
+              gap:24px;
+              overflow:hidden;
+              position:relative;
+            }
+            .profile-hero::after{
+              content:"";
+              position:absolute;
+              inset:auto -40px -60px auto;
+              width:220px;
+              height:220px;
+              border-radius:50%;
+              background:rgba(210,97,50,0.18);
+              filter:blur(8px);
+            }
+            .profile-kicker{
+              display:inline-flex;
+              align-items:center;
+              gap:8px;
+              padding:8px 14px;
+              border:1px solid rgba(221,198,154,0.45);
+              border-radius:999px;
+              color:#ddc69a;
+              font-size:13px;
+              letter-spacing:0.02em;
+              margin:0 0 16px;
+            }
+            .profile-title{
+              margin:0 0 10px;
+              font-size:36px;
+              line-height:1.05;
+              font-weight:800;
+              letter-spacing:-0.03em;
+            }
+            .profile-subtitle{
+              margin:0;
+              max-width:760px;
+              color:#b4bbbf;
+              font-size:16px;
+              line-height:1.7;
+            }
+            .hero-meta{
+              display:grid;
+              gap:12px;
+              align-content:start;
+            }
+            .meta-card{
+              border:1px solid rgba(180,187,191,0.22);
+              border-radius:20px;
+              padding:18px;
+              background:rgba(255,255,255,0.03);
+              backdrop-filter:blur(8px);
+            }
+            .meta-label{
+              margin:0 0 6px;
+              font-size:12px;
+              text-transform:uppercase;
+              letter-spacing:0.08em;
+              color:#b4bbbf;
+            }
+            .meta-value{
+              margin:0;
+              font-size:18px;
+              color:#ffffff;
+              font-weight:700;
+            }
+            .meta-helper{
+              margin:6px 0 0;
+              font-size:14px;
+              color:#ddc69a;
+            }
+            .profile-layout{
+              display:grid;
+              grid-template-columns:minmax(0,1.7fr) minmax(280px,0.9fr);
+              gap:24px;
+              align-items:start;
+            }
+            .form-stack{
+              display:grid;
+              gap:20px;
+            }
+            .section-card{
+              background:#ffffff;
+              border:1px solid #b4bbbf;
+              border-radius:24px;
+              overflow:hidden;
+            }
+            .section-head{
+              padding:22px 24px 0;
+            }
+            .section-title{
+              margin:0;
+              font-size:24px;
+              line-height:1.15;
+              color:#000000;
+              font-weight:800;
+              letter-spacing:-0.02em;
+            }
+            .section-desc{
+              margin:8px 0 0;
+              color:#6e767a;
+              font-size:15px;
+              line-height:1.7;
+            }
+            .section-body{
+              padding:22px 24px 24px;
+              display:grid;
+              gap:18px;
+            }
+            .form-grid{
+              display:grid;
+              grid-template-columns:repeat(2,minmax(0,1fr));
+              gap:16px;
+            }
+            .form-field{
+              display:grid;
+              gap:8px;
+            }
+            .form-field.full{
+              grid-column:1 / -1;
+            }
+            .form-label{
+              font-size:14px;
+              font-weight:700;
+              color:#000000;
+            }
+            .input-shell,
+            .textarea-shell,
+            .select-shell{
+              width:100%;
+              border:1px solid #b4bbbf;
+              border-radius:18px;
+              background:#ffffff;
+              transition:border-color .2s ease, transform .2s ease, background-color .2s ease;
+            }
+            .input-shell:focus-within,
+            .textarea-shell:focus-within,
+            .select-shell:focus-within{
+              border-color:#d26132;
+              transform:translateY(-1px);
+              background:#fffdf9;
+            }
+            .input-shell input,
+            .select-shell select{
+              width:100%;
+              border:none;
+              outline:none;
+              background:transparent;
+              padding:15px 16px;
+              font-size:16px;
+              color:#000000;
+              font-family:inherit;
+            }
+            .textarea-shell textarea{
+              width:100%;
+              min-height:112px;
+              border:none;
+              outline:none;
+              background:transparent;
+              padding:15px 16px;
+              font-size:16px;
+              color:#000000;
+              resize:vertical;
+              font-family:inherit;
+              line-height:1.6;
+            }
+            .field-note{
+              margin:0;
+              font-size:13px;
+              color:#6e767a;
+              line-height:1.5;
+            }
+            .radio-row{
+              display:flex;
+              flex-wrap:wrap;
+              gap:10px;
+            }
+            .radio-pill{
+              position:relative;
+            }
+            .radio-pill input{
+              position:absolute;
+              inset:0;
+              opacity:0;
+              cursor:pointer;
+            }
+            .radio-pill span{
+              display:inline-flex;
+              align-items:center;
+              min-height:44px;
+              padding:10px 16px;
+              border-radius:999px;
+              border:1px solid #b4bbbf;
+              color:#000000;
+              background:#ffffff;
+              transition:all .2s ease;
+              font-size:14px;
+              font-weight:700;
+            }
+            .radio-pill input:checked + span{
+              background:#000000;
+              border-color:#000000;
+              color:#ffffff;
+            }
+            .checkbox-grid{
+              display:grid;
+              grid-template-columns:repeat(2,minmax(0,1fr));
+              gap:12px;
+            }
+            .check-card{
+              position:relative;
+            }
+            .check-card input{
+              position:absolute;
+              inset:0;
+              opacity:0;
+              cursor:pointer;
+            }
+            .check-card span{
+              display:flex;
+              align-items:center;
+              gap:10px;
+              min-height:52px;
+              border:1px solid #b4bbbf;
+              border-radius:18px;
+              padding:12px 14px;
+              background:#ffffff;
+              transition:all .2s ease;
+              font-size:15px;
+              color:#000000;
+            }
+            .check-card span::before{
+              content:"";
+              width:16px;
+              height:16px;
+              border-radius:4px;
+              border:1.5px solid #6e767a;
+              flex:0 0 16px;
+              transition:all .2s ease;
+            }
+            .check-card input:checked + span{
+              border-color:#d26132;
+              background:#fff8f4;
+            }
+            .check-card input:checked + span::before{
+              background:#d26132;
+              border-color:#d26132;
+              box-shadow:inset 0 0 0 3px #fff8f4;
+            }
+            .side-stack{
+              display:grid;
+              gap:20px;
+            }
+            .summary-card{
+              background:#f7f7f7;
+              border:1px solid #b4bbbf;
+              border-radius:24px;
+              padding:22px;
+            }
+            .summary-title{
+              margin:0 0 16px;
+              font-size:20px;
+              color:#000000;
+              font-weight:800;
+              letter-spacing:-0.02em;
+            }
+            .identity-card{
+              background:#000000;
+              color:#ffffff;
+              border-radius:22px;
+              padding:22px;
+              border:1px solid #6e767a;
+            }
+            .avatar{
+              width:72px;
+              height:72px;
+              border-radius:50%;
+              display:grid;
+              place-items:center;
+              background:#d26132;
+              color:#ffffff;
+              font-size:28px;
+              font-weight:800;
+              margin-bottom:16px;
+            }
+            .identity-name{
+              margin:0;
+              font-size:24px;
+              font-weight:800;
+              letter-spacing:-0.03em;
+            }
+            .identity-role{
+              margin:6px 0 0;
+              color:#ddc69a;
+              font-size:15px;
+            }
+            .identity-mail{
+              margin:10px 0 0;
+              color:#b4bbbf;
+              font-size:14px;
+              word-break:break-word;
+            }
+            .status-list{
+              display:grid;
+              gap:12px;
+              margin-top:18px;
+            }
+            .status-item{
+              display:flex;
+              justify-content:space-between;
+              align-items:center;
+              gap:12px;
+              padding:12px 14px;
+              border-radius:16px;
+              background:#ffffff;
+              border:1px solid #b4bbbf;
+            }
+            .status-name{
+              margin:0;
+              font-size:14px;
+              color:#6e767a;
+            }
+            .status-value{
+              margin:0;
+              font-size:14px;
+              font-weight:700;
+              color:#000000;
+            }
+            .tag{
+              display:inline-flex;
+              align-items:center;
+              justify-content:center;
+              min-height:32px;
+              padding:6px 12px;
+              border-radius:999px;
+              font-size:13px;
+              font-weight:700;
+            }
+            .tag.ok{
+              background:#fff8f4;
+              color:#d26132;
+              border:1px solid rgba(210,97,50,0.35);
+            }
+            .tag.soft{
+              background:#f2efe8;
+              color:#6e767a;
+              border:1px solid rgba(110,118,122,0.2);
+            }
+            .hint-list{
+              display:grid;
+              gap:12px;
+              margin:0;
+              padding:0;
+              list-style:none;
+            }
+            .hint-item{
+              padding:14px 16px;
+              border-radius:18px;
+              background:#ffffff;
+              border:1px solid #b4bbbf;
+            }
+            .hint-item strong{
+              display:block;
+              margin-bottom:4px;
+              color:#000000;
+              font-size:15px;
+            }
+            .hint-item span{
+              color:#6e767a;
+              font-size:14px;
+              line-height:1.6;
+            }
+            .action-bar{
+              display:flex;
+              justify-content:space-between;
+              align-items:center;
+              gap:16px;
+              padding:18px 22px;
+              border-top:1px solid #b4bbbf;
+              background:#fcfcfc;
+            }
+            .save-note{
+              margin:0;
+              color:#6e767a;
+              font-size:14px;
+              line-height:1.6;
+            }
+            .primary-btn{
+              border:none;
+              outline:none;
+              background:#d26132;
+              color:#ffffff;
+              border-radius:999px;
+              padding:14px 24px;
+              min-height:48px;
+              font-size:16px;
+              font-weight:800;
+              cursor:pointer;
+              transition:transform .2s ease, opacity .2s ease, background-color .2s ease;
+            }
+            .primary-btn:hover{
+              transform:translateY(-1px);
+              background:#b9552d;
+            }
+            .primary-btn:active{
+              transform:scale(.96);
+            }
+            .bookmark-card{
+              background:#ffffff;
+              border:1px solid #b4bbbf;
+              border-radius:22px;
+              padding:18px;
+            }
+            .bookmark-top{
+              display:flex;
+              justify-content:space-between;
+              align-items:flex-start;
+              gap:12px;
+              margin-bottom:14px;
+            }
+            .bookmark-title{
+              margin:0;
+              font-size:18px;
+              font-weight:800;
+              color:#000000;
+            }
+            .bookmark-desc{
+              margin:6px 0 0;
+              color:#6e767a;
+              font-size:14px;
+              line-height:1.6;
+            }
+            .booking-preview{
+              display:grid;
+              gap:10px;
+            }
+            .preview-line{
+              display:flex;
+              justify-content:space-between;
+              gap:12px;
+              padding:10px 0;
+              border-bottom:1px dashed #b4bbbf;
+            }
+            .preview-line:last-child{
+              border-bottom:none;
+              padding-bottom:0;
+            }
+            .preview-label{
+              color:#6e767a;
+              font-size:14px;
+            }
+            .preview-value{
+              color:#000000;
+              font-size:14px;
+              font-weight:700;
+              text-align:right;
+            }
+            @media (max-width: 980px){
+              .profile-hero,
+              .profile-layout{
+                grid-template-columns:1fr;
+              }
+            }
+            @media (max-width: 720px){
+              .profile-title{
+                font-size:29px;
+              }
+              .form-grid,
+              .checkbox-grid{
+                grid-template-columns:1fr;
+              }
+              .action-bar{
+                flex-direction:column;
+                align-items:stretch;
+              }
+              .primary-btn{
+                width:100%;
+              }
+            }
+          </style>
+
+          <div class="profile-page">
+            <section class="profile-hero" aria-labelledby="profile-page-title">
+              <div>
+                <p class="profile-kicker">Profile Settings · จัดการข้อมูลสมาชิก</p>
+                <h2 class="profile-title" id="profile-page-title">โปรไฟล์ที่พร้อมสำหรับทุกการจองทริปผจญภัย</h2>
+                <p class="profile-subtitle">อัปเดตข้อมูลส่วนตัว เบอร์ติดต่อ อีเมล และข้อมูลที่ใช้ซ้ำสำหรับการ booking เพื่อให้การจองครั้งถัดไปรวดเร็วขึ้น ทั้งสำหรับนักท่องเที่ยวและผู้จัดทัวร์</p>
+              </div>
+
+              <div class="hero-meta">
+                <div class="meta-card">
+                  <p class="meta-label">สถานะบัญชี</p>
+                  <p class="meta-value">สมาชิกใช้งานปกติ</p>
+                  <p class="meta-helper">อัปเดตล่าสุด 27 พฤษภาคม 2569 · 14:20 น.</p>
+                </div>
+                <div class="meta-card">
+                  <p class="meta-label">บทบาทปัจจุบัน</p>
+                  <p class="meta-value">นักท่องเที่ยว + ผู้จัดทัวร์</p>
+                  <p class="meta-helper">สามารถใช้ข้อมูลเดียวกันซ้ำในการจองและติดต่อได้</p>
+                </div>
+              </div>
+            </section>
+
+            <div class="profile-layout">
+              <form class="form-stack" id="profileForm">
+                <section class="section-card" aria-labelledby="personal-info-title">
+                  <div class="section-head">
+                    <h3 class="section-title" id="personal-info-title">ข้อมูลส่วนตัว</h3>
+                    <p class="section-desc">ใช้สำหรับแสดงตัวตนในระบบและช่วยให้ผู้จัดทัวร์หรือทีมงานติดต่อกลับได้อย่างถูกต้อง</p>
+                  </div>
+
+                  <div class="section-body">
+                    <div class="form-grid">
+                      <label class="form-field">
+                        <span class="form-label">ชื่อจริง</span>
+                        <div class="input-shell">
+                          <input type="text" name="firstName" value="พิมพ์ชนก" placeholder="กรอกชื่อจริง" />
+                        </div>
+                      </label>
+
+                      <label class="form-field">
+                        <span class="form-label">นามสกุล</span>
+                        <div class="input-shell">
+                          <input type="text" name="lastName" value="แสงอรุณ" placeholder="กรอกนามสกุล" />
+                        </div>
+                      </label>
+
+                      <label class="form-field">
+                        <span class="form-label">ชื่อที่แสดงในระบบ</span>
+                        <div class="input-shell">
+                          <input type="text" name="displayName" value="Pim Adventure" placeholder="เช่น Pim Adventure" />
+                        </div>
+                      </label>
+
+                      <label class="form-field">
+                        <span class="form-label">วันเกิด</span>
+                        <div class="input-shell">
+                          <input type="date" name="birthDate" value="1994-08-19" />
+                        </div>
+                      </label>
+
+                      <div class="form-field full">
+                        <span class="form-label">บทบาทการใช้งานหลัก</span>
+                        <div class="radio-row">
+                          <label class="radio-pill">
+                            <input type="radio" name="role" checked />
+                            <span>นักท่องเที่ยว</span>
+                          </label>
+                          <label class="radio-pill">
+                            <input type="radio" name="role" />
+                            <span>ผู้จัดทัวร์</span>
+                          </label>
+                          <label class="radio-pill">
+                            <input type="radio" name="role" />
+                            <span>ใช้งานทั้งสองบทบาท</span>
+                          </label>
+                        </div>
+                      </div>
+
+                      <label class="form-field full">
+                        <span class="form-label">แนะนำตัว</span>
+                        <div class="textarea-shell">
+                          <textarea name="bio" placeholder="เล่าเกี่ยวกับตัวคุณแบบสั้น ๆ">ชอบเดินป่า วิ่งเทรล และดำน้ำ เดินทางกับทริปขนาดเล็กเป็นประจำ สนใจทริปที่มีการจัดการชัดเจนและข้อมูลพร้อมก่อนออกเดินทาง</textarea>
+                        </div>
+                        <p class="field-note">คำอธิบายนี้สามารถใช้ประกอบการแนะนำตัวบนโปรไฟล์สมาชิกได้</p>
+                      </label>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="section-card" aria-labelledby="contact-info-title">
+                  <div class="section-head">
+                    <h3 class="section-title" id="contact-info-title">เบอร์ติดต่อและอีเมล</h3>
+                    <p class="section-desc">ข้อมูลช่องทางติดต่อหลักสำหรับการยืนยันการจอง การแจ้งเตือน และการประสานงานก่อนเดินทาง</p>
+                  </div>
+
+                  <div class="section-body">
+                    <div class="form-grid">
+                      <label class="form-field">
+                        <span class="form-label">เบอร์โทรศัพท์มือถือ</span>
+                        <div class="input-shell">
+                          <input type="tel" name="phone" value="089-624-5188" placeholder="08x-xxx-xxxx" />
+                        </div>
+                      </label>
+
+                      <label class="form-field">
+                        <span class="form-label">เบอร์สำรอง</span>
+                        <div class="input-shell">
+                          <input type="tel" name="backupPhone" value="081-442-9071" placeholder="08x-xxx-xxxx" />
+                        </div>
+                      </label>
+
+                      <label class="form-field full">
+                        <span class="form-label">อีเมล</span>
+                        <div class="input-shell">
+                          <input type="email" name="email" value="pim.saengarun@gmail.com" placeholder="name@example.com" />
+                        </div>
+                        <p class="field-note">ระบบจะใช้อีเมลนี้สำหรับส่งสรุปรายการ booking และการแจ้งเตือนสำคัญ</p>
+                      </label>
+
+                      <label class="form-field full">
+                        <span class="form-label">จังหวัดที่อาศัยอยู่</span>
+                        <div class="select-shell">
+                          <select name="province">
+                            <option>กรุงเทพมหานคร</option>
+                            <option>เชียงใหม่</option>
+                            <option>ชลบุรี</option>
+                            <option>ภูเก็ต</option>
+                            <option>กระบี่</option>
+                          </select>
+                        </div>
+                      </label>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="section-card" aria-labelledby="booking-default-title">
+                  <div class="section-head">
+                    <h3 class="section-title" id="booking-default-title">ข้อมูลใช้ซ้ำสำหรับ booking</h3>
+                    <p class="section-desc">ช่วยลดเวลาการกรอกข้อมูลทุกครั้งที่คุณจองทริป โดยสามารถปรับเปลี่ยนได้ภายหลังในแต่ละรายการจอง</p>
+                  </div>
+
+                  <div class="section-body">
+                    <div class="form-grid">
+                      <label class="form-field">
+                        <span class="form-label">ชื่อผู้ติดต่อฉุกเฉิน</span>
+                        <div class="input-shell">
+                          <input type="text" name="emergencyName" value="ชุติมา แสงอรุณ" placeholder="ชื่อผู้ติดต่อฉุกเฉิน" />
+                        </div>
+                      </label>
+
+                      <label class="form-field">
+                        <span class="form-label">เบอร์ผู้ติดต่อฉุกเฉิน</span>
+                        <div class="input-shell">
+                          <input type="tel" name="emergencyPhone" value="086-315-4472" placeholder="08x-xxx-xxxx" />
+                        </div>
+                      </label>
+
+                      <label class="form-field">
+                        <span class="form-label">กรุ๊ปเลือด</span>
+                        <div class="select-shell">
+                          <select name="bloodType">
+                            <option>A</option>
+                            <option selected>O</option>
+                            <option>B</option>
+                            <option>AB</option>
+                            <option>ไม่ระบุ</option>
+                          </select>
+                        </div>
+                      </label>
+
+                      <label class="form-field">
+                        <span class="form-label">ขนาดเสื้อ</span>
+                        <div class="select-shell">
+                          <select name="shirtSize">
+                            <option>S</option>
+                            <option selected>M</option>
+                            <option>L</option>
+                            <option>XL</option>
+                            <option>XXL</option>
+                          </select>
+                        </div>
+                      </label>
+
+                      <label class="form-field full">
+                        <span class="form-label">ข้อจำกัดด้านอาหาร / การแพ้อาหาร</span>
+                        <div class="textarea-shell">
+                          <textarea name="foodRestriction" placeholder="เช่น ไม่ทานเนื้อวัว / แพ้อาหารทะเล">แพ้กุ้งและปู รับประทานอาหารเผ็ดได้ระดับปานกลาง</textarea>
+                        </div>
+                      </label>
+
+                      <label class="form-field full">
+                        <span class="form-label">โรคประจำตัว / ข้อควรระวังทางสุขภาพ</span>
+                        <div class="textarea-shell">
+                          <textarea name="medicalNote" placeholder="ระบุข้อมูลที่สำคัญต่อความปลอดภัยในการเดินทาง">ไม่มีโรคประจำตัว แต่มีอาการเมารถเล็กน้อยในเส้นทางคดเคี้ยว ควรนั่งแถวหน้าเมื่อเดินทางไกล</textarea>
+                        </div>
+                      </label>
+
+                      <div class="form-field full">
+                        <span class="form-label">กิจกรรมที่สนใจเป็นพิเศษ</span>
+                        <div class="checkbox-grid">
+                          <label class="check-card">
+                            <input type="checkbox" checked />
+                            <span>เดินป่า / Trekking</span>
+                          </label>
+                          <label class="check-card">
+                            <input type="checkbox" checked />
+                            <span>วิ่งเทรล</span>
+                          </label>
+                          <label class="check-card">
+                            <input type="checkbox" />
+                            <span>ปีนหน้าผา</span>
+                          </label>
+                          <label class="check-card">
+                            <input type="checkbox" checked />
+                            <span>ดำน้ำ</span>
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="action-bar">
+                    <p class="save-note">เมื่อบันทึกแล้ว ข้อมูลนี้จะถูกนำไปเติมอัตโนมัติในแบบฟอร์มการจองครั้งถัดไป</p>
+                    <button type="submit" class="primary-btn">บันทึกข้อมูล</button>
+                  </div>
+                </section>
+              </form>
+
+              <aside class="side-stack">
+                <section class="identity-card" aria-label="ข้อมูลสมาชิกปัจจุบัน">
+                  <div class="avatar" aria-hidden="true">พ</div>
+                  <h3 class="identity-name">พิมพ์ชนก แสงอรุณ</h3>
+                  <p class="identity-role">สมาชิก Tripder · นักท่องเที่ยวและผู้จัดทัวร์</p>
+                  <p class="identity-mail">pim.saengarun@gmail.com</p>
+
+                  <div class="status-list">
+                    <div class="status-item">
+                      <p class="status-name">สถานะอีเมล</p>
+                      <span class="tag ok">ยืนยันแล้ว</span>
+                    </div>
+                    <div class="status-item">
+                      <p class="status-name">สถานะเบอร์โทร</p>
+                      <span class="tag ok">พร้อมติดต่อ</span>
+                    </div>
+                    <div class="status-item">
+                      <p class="status-name">โปรไฟล์การจอง</p>
+                      <span class="tag soft">กรอกครบ 92%</span>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="summary-card" aria-labelledby="quick-tip-title">
+                  <h3 class="summary-title" id="quick-tip-title">คำแนะนำก่อนบันทึก</h3>
+                  <ul class="hint-list">
+                    <li class="hint-item">
+                      <strong>ตรวจสอบอีเมลหลัก</strong>
+                      <span>ใช้รับรายละเอียดการจอง ใบแจ้งชำระเงิน และการเปลี่ยนแปลงของทริป</span>
+                    </li>
+                    <li class="hint-item">
+                      <strong>ใส่ผู้ติดต่อฉุกเฉินให้ครบ</strong>
+                      <span>เหมาะสำหรับกิจกรรมแนวผจญภัย เช่น เดินป่า ปีนเขา ดำน้ำ หรือวิ่งเทรล</span>
+                    </li>
+                    <li class="hint-item">
+                      <strong>อัปเดตข้อมูลสุขภาพล่าสุด</strong>
+                      <span>ช่วยให้ผู้จัดทัวร์เตรียมอุปกรณ์ อาหาร และแผนดูแลได้เหมาะสมมากขึ้น</span>
+                    </li>
+                  </ul>
+                </section>
+
+                <section class="bookmark-card" aria-labelledby="booking-reuse-title">
+                  <div class="bookmark-top">
+                    <div>
+                      <h3 class="bookmark-title" id="booking-reuse-title">ตัวอย่างข้อมูลที่ใช้ซ้ำ</h3>
+                      <p class="bookmark-desc">ข้อมูลต่อไปนี้จะถูกดึงไปแสดงตอนจองทริปโดยอัตโนมัติ</p>
+                    </div>
+                    <span class="tag ok">พร้อมใช้งาน</span>
+                  </div>
+
+                  <div class="booking-preview">
+                    <div class="preview-line">
+                      <span class="preview-label">ผู้ติดต่อฉุกเฉิน</span>
+                      <span class="preview-value">ชุติมา แสงอรุณ</span>
+                    </div>
+                    <div class="preview-line">
+                      <span class="preview-label">เบอร์ติดต่อ</span>
+                      <span class="preview-value">086-315-4472</span>
+                    </div>
+                    <div class="preview-line">
+                      <span class="preview-label">กรุ๊ปเลือด</span>
+                      <span class="preview-value">O</span>
+                    </div>
+                    <div class="preview-line">
+                      <span class="preview-label">ข้อจำกัดอาหาร</span>
+                      <span class="preview-value">แพ้อาหารทะเลบางชนิด</span>
+                    </div>
+                  </div>
+                </section>
+              </aside>
+            </div>
+          </div>
+
+          <script>
+            (function () {
+              const form = document.getElementById('profileForm');
+              if (!form) return;
+              form.addEventListener('submit', function (event) {
+                event.preventDefault();
+                const button = form.querySelector('.primary-btn');
+                const originalText = button.textContent;
+                button.textContent = 'บันทึกแล้ว';
+                button.disabled = true;
+                button.style.opacity = '0.9';
+                setTimeout(function () {
+                  button.textContent = originalText;
+                  button.disabled = false;
+                  button.style.opacity = '1';
+                }, 1800);
+              });
+            })();
+          </script>
+        </main>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <h3 class="footer-brand-name">Tripder</h3>
+          <p class="footer-text">แพลตฟอร์มจัดการทริปท่องเที่ยวแนวผจญภัยสำหรับนักเดินทางและผู้จัดทัวร์ขนาดเล็ก</p>
+          <p class="footer-text">ติดต่อทีมงาน: support@tripder.co</p>
+          <p class="footer-text">เวลาทำการ: ทุกวัน 09:00 - 18:00 น.</p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">เมนูสมาชิก</h4>
+          <div class="footer-links">
+            <a class="footer-link" href="./member-dashboard.html">แดชบอร์ดสมาชิก</a>
+            <a class="footer-link" href="./profile-settings.html">ตั้งค่าโปรไฟล์</a>
+            <a class="footer-link" href="./my-bookings.html">การจองของฉัน</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">บริการและการติดตาม</h4>
+          <div class="footer-links">
+            <a class="footer-link" href="./booking-detail-payment.html">รายละเอียดการจองและชำระเงิน</a>
+            <a class="footer-link" href="./organizer-upgrade-request.html">คำขออัปเกรดเป็นผู้จัดทัวร์</a>
+            <a class="footer-link" href="./notification-center.html">ศูนย์การแจ้งเตือน</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./shared.js"></script>
+</body>
+</html>

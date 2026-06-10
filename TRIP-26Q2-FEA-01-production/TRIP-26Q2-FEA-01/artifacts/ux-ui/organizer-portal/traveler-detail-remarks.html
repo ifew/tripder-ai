@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tripder Organizer Portal</title>
+  <meta name="description" content="เทมเพลตร่วมสำหรับพื้นที่ผู้จัดทริปของ Tripder" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Arial:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./shared.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">T</div>
+          <div class="brand-text">
+            <h1 class="brand-name">Tripder Organizer Portal</h1>
+            <p class="brand-tagline">ศูนย์กลางจัดการทริป จองทริป และรับชำระเงินสำหรับผู้จัดทัวร์</p>
+          </div>
+        </div>
+
+        <nav class="header-nav" aria-label="เมนูหลักพื้นที่ผู้จัด">
+          <a href="./organizer-dashboard.html">แดชบอร์ด</a>
+          <a href="./trip-list.html">รายการทริป</a>
+          <a href="./trip-create-edit.html">สร้าง/แก้ไขทริป</a>
+          <a href="./booking-management.html">การจอง</a>
+          <a href="./bank-account-and-promptpay.html">บัญชีรับเงิน</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="app-frame">
+      <aside class="sidebar">
+        <div class="sidebar-head">
+          <p class="sidebar-label">Organizer Area</p>
+          <h2 class="sidebar-title">เมนูการทำงาน</h2>
+          <p class="sidebar-desc">เข้าถึงทุกหน้าที่ใช้จัดการทริป ต้นทุน การจอง และข้อมูลนักท่องเที่ยว</p>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="เมนูนำทางพื้นที่ผู้จัดทริป">
+          <a class="nav-link" href="./organizer-dashboard.html">
+            <span class="nav-link-title">Organizer Dashboard</span>
+            <span class="nav-link-desc">สรุปภาพรวมการขายและการจัดการทริป</span>
+          </a>
+          <a class="nav-link" href="./trip-list.html">
+            <span class="nav-link-title">Trip List</span>
+            <span class="nav-link-desc">แสดงรายการทริปที่ผู้จัดสร้าง</span>
+          </a>
+          <a class="nav-link" href="./trip-create-edit.html">
+            <span class="nav-link-title">Trip Create / Edit</span>
+            <span class="nav-link-desc">สร้างและแก้ไขข้อมูลทริป</span>
+          </a>
+          <a class="nav-link" href="./cost-and-price-management.html">
+            <span class="nav-link-title">Cost &amp; Price Management</span>
+            <span class="nav-link-desc">จัดการต้นทุน ราคา รายได้ กำไร</span>
+          </a>
+          <a class="nav-link" href="./booking-management.html">
+            <span class="nav-link-title">Booking Management</span>
+            <span class="nav-link-desc">จัดการ booking ของแต่ละทริป</span>
+          </a>
+          <a class="nav-link" href="./traveler-detail-remarks.html">
+            <span class="nav-link-title">Traveler Detail / Remarks</span>
+            <span class="nav-link-desc">ดูข้อมูลเชิงลึกของนักท่องเที่ยวและ remark ภายใน</span>
+          </a>
+          <a class="nav-link" href="./bank-account-and-promptpay.html">
+            <span class="nav-link-title">Bank Account &amp; PromptPay</span>
+            <span class="nav-link-desc">จัดการข้อมูลรับเงินของผู้จัด</span>
+          </a>
+        </nav>
+      </aside>
+
+      <section class="content-panel">
+        <div class="content-topbar">
+          <div class="content-heading">
+            <span class="content-eyebrow">Tripder • พื้นที่ผู้จัดทริป</span>
+            <h2 class="content-title">เทมเพลตโครงสร้างหน้าร่วม</h2>
+            <p class="content-subtitle">ส่วนหัว เมนูนำทาง และส่วนท้ายจะคงรูปแบบเดียวกันทุกหน้าในระบบนี้</p>
+          </div>
+          <div class="content-status">พร้อมใช้งานสำหรับทุกหน้าภายในระบบ</div>
+        </div>
+
+        <main id="page-content">
+          <style>
+            #page-content {
+              --brand-black: #000000;
+              --brand-white: #ffffff;
+              --brand-gray: #6e767a;
+              --brand-steel: #b4bbbf;
+              --brand-accent: #d26132;
+              --brand-sand: #ddc69a;
+              --surface-1: #ffffff;
+              --surface-2: #f7f7f7;
+              --surface-3: #111111;
+              --line: rgba(0, 0, 0, 0.1);
+              --line-strong: rgba(210, 97, 50, 0.32);
+              --text-main: #000000;
+              --text-sub: #6e767a;
+              --text-invert: #ffffff;
+              --shadow-product: rgba(0, 0, 0, 0.22) 3px 5px 30px 0;
+              font-family: Arial, Helvetica, sans-serif;
+              color: var(--text-main);
+              background: var(--surface-1);
+            }
+
+            #page-content * {
+              box-sizing: border-box;
+            }
+
+            #page-content .traveler-page {
+              display: grid;
+              gap: 24px;
+              padding: 4px 0 8px;
+            }
+
+            #page-content .hero-panel {
+              background: var(--brand-black);
+              color: var(--text-invert);
+              border-radius: 24px;
+              overflow: hidden;
+              position: relative;
+              box-shadow: var(--shadow-product);
+            }
+
+            #page-content .hero-panel::after {
+              content: "";
+              position: absolute;
+              inset: 0;
+              background:
+                radial-gradient(circle at top right, rgba(221, 198, 154, 0.16), transparent 34%),
+                radial-gradient(circle at left center, rgba(210, 97, 50, 0.18), transparent 30%);
+              pointer-events: none;
+            }
+
+            #page-content .hero-inner {
+              position: relative;
+              z-index: 1;
+              padding: 28px;
+              display: grid;
+              grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr);
+              gap: 24px;
+              align-items: end;
+            }
+
+            #page-content .eyebrow {
+              display: inline-flex;
+              align-items: center;
+              gap: 8px;
+              padding: 8px 14px;
+              border: 1px solid rgba(255, 255, 255, 0.14);
+              border-radius: 999px;
+              font-size: 13px;
+              color: var(--brand-sand);
+              background: rgba(255, 255, 255, 0.04);
+              margin-bottom: 16px;
+            }
+
+            #page-content .hero-title {
+              margin: 0;
+              font-size: 42px;
+              line-height: 1.05;
+              letter-spacing: -0.03em;
+              font-weight: 700;
+            }
+
+            #page-content .hero-subtitle {
+              margin: 14px 0 0;
+              max-width: 760px;
+              color: rgba(255, 255, 255, 0.74);
+              font-size: 17px;
+              line-height: 1.6;
+            }
+
+            #page-content .hero-actions {
+              display: flex;
+              flex-wrap: wrap;
+              gap: 12px;
+              margin-top: 24px;
+            }
+
+            #page-content .btn {
+              min-height: 44px;
+              padding: 11px 20px;
+              border-radius: 999px;
+              font-size: 15px;
+              font-weight: 700;
+              text-decoration: none;
+              border: 1px solid transparent;
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+              cursor: pointer;
+            }
+
+            #page-content .btn:active {
+              transform: scale(0.95);
+            }
+
+            #page-content .btn-primary {
+              background: var(--brand-accent);
+              color: var(--brand-white);
+            }
+
+            #page-content .btn-primary:hover {
+              background: #b8552b;
+            }
+
+            #page-content .btn-secondary {
+              background: transparent;
+              color: var(--brand-white);
+              border-color: rgba(255, 255, 255, 0.26);
+            }
+
+            #page-content .btn-secondary:hover {
+              background: rgba(255, 255, 255, 0.08);
+            }
+
+            #page-content .hero-summary {
+              display: grid;
+              gap: 12px;
+            }
+
+            #page-content .summary-card {
+              background: rgba(255, 255, 255, 0.06);
+              border: 1px solid rgba(255, 255, 255, 0.08);
+              border-radius: 20px;
+              padding: 18px;
+            }
+
+            #page-content .summary-label {
+              margin: 0 0 6px;
+              font-size: 12px;
+              letter-spacing: 0.06em;
+              text-transform: uppercase;
+              color: rgba(255, 255, 255, 0.54);
+            }
+
+            #page-content .summary-value {
+              margin: 0;
+              font-size: 28px;
+              line-height: 1.1;
+              font-weight: 700;
+            }
+
+            #page-content .summary-sub {
+              margin: 8px 0 0;
+              color: rgba(255, 255, 255, 0.68);
+              font-size: 14px;
+              line-height: 1.5;
+            }
+
+            #page-content .info-grid {
+              display: grid;
+              grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+              gap: 24px;
+            }
+
+            #page-content .column-stack {
+              display: grid;
+              gap: 24px;
+              align-content: start;
+            }
+
+            #page-content .card {
+              background: var(--brand-white);
+              border: 1px solid var(--line);
+              border-radius: 24px;
+              overflow: hidden;
+            }
+
+            #page-content .card-dark {
+              background: var(--brand-black);
+              color: var(--brand-white);
+              border-color: rgba(255, 255, 255, 0.08);
+            }
+
+            #page-content .card-head {
+              padding: 22px 24px 0;
+              display: flex;
+              flex-wrap: wrap;
+              justify-content: space-between;
+              gap: 12px;
+              align-items: flex-start;
+            }
+
+            #page-content .card-title {
+              margin: 0;
+              font-size: 28px;
+              line-height: 1.1;
+              letter-spacing: -0.02em;
+            }
+
+            #page-content .card-desc {
+              margin: 8px 0 0;
+              color: var(--text-sub);
+              font-size: 15px;
+              line-height: 1.6;
+            }
+
+            #page-content .card-dark .card-desc {
+              color: rgba(255, 255, 255, 0.68);
+            }
+
+            #page-content .card-body {
+              padding: 24px;
+            }
+
+            #page-content .profile-shell {
+              display: grid;
+              grid-template-columns: 104px minmax(0, 1fr);
+              gap: 20px;
+              align-items: start;
+            }
+
+            #page-content .avatar {
+              width: 104px;
+              height: 104px;
+              border-radius: 50%;
+              background: linear-gradient(145deg, var(--brand-accent), var(--brand-sand));
+              display: grid;
+              place-items: center;
+              color: var(--brand-white);
+              font-size: 34px;
+              font-weight: 700;
+              box-shadow: var(--shadow-product);
+            }
+
+            #page-content .profile-name {
+              margin: 0;
+              font-size: 30px;
+              line-height: 1.08;
+              letter-spacing: -0.03em;
+            }
+
+            #page-content .profile-meta {
+              margin: 8px 0 0;
+              color: var(--text-sub);
+              font-size: 16px;
+              line-height: 1.6;
+            }
+
+            #page-content .chip-row {
+              display: flex;
+              flex-wrap: wrap;
+              gap: 10px;
+              margin-top: 18px;
+            }
+
+            #page-content .chip {
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              min-height: 36px;
+              padding: 8px 14px;
+              border-radius: 999px;
+              font-size: 13px;
+              font-weight: 700;
+              background: #f3f4f4;
+              color: var(--brand-black);
+              border: 1px solid rgba(0, 0, 0, 0.06);
+            }
+
+            #page-content .chip-warn {
+              background: rgba(210, 97, 50, 0.1);
+              color: var(--brand-accent);
+              border-color: rgba(210, 97, 50, 0.22);
+            }
+
+            #page-content .chip-neutral {
+              background: rgba(110, 118, 122, 0.1);
+              color: var(--brand-gray);
+              border-color: rgba(110, 118, 122, 0.16);
+            }
+
+            #page-content .detail-grid {
+              margin-top: 22px;
+              display: grid;
+              grid-template-columns: repeat(2, minmax(0, 1fr));
+              gap: 14px;
+            }
+
+            #page-content .detail-item {
+              padding: 16px 18px;
+              background: var(--surface-2);
+              border: 1px solid rgba(0, 0, 0, 0.06);
+              border-radius: 18px;
+            }
+
+            #page-content .detail-item strong,
+            #page-content .detail-item span {
+              display: block;
+            }
+
+            #page-content .detail-item strong {
+              font-size: 12px;
+              letter-spacing: 0.05em;
+              text-transform: uppercase;
+              color: var(--brand-gray);
+              margin-bottom: 8px;
+            }
+
+            #page-content .detail-item span {
+              font-size: 16px;
+              line-height: 1.5;
+              color: var(--brand-black);
+            }
+
+            #page-content .health-grid {
+              display: grid;
+              gap: 14px;
+            }
+
+            #page-content .health-row {
+              padding: 16px 18px;
+              border-radius: 18px;
+              border: 1px solid rgba(255, 255, 255, 0.1);
+              background: rgba(255, 255, 255, 0.04);
+            }
+
+            #page-content .health-row h4 {
+              margin: 0 0 8px;
+              font-size: 15px;
+              color: var(--brand-sand);
+              letter-spacing: 0.02em;
+            }
+
+            #page-content .health-row p {
+              margin: 0;
+              color: rgba(255, 255, 255, 0.84);
+              line-height: 1.6;
+              font-size: 15px;
+            }
+
+            #page-content .alert-bar {
+              margin-top: 16px;
+              padding: 16px 18px;
+              border-radius: 18px;
+              background: rgba(221, 198, 154, 0.12);
+              border: 1px solid rgba(221, 198, 154, 0.22);
+              color: var(--brand-white);
+            }
+
+            #page-content .alert-bar strong {
+              display: block;
+              margin-bottom: 6px;
+              color: var(--brand-sand);
+              font-size: 14px;
+            }
+
+            #page-content .remark-form {
+              display: grid;
+              gap: 18px;
+            }
+
+            #page-content .section-kpis {
+              display: grid;
+              grid-template-columns: repeat(3, minmax(0, 1fr));
+              gap: 14px;
+            }
+
+            #page-content .kpi {
+              border: 1px solid var(--line);
+              background: var(--surface-2);
+              border-radius: 18px;
+              padding: 16px 18px;
+            }
+
+            #page-content .kpi-label {
+              font-size: 12px;
+              text-transform: uppercase;
+              letter-spacing: 0.05em;
+              color: var(--brand-gray);
+              margin-bottom: 8px;
+            }
+
+            #page-content .kpi-value {
+              font-size: 28px;
+              font-weight: 700;
+              line-height: 1.08;
+            }
+
+            #page-content .kpi-sub {
+              margin-top: 8px;
+              font-size: 14px;
+              color: var(--text-sub);
+              line-height: 1.5;
+            }
+
+            #page-content label {
+              display: block;
+              font-size: 14px;
+              font-weight: 700;
+              margin-bottom: 8px;
+              color: var(--brand-black);
+            }
+
+            #page-content .field-grid {
+              display: grid;
+              grid-template-columns: repeat(2, minmax(0, 1fr));
+              gap: 16px;
+            }
+
+            #page-content input[type="text"],
+            #page-content select,
+            #page-content textarea {
+              width: 100%;
+              border: 1px solid rgba(0, 0, 0, 0.12);
+              background: var(--brand-white);
+              border-radius: 18px;
+              padding: 14px 16px;
+              font-size: 15px;
+              color: var(--brand-black);
+              outline: none;
+              transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+              font-family: Arial, Helvetica, sans-serif;
+            }
+
+            #page-content textarea {
+              min-height: 160px;
+              resize: vertical;
+            }
+
+            #page-content input[type="text"]:focus,
+            #page-content select:focus,
+            #page-content textarea:focus {
+              border-color: var(--brand-accent);
+              box-shadow: 0 0 0 3px rgba(210, 97, 50, 0.12);
+            }
+
+            #page-content .hint {
+              margin-top: 8px;
+              font-size: 13px;
+              color: var(--text-sub);
+              line-height: 1.5;
+            }
+
+            #page-content .remark-timeline {
+              display: grid;
+              gap: 12px;
+              margin-top: 8px;
+            }
+
+            #page-content .timeline-item {
+              display: grid;
+              grid-template-columns: 110px minmax(0, 1fr);
+              gap: 14px;
+              padding: 16px 18px;
+              border: 1px solid var(--line);
+              border-radius: 18px;
+              background: var(--surface-2);
+            }
+
+            #page-content .timeline-date {
+              font-size: 13px;
+              color: var(--brand-gray);
+              font-weight: 700;
+            }
+
+            #page-content .timeline-content strong {
+              display: block;
+              margin-bottom: 6px;
+              font-size: 15px;
+            }
+
+            #page-content .timeline-content p {
+              margin: 0;
+              color: var(--text-sub);
+              line-height: 1.6;
+              font-size: 14px;
+            }
+
+            #page-content .booking-table-wrap {
+              overflow-x: auto;
+            }
+
+            #page-content table {
+              width: 100%;
+              border-collapse: collapse;
+              min-width: 720px;
+            }
+
+            #page-content th,
+            #page-content td {
+              text-align: left;
+              padding: 16px 14px;
+              border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+              vertical-align: top;
+            }
+
+            #page-content th {
+              font-size: 12px;
+              text-transform: uppercase;
+              letter-spacing: 0.05em;
+              color: var(--brand-gray);
+            }
+
+            #page-content td {
+              font-size: 15px;
+              color: var(--brand-black);
+            }
+
+            #page-content .status-pill {
+              display: inline-flex;
+              align-items: center;
+              min-height: 32px;
+              padding: 6px 12px;
+              border-radius: 999px;
+              font-size: 12px;
+              font-weight: 700;
+              border: 1px solid transparent;
+            }
+
+            #page-content .status-paid {
+              background: rgba(221, 198, 154, 0.22);
+              color: #6f5725;
+              border-color: rgba(221, 198, 154, 0.36);
+            }
+
+            #page-content .status-approved {
+              background: rgba(110, 118, 122, 0.12);
+              color: var(--brand-gray);
+              border-color: rgba(110, 118, 122, 0.18);
+            }
+
+            #page-content .page-actions {
+              display: flex;
+              justify-content: space-between;
+              gap: 14px;
+              flex-wrap: wrap;
+              padding-top: 8px;
+            }
+
+            #page-content .action-left,
+            #page-content .action-right {
+              display: flex;
+              flex-wrap: wrap;
+              gap: 12px;
+            }
+
+            #page-content .btn-light {
+              background: var(--brand-white);
+              color: var(--brand-black);
+              border-color: rgba(0, 0, 0, 0.12);
+            }
+
+            #page-content .btn-light:hover {
+              background: #f4f4f4;
+            }
+
+            #page-content .save-note {
+              align-self: center;
+              font-size: 14px;
+              color: var(--text-sub);
+            }
+
+            @media (max-width: 1080px) {
+              #page-content .hero-inner,
+              #page-content .info-grid {
+                grid-template-columns: 1fr;
+              }
+
+              #page-content .section-kpis {
+                grid-template-columns: 1fr;
+              }
+            }
+
+            @media (max-width: 720px) {
+              #page-content .hero-inner,
+              #page-content .card-body,
+              #page-content .card-head {
+                padding-left: 18px;
+                padding-right: 18px;
+              }
+
+              #page-content .hero-title {
+                font-size: 34px;
+              }
+
+              #page-content .profile-shell {
+                grid-template-columns: 1fr;
+              }
+
+              #page-content .avatar {
+                width: 88px;
+                height: 88px;
+                font-size: 28px;
+              }
+
+              #page-content .field-grid,
+              #page-content .detail-grid {
+                grid-template-columns: 1fr;
+              }
+
+              #page-content .timeline-item {
+                grid-template-columns: 1fr;
+              }
+
+              #page-content .page-actions,
+              #page-content .action-left,
+              #page-content .action-right,
+              #page-content .hero-actions {
+                width: 100%;
+              }
+
+              #page-content .action-left .btn,
+              #page-content .action-right .btn,
+              #page-content .hero-actions .btn {
+                width: 100%;
+              }
+            }
+          </style>
+
+          <div class="traveler-page">
+            <section class="hero-panel" aria-labelledby="traveler-page-title">
+              <div class="hero-inner">
+                <div>
+                  <div class="eyebrow">Traveler Detail / Remarks • สำหรับผู้จัดทัวร์</div>
+                  <h1 id="traveler-page-title" class="hero-title">ข้อมูลนักท่องเที่ยวเชิงลึก พร้อมบันทึก remark ภายในทีม</h1>
+                  <p class="hero-subtitle">
+                    ตรวจสอบโปรไฟล์ผู้จอง ข้อมูลสุขภาพ ความเสี่ยงที่ต้องเตรียมล่วงหน้า และประวัติการจองย้อนหลัง
+                    เพื่อใช้ตัดสินใจในการอนุมัติ ดูแลหน้างาน และติดตามลูกค้าประจำได้อย่างแม่นยำ
+                  </p>
+                  <div class="hero-actions">
+                    <button class="btn btn-primary" type="button" id="saveTopButton">บันทึก remark</button>
+                    <a class="btn btn-secondary" href="./booking-management.html">กลับไป booking</a>
+                  </div>
+                </div>
+
+                <div class="hero-summary" aria-label="สรุปข้อมูลการจอง">
+                  <div class="summary-card">
+                    <p class="summary-label">ทริปที่กำลังดู</p>
+                    <p class="summary-value">พิชิตดอยหลวงเชียงดาว 3 วัน 2 คืน</p>
+                    <p class="summary-sub">รหัสการจอง BK-2026-0719 • เดินทาง 19–21 ก.ค. 2569 • ผู้จอง 2 ที่นั่ง</p>
+                  </div>
+                  <div class="summary-card">
+                    <p class="summary-label">สถานะล่าสุด</p>
+                    <p class="summary-value">ชำระครบแล้ว</p>
+                    <p class="summary-sub">อนุมัติแล้วโดย อรรถพล แสงชัย เมื่อ 25 พ.ค. 2569 เวลา 14:18 น.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <div class="info-grid">
+              <div class="column-stack">
+                <section class="card" aria-labelledby="traveler-profile-title">
+                  <div class="card-head">
+                    <div>
+                      <h2 id="traveler-profile-title" class="card-title">โปรไฟล์ผู้จอง</h2>
+                      <p class="card-desc">ข้อมูลติดต่อ ตัวตน และพฤติกรรมการจองที่ช่วยให้ผู้จัดเตรียมการดูแลได้เหมาะสม</p>
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <div class="profile-shell">
+                      <div class="avatar" aria-hidden="true">ศ</div>
+                      <div>
+                        <h3 class="profile-name">ศศิธร วัฒนภักดี</h3>
+                        <p class="profile-meta">นักวิ่งเทรลและสายเดินเขา • อายุ 31 ปี • สมัครผ่าน Google • สมาชิกตั้งแต่ 14 ก.พ. 2568</p>
+
+                        <div class="chip-row" aria-label="สถานะโปรไฟล์">
+                          <span class="chip">ยืนยันอีเมลแล้ว</span>
+                          <span class="chip chip-neutral">ลูกค้ากลับมาจองซ้ำ 4 ครั้ง</span>
+                          <span class="chip chip-warn">ต้องตรวจสอบเรื่องแพ้อาหารก่อนออกทริป</span>
+                        </div>
+
+                        <div class="detail-grid">
+                          <div class="detail-item">
+                            <strong>อีเมล</strong>
+                            <span>sasitorn.w@example.com</span>
+                          </div>
+                          <div class="detail-item">
+                            <strong>เบอร์โทร</strong>
+                            <span>089-461-7823</span>
+                          </div>
+                          <div class="detail-item">
+                            <strong>จังหวัดที่อยู่</strong>
+                            <span>กรุงเทพมหานคร</span>
+                          </div>
+                          <div class="detail-item">
+                            <strong>ผู้ติดต่อฉุกเฉิน</strong>
+                            <span>วิชญ์ วัฒนภักดี • 081-553-4418</span>
+                          </div>
+                          <div class="detail-item">
+                            <strong>ไซซ์เสื้อ</strong>
+                            <span>M</span>
+                          </div>
+                          <div class="detail-item">
+                            <strong>ประสบการณ์กิจกรรม</strong>
+                            <span>เดินป่าระดับกลาง, เทรลระยะ 25–50 กม., เคยขึ้นภูกระดึงและอินทนนท์</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="card card-dark" aria-labelledby="health-title">
+                  <div class="card-head">
+                    <div>
+                      <h2 id="health-title" class="card-title">ข้อมูลสุขภาพ</h2>
+                      <p class="card-desc">ใช้ประกอบการเตรียมความพร้อมด้านอาหาร ยา อุปกรณ์ และการดูแลระหว่างกิจกรรม</p>
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <div class="health-grid">
+                      <div class="health-row">
+                        <h4>โรคประจำตัว</h4>
+                        <p>ไม่มีโรคประจำตัวที่กระทบการเดินป่า แต่มีประวัติไมเกรนเป็นครั้งคราวเมื่อพักผ่อนน้อย</p>
+                      </div>
+                      <div class="health-row">
+                        <h4>ประวัติการแพ้</h4>
+                        <p>แพ้อาหารทะเลกลุ่มกุ้งและปู • ไม่แพ้ยา • ขอหลีกเลี่ยงอาหารที่มีน้ำปลาเข้มข้นในมื้อเย็น</p>
+                      </div>
+                      <div class="health-row">
+                        <h4>ข้อจำกัดทางร่างกาย</h4>
+                        <p>เคยบาดเจ็บข้อเท้าซ้ายเมื่อปี 2567 ปัจจุบันวิ่งได้ปกติ แต่ขอหลีกเลี่ยงน้ำหนักเป้เกิน 8 กก.</p>
+                      </div>
+                      <div class="health-row">
+                        <h4>ข้อมูลเพิ่มเติมจากผู้จอง</h4>
+                        <p>หากเส้นทางมีช่วงชันต่อเนื่องนานเกิน 2 ชั่วโมง ขอพักเพิ่มระหว่างทาง และต้องมีน้ำดื่มสำรองมากกว่าปกติ</p>
+                      </div>
+                    </div>
+
+                    <div class="alert-bar" role="note" aria-label="ข้อควรระวัง">
+                      <strong>หมายเหตุสำหรับทีมงาน</strong>
+                      เตรียมอาหารทางเลือกที่ไม่มีส่วนผสมของกุ้ง/ปู และแจ้งไกด์ประจำกลุ่มให้ติดตามอาการข้อเท้าช่วงลงเขา
+                    </div>
+                  </div>
+                </section>
+
+                <section class="card" aria-labelledby="booking-history-title">
+                  <div class="card-head">
+                    <div>
+                      <h2 id="booking-history-title" class="card-title">ประวัติ booking</h2>
+                      <p class="card-desc">ตรวจสอบความถี่การจอง ประเภททริปที่ลูกค้าเคยไป และพฤติกรรมการชำระเงินย้อนหลัง</p>
+                    </div>
+                    <span class="chip chip-neutral">รวมทั้งหมด 5 รายการ</span>
+                  </div>
+                  <div class="card-body booking-table-wrap">
+                    <table aria-label="ตารางประวัติการจอง">
+                      <thead>
+                        <tr>
+                          <th>วันที่จอง</th>
+                          <th>ทริป</th>
+                          <th>จำนวนคน</th>
+                          <th>ยอดชำระ</th>
+                          <th>สถานะชำระเงิน</th>
+                          <th>สถานะร่วมทริป</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>12 พ.ค. 2569</td>
+                          <td>พิชิตดอยหลวงเชียงดาว 3 วัน 2 คืน</td>
+                          <td>2 คน</td>
+                          <td>฿9,800</td>
+                          <td><span class="status-pill status-paid">ชำระครบ</span></td>
+                          <td><span class="status-pill status-approved">อนุมัติแล้ว</span></td>
+                        </tr>
+                        <tr>
+                          <td>03 ก.พ. 2569</td>
+                          <td>เทรลเขาใหญ่ Sunrise Route</td>
+                          <td>1 คน</td>
+                          <td>฿2,450</td>
+                          <td><span class="status-pill status-paid">ชำระครบ</span></td>
+                          <td><span class="status-pill status-approved">เข้าร่วมแล้ว</span></td>
+                        </tr>
+                        <tr>
+                          <td>18 พ.ย. 2568</td>
+                          <td>ดำน้ำเกาะร้านเป็ด-ร้านไก่ 2 วัน</td>
+                          <td>2 คน</td>
+                          <td>฿8,600</td>
+                          <td><span class="status-pill status-paid">ชำระครบ</span></td>
+                          <td><span class="status-pill status-approved">เข้าร่วมแล้ว</span></td>
+                        </tr>
+                        <tr>
+                          <td>29 ส.ค. 2568</td>
+                          <td>ปีนหน้าผาจำลอง + Outdoor Skills Camp</td>
+                          <td>1 คน</td>
+                          <td>฿1,950</td>
+                          <td><span class="status-pill status-paid">ชำระครบ</span></td>
+                          <td><span class="status-pill status-approved">เข้าร่วมแล้ว</span></td>
+                        </tr>
+                        <tr>
+                          <td>06 เม.ย. 2568</td>
+                          <td>เดินป่าภูกระดึง 2 วัน 1 คืน</td>
+                          <td>1 คน</td>
+                          <td>฿3,200</td>
+                          <td><span class="status-pill status-paid">ชำระครบ</span></td>
+                          <td><span class="status-pill status-approved">เข้าร่วมแล้ว</span></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              </div>
+
+              <div class="column-stack">
+                <section class="card" aria-labelledby="remark-title">
+                  <div class="card-head">
+                    <div>
+                      <h2 id="remark-title" class="card-title">remark ระดับผู้ใช้</h2>
+                      <p class="card-desc">บันทึกภายในสำหรับทีมผู้จัด ใช้ติดตามพฤติกรรม ความต้องการพิเศษ และข้อควรระวังรายบุคคล</p>
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <div class="section-kpis" aria-label="สรุปข้อมูลผู้ใช้">
+                      <div class="kpi">
+                        <div class="kpi-label">ยอดจองสะสม</div>
+                        <div class="kpi-value">฿25,​,​,​,​,​,​,​,​,​,​,​,​,​,000</div>
+                        <div class="kpi-sub">รวมการจองที่ชำระครบทั้งหมดในระบบ</div>
+                      </div>
+                      <div class="kpi">
+                        <div class="kpi-label">อัตรามาตรงเวลา</div>
+                        <div class="kpi-value">100%</div>
+                        <div class="kpi-sub">ไม่เคยมีประวัติยกเลิกหน้างานหรือมาสาย</div>
+                      </div>
+                      <div class="kpi">
+                        <div class="kpi-label">ความเสี่ยงสุขภาพ</div>
+                        <div class="kpi-value">ปานกลาง</div>
+                        <div class="kpi-sub">เนื่องจากข้อจำกัดเรื่องอาหารและข้อเท้า</div>
+                      </div>
+                    </div>
+
+                    <form class="remark-form" id="remarkForm">
+                      <div class="field-grid">
+                        <div>
+                          <label for="remarkType">ประเภท remark</label>
+                          <select id="remarkType" name="remarkType">
+                            <option>สุขภาพ / ความปลอดภัย</option>
+                            <option>บริการลูกค้า</option>
+                            <option>การชำระเงิน</option>
+                            <option>พฤติกรรมการร่วมทริป</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label for="remarkVisibility">ระดับความสำคัญ</label>
+                          <select id="remarkVisibility" name="remarkVisibility">
+                            <option>สำคัญสูง</option>
+                            <option selected>สำคัญปานกลาง</option>
+                            <option>ติดตามทั่วไป</option>
+                          </select>
+                        </div>
+                      </div>
+
+                      <div>
+                        <label for="remarkText">รายละเอียด remark</label>
+                        <textarea id="remarkText" name="remarkText" placeholder="บันทึกข้อมูลภายใน เช่น แนวทางดูแลลูกค้า สิ่งที่ต้องเตรียม หรือข้อสังเกตหลังจบทริป">ลูกค้าสื่อสารดี ชำระเงินไว และตอบคำถามครบถ้วนทุกครั้ง ควรเตรียมอาหารที่ไม่มีส่วนผสมของกุ้ง/ปู และแจ้งไกด์ให้ช่วยเช็กอาการข้อเท้าระหว่างลงเขา หากมีทริประยะกลางถึงยาวสามารถเสนอขายซ้ำได้</textarea>
+                        <div class="hint">ข้อมูลนี้แสดงเฉพาะผู้จัดทัวร์และทีมงานภายใน ไม่แสดงให้ผู้จองเห็น</div>
+                      </div>
+
+                      <div class="page-actions">
+                        <div class="action-left">
+                          <button class="btn btn-primary" type="submit">บันทึก remark</button>
+                          <span class="save-note" id="saveStatus">ยังไม่มีการบันทึกล่าสุดในรอบนี้</span>
+                        </div>
+                        <div class="action-right">
+                          <a class="btn btn-light" href="./booking-management.html">กลับไป booking</a>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                </section>
+
+                <section class="card" aria-labelledby="internal-history-title">
+                  <div class="card-head">
+                    <div>
+                      <h2 id="internal-history-title" class="card-title">ประวัติ remark ภายใน</h2>
+                      <p class="card-desc">ดูการติดตามย้อนหลังจากทีมงาน เพื่อให้การดูแลลูกค้ามีความต่อเนื่องทุกทริป</p>
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <div class="remark-timeline">
+                      <article class="timeline-item">
+                        <div class="timeline-date">25 พ.ค. 2569</div>
+                        <div class="timeline-content">
+                          <strong>อรรถพล แสงชัย • สุขภาพ / ความปลอดภัย</strong>
+                          <p>ยืนยันกับลูกค้าแล้วว่าแพ้อาหารทะเลบางประเภท ให้ครัวแยกเมนูมื้อเย็นและงดน้ำซุปที่ใช้กุ้งแห้ง</p>
+                        </div>
+                      </article>
+                      <article class="timeline-item">
+                        <div class="timeline-date">04 ก.พ. 2569</div>
+                        <div class="timeline-content">
+                          <strong>ชุติมา คำแสน • พฤติกรรมการร่วมทริป</strong>
+                          <p>ลูกค้าเตรียมตัวดี มาถึงจุดนัดหมายก่อนเวลา 20 นาที ช่วยดูแลเพื่อนร่วมกลุ่มและทำตามคำแนะนำไกด์ดีมาก</p>
+                        </div>
+                      </article>
+                      <article class="timeline-item">
+                        <div class="timeline-date">20 พ.ย. 2568</div>
+                        <div class="timeline-content">
+                          <strong>ณัฐดนัย ศรีบุญเรือง • บริการลูกค้า</strong>
+                          <p>หลังจบทริปลูกค้าให้คะแนนความพึงพอใจสูง สนใจแพ็กเกจดำน้ำและทริปเทรลเพิ่มเติม สามารถส่งโปรโมชันทริปใหม่ได้</p>
+                        </div>
+                      </article>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+
+          <script>
+            (function () {
+              const form = document.getElementById('remarkForm');
+              const saveStatus = document.getElementById('saveStatus');
+              const saveTopButton = document.getElementById('saveTopButton');
+
+              function formatThaiDateTime() {
+                const now = new Date();
+                const formatter = new Intl.DateTimeFormat('th-TH', {
+                  dateStyle: 'medium',
+                  timeStyle: 'short'
+                });
+                return formatter.format(now);
+              }
+
+              function saveRemark(event) {
+                if (event) event.preventDefault();
+                const text = document.getElementById('remarkText').value.trim();
+                const type = document.getElementById('remarkType').value;
+                if (!text) {
+                  saveStatus.textContent = 'กรุณากรอกรายละเอียด remark ก่อนบันทึก';
+                  return;
+                }
+                saveStatus.textContent = 'บันทึก remark ประเภท "' + type + '" สำเร็จเมื่อ ' + formatThaiDateTime();
+              }
+
+              form.addEventListener('submit', saveRemark);
+              saveTopButton.addEventListener('click', saveRemark);
+            })();
+          </script>
+        </main>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <h3>Tripder</h3>
+          <p>แพลตฟอร์มจัดการทริปผจญภัยสำหรับผู้จัดทัวร์ ไกด์ และผู้ประกอบการทัวร์ขนาดเล็ก</p>
+          <p>ออกแบบเพื่อให้การสร้างทริป รับจอง และติดตามการชำระเงินเป็นเรื่องง่ายในที่เดียว</p>
+        </div>
+
+        <div class="footer-meta">
+          <h4>ข้อมูลระบบ</h4>
+          <p>พื้นที่ระบบ: Organizer Portal</p>
+          <p>ผลิตภัณฑ์: TRIP</p>
+          <p>เวอร์ชัน: 0.0.1</p>
+        </div>
+
+        <div class="footer-contact">
+          <h4>ติดต่อ</h4>
+          <p>อีเมล: support@tripder.local</p>
+          <p>โทร: 02-000-0000</p>
+          <p>เวลาทำการ: จันทร์–ศุกร์ 09:00–18:00 น.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Tripder. ระบบสำหรับบริหารจัดการทริปและการจองของผู้จัดทัวร์
+      </div>
+    </footer>
+  </div>
+
+  <script src="./shared.js"></script>
+</body>
+</html>

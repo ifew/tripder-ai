@@ -1,0 +1,282 @@
+change_id: TRIP-26Q2-FEA-01
+title: Tripder
+product_id: TRIP
+period: 26Q2
+year: 2026
+quarter: Q2
+change_category: FEA
+change_category_name: Feature
+sequence_code: "01"
+planning_class: planned
+governance_class: project
+is_rfc: false
+is_unplanned: false
+product_scope: single_product
+primary_product_id: TRIP
+impacted_product_ids: []
+version_id: 0.0.1
+release_id: null
+status: draft
+priority: high
+estimated_working_days: 30
+reviewers:
+  dev:
+    person_id: null
+    status: pending
+    approved_at: null
+    comment: null
+  sa:
+    person_id: null
+    status: pending
+    approved_at: null
+    comment: null
+  uxui:
+    person_id: null
+    status: pending
+    approved_at: null
+    comment: null
+  tester:
+    person_id: null
+    status: pending
+    approved_at: null
+    comment: null
+  division_manager:
+    person_id: null
+    status: pending
+    approved_at: null
+    comment: null
+  head_group_management:
+    person_id: null
+    status: optional
+    approved_at: null
+    comment: null
+artifacts:
+  business_request:
+    file: business-request.md
+    status: approved
+    approved_by: null
+    approved_at: null
+  high_level_requirement:
+    file: high-level-requirement.md
+    status: approved
+    history:
+      - action: reset
+        reason: manual edit
+        at: 2026-05-28T04:04:23.989Z
+      - action: approved
+        by: admin@local
+        at: 2026-05-29T17:48:39.541Z
+      - action: reset
+        reason: AI regenerated
+        at: 2026-05-30T19:28:29.175Z
+      - action: approved
+        by: admin@local
+        at: 2026-05-30T19:28:39.046Z
+    generated_by: admin@local
+    generated_at: 2026-05-30T19:28:29.175Z
+    approved_by: admin@local
+    approved_at: 2026-05-30T19:28:39.046Z
+  discovery_qa:
+    file: discovery-qa.md
+    status: approved
+    approved_by: admin@local
+    approved_at: 2026-06-01T02:31:18.746Z
+    history:
+      - action: approved
+        by: admin@local
+        at: 2026-05-29T18:32:47.099Z
+      - action: reset
+        reason: regenerated after approval + 118 unresolved _TBD_ markers
+        at: 2026-06-01T00:00:00.000Z
+      - action: approved
+        by: admin@local
+        at: 2026-06-01T02:31:18.746Z
+    generated_by: admin@local
+    generated_at: 2026-06-01T07:14:52.954Z
+  impact_analysis:
+    file: impact-analysis.md
+    status: approved
+    history:
+      - action: approved
+        by: admin@local
+        at: 2026-05-29T17:54:42.061Z
+      - action: reset
+        reason: AI regenerated
+        at: 2026-05-30T18:51:49.254Z
+      - action: approved
+        by: admin@local
+        at: 2026-05-30T19:44:17.086Z
+    generated_by: admin@local
+    generated_at: 2026-05-30T19:42:21.544Z
+    approved_by: admin@local
+    approved_at: 2026-05-30T19:44:17.086Z
+  ux_ui_demo:
+    file: artifacts/ux-ui-demo.html
+    status: approved
+    approved_by: admin@local
+    approved_at: 2026-05-30T16:37:52.343Z
+    generated_by: admin@local
+    generated_at: 2026-05-30T16:43:55.515Z
+    history:
+      - action: approved
+        by: admin@local
+        at: 2026-05-30T16:37:52.343Z
+  high_level_summary:
+    file: artifacts/high-level-summary.html
+    status: approved
+    generated_by: admin@local
+    generated_at: 2026-05-30T20:07:06.601Z
+    history:
+      - action: approved
+        by: admin@local
+        at: 2026-05-30T17:06:59.701Z
+      - action: reset
+        reason: AI regenerated
+        at: 2026-05-30T20:07:06.600Z
+      - action: approved
+        by: admin@local
+        at: 2026-05-30T20:08:38.254Z
+    approved_by: admin@local
+    approved_at: 2026-05-30T20:08:38.254Z
+  api_design:
+    file: api-design.md
+    status: approved
+    approved_by: admin@local
+    approved_at: 2026-05-30T20:26:48.106Z
+    generated_by: admin@local
+    generated_at: 2026-05-30T20:16:15.832Z
+    history:
+      - action: approved
+        by: admin@local
+        at: 2026-05-30T20:26:48.106Z
+  database_design:
+    file: database-design.md
+    status: approved
+    approved_by: admin@local
+    approved_at: 2026-05-30T20:13:38.762Z
+    generated_by: admin@local
+    generated_at: 2026-05-30T20:11:32.061Z
+    history:
+      - action: approved
+        by: admin@local
+        at: 2026-05-30T20:13:38.762Z
+  test_case:
+    file: test-case.md
+    status: approved
+    history:
+      - action: approved
+        by: admin@local
+        at: 2026-05-29T17:57:38.990Z
+      - action: reset
+        reason: AI regenerated
+        at: 2026-05-30T19:46:20.825Z
+      - action: approved
+        by: admin@local
+        at: 2026-05-30T20:04:45.886Z
+    generated_by: admin@local
+    generated_at: 2026-05-30T20:04:11.385Z
+    approved_by: admin@local
+    approved_at: 2026-05-30T20:04:45.886Z
+  detail_requirement:
+    file: detail-requirement.md
+    status: approved
+    generated_by: admin@local
+    generated_at: 2026-06-01T05:37:56.578Z
+    history:
+      - action: approved
+        by: admin@local
+        at: 2026-05-31T18:42:34.323Z
+      - action: reset
+        reason: AI regenerated
+        at: 2026-06-01T04:25:06.806Z
+      - action: approved
+        by: admin@local
+        at: 2026-06-01T04:40:04.973Z
+      - action: reset
+        reason: AI regenerated
+        at: 2026-06-01T04:52:10.655Z
+      - action: approved
+        by: admin@local
+        at: 2026-06-01T05:40:47.876Z
+    approved_by: admin@local
+    approved_at: 2026-06-01T05:40:47.876Z
+  detail_summary:
+    file: artifacts/detail-summary.html
+    status: approved
+    approved_by: admin@local
+    approved_at: 2026-06-01T07:17:42.873Z
+    generated_by: admin@local
+    generated_at: 2026-06-01T07:14:59.400Z
+    history:
+      - action: approved
+        by: admin@local
+        at: 2026-06-01T07:17:42.873Z
+  design_guideline:
+    history:
+      - action: approved
+        by: admin@local
+        at: 2026-05-29T18:14:16.827Z
+      - action: reset
+        reason: AI regenerated
+        at: 2026-05-29T18:53:52.667Z
+      - action: approved
+        by: admin@local
+        at: 2026-05-30T06:19:05.576Z
+    status: approved
+    generated_by: admin@local
+    generated_at: 2026-05-30T06:10:23.468Z
+    approved_by: admin@local
+    approved_at: 2026-05-30T06:19:05.576Z
+  user_journey:
+    generated_by: admin@local
+    generated_at: 2026-05-31T18:30:16.197Z
+    history:
+      - action: approved
+        by: admin@local
+        at: 2026-05-31T18:36:17.439Z
+    status: approved
+    approved_by: admin@local
+    approved_at: 2026-05-31T18:36:17.439Z
+  design_integration:
+    generated_by: admin@local
+    generated_at: 2026-06-01T01:33:41.522Z
+    history:
+      - action: approved
+        by: admin@local
+        at: 2026-06-01T02:31:27.064Z
+    status: approved
+    approved_by: admin@local
+    approved_at: 2026-06-01T02:31:27.064Z
+  implementation_plan:
+    generated_by: admin@local
+    generated_at: 2026-06-01T06:50:14.803Z
+    history:
+      - action: approved
+        by: admin@local
+        at: 2026-06-01T07:07:33.962Z
+    status: approved
+    approved_by: admin@local
+    approved_at: 2026-06-01T07:07:33.962Z
+stage:
+  sa_final:
+    status: approved
+    approved_by: admin@local
+    approved_at: 2026-06-01T07:18:13.671Z
+    history:
+      - action: approved
+        by: admin@local
+        at: 2026-06-01T07:18:13.671Z
+  manager_review:
+    status: approved
+    approved_by: admin@local
+    approved_at: 2026-06-01T07:18:17.841Z
+    history:
+      - action: approved
+        by: admin@local
+        at: 2026-06-01T07:18:17.841Z
+  production:
+    status: promoted
+    promoted_at: 2026-06-02T10:14:18.670Z
+    wiki_ingested_at: 2026-06-02T10:14:27.276Z
+    promoted_by: admin@local
+    wiki_ingested_by: admin@local

@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tripder - เทมเพลตส่วนกลางเว็บไซต์สาธารณะ</title>
+  <meta name="description" content="Tripder ระบบจัดการและค้นหาทริปท่องเที่ยวแนวผจญภัยสำหรับนักท่องเที่ยวและผู้จัดทัวร์" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./shared.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="./home.html" aria-label="Tripder หน้าแรก">
+          <span class="brand-mark" aria-hidden="true">T</span>
+          <span class="brand-text">
+            <span class="brand-name">Tripder</span>
+            <span class="brand-tagline">ค้นหาทริปผจญภัยทั่วโลก จองง่าย จัดการครบในที่เดียว</span>
+          </span>
+        </a>
+
+        <nav class="primary-nav" aria-label="เมนูหลักเว็บไซต์">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="./home.html" data-page="home.html">หน้าแรก</a></li>
+            <li><a class="nav-link" href="./trip-search-listing.html" data-page="trip-search-listing.html">ค้นหาทริป</a></li>
+            <li><a class="nav-link" href="./trip-detail.html" data-page="trip-detail.html">รายละเอียดทริป</a></li>
+            <li><a class="nav-link" href="./login-register.html" data-page="login-register.html">เข้าสู่ระบบ / สมัครสมาชิก</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <a class="action-link" href="./login-register.html">เข้าสู่ระบบ</a>
+          <a class="action-link primary" href="./login-register.html">สมัครสมาชิก</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="page-content">
+      <style>
+        #page-content {
+          --brand-black: #000000;
+          --brand-white: #ffffff;
+          --brand-cement: #6e767a;
+          --brand-steel: #b4bbbf;
+          --brand-orange: #d26132;
+          --brand-sand: #ddc69a;
+          --page-bg: #ffffff;
+          --card-border: rgba(110, 118, 122, 0.28);
+          --soft-bg: rgba(180, 187, 191, 0.14);
+          --soft-bg-2: rgba(221, 198, 154, 0.22);
+          --font-brand: "DB Heavent", "Noto Sans Thai", Arial, Helvetica, sans-serif;
+          font-family: var(--font-brand);
+          background:
+            radial-gradient(circle at top right, rgba(221, 198, 154, 0.18), transparent 30%),
+            linear-gradient(180deg, #ffffff 0%, #f7f7f7 100%);
+        }
+
+        #page-content * {
+          box-sizing: border-box;
+        }
+
+        .auth-shell {
+          min-height: calc(100vh - 240px);
+        }
+
+        .auth-hero {
+          background: var(--brand-black);
+          color: var(--brand-white);
+          padding: 72px 24px 40px;
+          overflow: hidden;
+          position: relative;
+        }
+
+        .auth-hero::after {
+          content: "";
+          position: absolute;
+          inset: auto -10% -120px auto;
+          width: 360px;
+          height: 360px;
+          border-radius: 50%;
+          background: rgba(210, 97, 50, 0.15);
+          filter: blur(6px);
+          pointer-events: none;
+        }
+
+        .auth-hero-inner {
+          max-width: 1200px;
+          margin: 0 auto;
+          display: grid;
+          grid-template-columns: 1.1fr 0.9fr;
+          gap: 32px;
+          align-items: start;
+          position: relative;
+          z-index: 1;
+        }
+
+        .hero-copy {
+          padding-top: 8px;
+        }
+
+        .eyebrow {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          font-size: 14px;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          color: var(--brand-sand);
+          margin-bottom: 18px;
+        }
+
+        .eyebrow::before {
+          content: "";
+          width: 36px;
+          height: 1px;
+          background: var(--brand-sand);
+        }
+
+        .hero-title {
+          font-size: clamp(34px, 5vw, 62px);
+          line-height: 1.02;
+          letter-spacing: -0.03em;
+          margin: 0 0 16px;
+          font-weight: 800;
+        }
+
+        .hero-desc {
+          max-width: 680px;
+          font-size: 18px;
+          line-height: 1.7;
+          color: rgba(255, 255, 255, 0.84);
+          margin: 0 0 26px;
+        }
+
+        .hero-points {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 14px;
+          margin-top: 24px;
+        }
+
+        .hero-point {
+          border: 1px solid rgba(255, 255, 255, 0.14);
+          background: rgba(255, 255, 255, 0.04);
+          padding: 18px;
+          min-height: 112px;
+          transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+        }
+
+        .hero-point:hover {
+          transform: translateY(-3px);
+          border-color: rgba(221, 198, 154, 0.44);
+          background: rgba(221, 198, 154, 0.08);
+        }
+
+        .hero-point strong {
+          display: block;
+          font-size: 20px;
+          margin-bottom: 8px;
+          color: var(--brand-white);
+        }
+
+        .hero-point span {
+          font-size: 14px;
+          line-height: 1.6;
+          color: rgba(255, 255, 255, 0.72);
+        }
+
+        .auth-panel {
+          background: var(--brand-white);
+          color: var(--brand-black);
+          border: 1px solid var(--card-border);
+          padding: 18px;
+        }
+
+        .auth-tabs {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 10px;
+          background: var(--soft-bg);
+          padding: 8px;
+          margin-bottom: 18px;
+        }
+
+        .auth-tab {
+          appearance: none;
+          border: 0;
+          background: transparent;
+          color: var(--brand-cement);
+          font-family: var(--font-brand);
+          font-size: 17px;
+          font-weight: 700;
+          padding: 14px 16px;
+          cursor: pointer;
+          transition: all 0.2s ease;
+        }
+
+        .auth-tab.active {
+          background: var(--brand-black);
+          color: var(--brand-white);
+        }
+
+        .auth-card {
+          display: none;
+          animation: fadeIn 0.35s ease;
+        }
+
+        .auth-card.active {
+          display: block;
+        }
+
+        @keyframes fadeIn {
+          from { opacity: 0; transform: translateY(6px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-title {
+          font-size: 32px;
+          line-height: 1.08;
+          margin: 6px 0 8px;
+          letter-spacing: -0.02em;
+        }
+
+        .card-subtitle {
+          margin: 0 0 22px;
+          color: var(--brand-cement);
+          font-size: 15px;
+          line-height: 1.7;
+        }
+
+        .social-stack {
+          display: grid;
+          gap: 12px;
+          margin-bottom: 18px;
+        }
+
+        .social-btn {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 12px;
+          min-height: 50px;
+          padding: 0 16px;
+          text-decoration: none;
+          border: 1px solid var(--card-border);
+          color: var(--brand-black);
+          font-weight: 700;
+          font-size: 16px;
+          background: var(--brand-white);
+          transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .social-btn:hover {
+          transform: translateY(-2px);
+          border-color: var(--brand-orange);
+          background: rgba(221, 198, 154, 0.12);
+        }
+
+        .social-icon {
+          width: 22px;
+          text-align: center;
+          font-size: 18px;
+          line-height: 1;
+        }
+
+        .divider {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          color: var(--brand-cement);
+          font-size: 13px;
+          margin: 18px 0;
+          text-transform: uppercase;
+          letter-spacing: 0.08em;
+        }
+
+        .divider::before,
+        .divider::after {
+          content: "";
+          flex: 1;
+          height: 1px;
+          background: var(--card-border);
+        }
+
+        .form-grid {
+          display: grid;
+          gap: 14px;
+        }
+
+        .field-row {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 14px;
+        }
+
+        .field {
+          display: grid;
+          gap: 8px;
+        }
+
+        .field label {
+          font-size: 14px;
+          font-weight: 700;
+          color: var(--brand-black);
+        }
+
+        .field input,
+        .field select {
+          width: 100%;
+          min-height: 50px;
+          padding: 12px 14px;
+          border: 1px solid var(--card-border);
+          background: var(--brand-white);
+          color: var(--brand-black);
+          font-family: var(--font-brand);
+          font-size: 16px;
+          transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .field input:focus,
+        .field select:focus {
+          outline: none;
+          border-color: var(--brand-orange);
+          background: #fffdf9;
+        }
+
+        .helper-row {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          flex-wrap: wrap;
+        }
+
+        .checkbox {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          font-size: 14px;
+          color: var(--brand-cement);
+        }
+
+        .checkbox input {
+          accent-color: var(--brand-orange);
+        }
+
+        .text-link {
+          color: var(--brand-orange);
+          text-decoration: none;
+          font-weight: 700;
+          transition: opacity 0.2s ease;
+        }
+
+        .text-link:hover {
+          opacity: 0.78;
+        }
+
+        .cta-row {
+          display: flex;
+          gap: 12px;
+          flex-wrap: wrap;
+          margin-top: 6px;
+        }
+
+        .btn-primary,
+        .btn-secondary {
+          min-height: 50px;
+          padding: 0 22px;
+          border: 1px solid transparent;
+          text-decoration: none;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          font-weight: 700;
+          font-size: 16px;
+          transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+          cursor: pointer;
+          font-family: var(--font-brand);
+        }
+
+        .btn-primary {
+          background: var(--brand-orange);
+          color: var(--brand-white);
+        }
+
+        .btn-primary:hover {
+          transform: translateY(-2px);
+          background: #b9532b;
+        }
+
+        .btn-secondary {
+          background: transparent;
+          border-color: var(--brand-black);
+          color: var(--brand-black);
+        }
+
+        .btn-secondary:hover {
+          transform: translateY(-2px);
+          background: var(--brand-black);
+          color: var(--brand-white);
+        }
+
+        .note-box {
+          margin-top: 18px;
+          padding: 16px;
+          background: var(--soft-bg-2);
+          border-left: 3px solid var(--brand-orange);
+          color: var(--brand-black);
+          font-size: 14px;
+          line-height: 1.7;
+        }
+
+        .auth-bottom {
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 28px 24px 72px;
+          display: grid;
+          grid-template-columns: 1fr 1fr 1fr;
+          gap: 20px;
+        }
+
+        .info-card {
+          border: 1px solid var(--card-border);
+          background: var(--brand-white);
+          padding: 24px;
+          transition: transform 0.22s ease, border-color 0.22s ease;
+        }
+
+        .info-card:hover {
+          transform: translateY(-4px);
+          border-color: rgba(210, 97, 50, 0.5);
+        }
+
+        .info-card h3 {
+          margin: 0 0 10px;
+          font-size: 21px;
+          line-height: 1.2;
+          color: var(--brand-black);
+        }
+
+        .info-card p {
+          margin: 0;
+          color: var(--brand-cement);
+          line-height: 1.7;
+          font-size: 15px;
+        }
+
+        .info-card a {
+          display: inline-block;
+          margin-top: 14px;
+          color: var(--brand-orange);
+          text-decoration: none;
+          font-weight: 700;
+        }
+
+        @media (max-width: 980px) {
+          .auth-hero-inner,
+          .auth-bottom {
+            grid-template-columns: 1fr;
+          }
+
+          .hero-points {
+            grid-template-columns: 1fr;
+          }
+        }
+
+        @media (max-width: 640px) {
+          .auth-hero {
+            padding: 48px 16px 28px;
+          }
+
+          .auth-bottom {
+            padding: 20px 16px 48px;
+          }
+
+          .auth-panel {
+            padding: 14px;
+          }
+
+          .field-row {
+            grid-template-columns: 1fr;
+          }
+
+          .card-title {
+            font-size: 28px;
+          }
+
+          .cta-row {
+            flex-direction: column;
+          }
+
+          .btn-primary,
+          .btn-secondary {
+            width: 100%;
+          }
+        }
+      </style>
+
+      <section class="auth-shell" aria-label="เข้าสู่ระบบและสมัครสมาชิก">
+        <section class="auth-hero">
+          <div class="auth-hero-inner">
+            <div class="hero-copy">
+              <span class="eyebrow">Adventure Account Access</span>
+              <h1 class="hero-title">เริ่มต้นทุกการเดินทาง<br>กับบัญชี Tripder</h1>
+              <p class="hero-desc">
+                เข้าสู่ระบบเพื่อจองทริปผจญภัยที่ใช่ หรือสมัครสมาชิกเพื่อสร้างโปรไฟล์นักเดินทางและผู้จัดทริปในที่เดียว รองรับ Gmail, Facebook และอีเมล
+              </p>
+
+              <div class="hero-points">
+                <div class="hero-point">
+                  <strong>ค้นหาทริปได้เร็ว</strong>
+                  <span>เข้าถึงทริปเดินป่า ปีนเขา ดำน้ำ วิ่งเทรล และกิจกรรมเอาต์ดอร์จากผู้จัดทริปจริง</span>
+                </div>
+                <div class="hero-point">
+                  <strong>จัดการโปรไฟล์สะดวก</strong>
+                  <span>เก็บข้อมูลนักท่องเที่ยวหรือผู้จัดทัวร์ไว้ในบัญชีเดียว พร้อมแก้ไขข้อมูลได้ภายหลัง</span>
+                </div>
+                <div class="hero-point">
+                  <strong>พร้อมสำหรับการจอง</strong>
+                  <span>เริ่มใช้งานระบบ booking และติดตามสถานะการชำระเงินของทริปที่คุณสนใจได้ทันที</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="auth-panel">
+              <div class="auth-tabs" role="tablist" aria-label="สลับแบบฟอร์ม">
+                <button class="auth-tab active" type="button" role="tab" aria-selected="true" aria-controls="login-panel" id="login-tab">เข้าสู่ระบบ</button>
+                <button class="auth-tab" type="button" role="tab" aria-selected="false" aria-controls="register-panel" id="register-tab">สมัครสมาชิก</button>
+              </div>
+
+              <section class="auth-card active" id="login-panel" role="tabpanel" aria-labelledby="login-tab">
+                <h2 class="card-title">ยินดีต้อนรับกลับ</h2>
+                <p class="card-subtitle">เข้าสู่ระบบเพื่อดูทริปที่บันทึกไว้ ติดตามการจอง และจัดการบัญชีของคุณ</p>
+
+                <div class="social-stack" aria-label="ตัวเลือกเข้าสู่ระบบผ่านโซเชียล">
+                  <a class="social-btn" href="#" aria-label="เข้าสู่ระบบด้วย Gmail">
+                    <span class="social-icon" aria-hidden="true">G</span>
+                    <span>เข้าสู่ระบบด้วย Gmail</span>
+                  </a>
+                  <a class="social-btn" href="#" aria-label="เข้าสู่ระบบด้วย Facebook">
+                    <span class="social-icon" aria-hidden="true">f</span>
+                    <span>เข้าสู่ระบบด้วย Facebook</span>
+                  </a>
+                </div>
+
+                <div class="divider">หรือใช้อีเมล</div>
+
+                <form class="form-grid">
+                  <div class="field">
+                    <label for="login-email">อีเมล</label>
+                    <input id="login-email" name="login-email" type="email" placeholder="suchada.w@example.com" />
+                  </div>
+
+                  <div class="field">
+                    <label for="login-password">รหัสผ่าน</label>
+                    <input id="login-password" name="login-password" type="password" placeholder="กรอกรหัสผ่าน" />
+                  </div>
+
+                  <div class="helper-row">
+                    <label class="checkbox">
+                      <input type="checkbox" name="remember-me" />
+                      <span>จดจำการเข้าสู่ระบบ</span>
+                    </label>
+
+                    <a class="text-link" href="#" aria-label="ลืมรหัสผ่าน">ลืมรหัสผ่าน?</a>
+                  </div>
+
+                  <div class="cta-row">
+                    <button class="btn-primary" type="submit">เข้าสู่ระบบ</button>
+                    <button class="btn-secondary" type="button" data-switch="register">สมัครสมาชิก</button>
+                  </div>
+                </form>
+
+                <div class="note-box">
+                  ตัวอย่างบัญชีสำหรับทดสอบ UI: นักท่องเที่ยว “สุชาดา วัฒนากุล” และผู้จัดทริป “Peak & Tide Adventure”
+                </div>
+              </section>
+
+              <section class="auth-card" id="register-panel" role="tabpanel" aria-labelledby="register-tab">
+                <h2 class="card-title">สร้างบัญชีใหม่</h2>
+                <p class="card-subtitle">สมัครสมาชิกเพื่อจองทริป หรือเริ่มต้นเป็นผู้จัดทริปผจญภัยบน Tripder</p>
+
+                <div class="social-stack" aria-label="ตัวเลือกสมัครสมาชิกผ่านโซเชียล">
+                  <a class="social-btn" href="#" aria-label="สมัครสมาชิกด้วย Gmail">
+                    <span class="social-icon" aria-hidden="true">G</span>
+                    <span>สมัครด้วย Gmail</span>
+                  </a>
+                  <a class="social-btn" href="#" aria-label="สมัครสมาชิกด้วย Facebook">
+                    <span class="social-icon" aria-hidden="true">f</span>
+                    <span>สมัครด้วย Facebook</span>
+                  </a>
+                </div>
+
+                <div class="divider">หรือสมัครด้วยอีเมล</div>
+
+                <form class="form-grid">
+                  <div class="field-row">
+                    <div class="field">
+                      <label for="first-name">ชื่อ</label>
+                      <input id="first-name" name="first-name" type="text" placeholder="ธนกฤต" />
+                    </div>
+                    <div class="field">
+                      <label for="last-name">นามสกุล</label>
+                      <input id="last-name" name="last-name" type="text" placeholder="อินทรชัย" />
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label for="register-email">อีเมล</label>
+                    <input id="register-email" name="register-email" type="email" placeholder="thanakrit.i@example.com" />
+                  </div>
+
+                  <div class="field">
+                    <label for="account-type">ประเภทสมาชิก</label>
+                    <select id="account-type" name="account-type">
+                      <option>นักท่องเที่ยว</option>
+                      <option>ผู้จัดทริป / ไกด์</option>
+                    </select>
+                  </div>
+
+                  <div class="field-row">
+                    <div class="field">
+                      <label for="register-password">รหัสผ่าน</label>
+                      <input id="register-password" name="register-password" type="password" placeholder="อย่างน้อย 8 ตัวอักษร" />
+                    </div>
+                    <div class="field">
+                      <label for="confirm-password">ยืนยันรหัสผ่าน</label>
+                      <input id="confirm-password" name="confirm-password" type="password" placeholder="กรอกรหัสผ่านอีกครั้ง" />
+                    </div>
+                  </div>
+
+                  <div class="helper-row">
+                    <label class="checkbox">
+                      <input type="checkbox" name="consent" />
+                      <span>ฉันยอมรับเงื่อนไขการใช้งานและนโยบายความเป็นส่วนตัว</span>
+                    </label>
+                  </div>
+
+                  <div class="cta-row">
+                    <button class="btn-primary" type="submit">สมัครสมาชิก</button>
+                    <button class="btn-secondary" type="button" data-switch="login">เข้าสู่ระบบ</button>
+                  </div>
+                </form>
+
+                <div class="note-box">
+                  หลังสมัครสมาชิกแล้ว คุณสามารถแก้ไขโปรไฟล์ เพิ่มข้อมูลการติดต่อ และใช้งานระบบจองทริปได้จากบัญชีเดียว
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <section class="auth-bottom" aria-label="ข้อมูลช่วยเหลือเพิ่มเติม">
+          <article class="info-card">
+            <h3>สำหรับนักท่องเที่ยว</h3>
+            <p>ค้นหาทริปที่เปิดรับจอง เปรียบเทียบรายละเอียด และเริ่มวางแผนการผจญภัยครั้งถัดไปได้ทันที</p>
+            <a href="./trip-search-listing.html">ไปที่หน้าค้นหาทริป</a>
+          </article>
+
+          <article class="info-card">
+            <h3>สำหรับผู้จัดทริป</h3>
+            <p>สมัครเพื่อเตรียมพร้อมสำหรับการสร้างทริป จัดการ booking และติดตามสถานะการชำระเงินของลูกค้า</p>
+            <a href="./trip-detail.html">ดูตัวอย่างหน้าทริป</a>
+          </article>
+
+          <article class="info-card">
+            <h3>ยังไม่แน่ใจว่าจะไปไหน</h3>
+            <p>กลับไปหน้าแรกเพื่อสำรวจไอเดียทริปแนวผจญภัยที่ได้รับความนิยมจากนักเดินทางทั่วโลก</p>
+            <a href="./home.html">กลับสู่หน้าแรก</a>
+          </article>
+        </section>
+      </section>
+
+      <script>
+        (function () {
+          const tabs = document.querySelectorAll('.auth-tab');
+          const panels = document.querySelectorAll('.auth-card');
+          const switchButtons = document.querySelectorAll('[data-switch]');
+
+          function activateTab(target) {
+            tabs.forEach((tab) => {
+              const active = tab.id === target + '-tab';
+              tab.classList.toggle('active', active);
+              tab.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+
+            panels.forEach((panel) => {
+              panel.classList.toggle('active', panel.id === target + '-panel');
+            });
+          }
+
+          tabs.forEach((tab) => {
+            tab.addEventListener('click', function () {
+              activateTab(this.id.replace('-tab', ''));
+            });
+          });
+
+          switchButtons.forEach((button) => {
+            button.addEventListener('click', function () {
+              activateTab(this.getAttribute('data-switch'));
+            });
+          });
+        })();
+      </script>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <h2>Tripder</h2>
+          <p>แพลตฟอร์มสำหรับนักท่องเที่ยวและผู้จัดทริปแนวผจญภัย</p>
+          <p>รวมทริป ค้นหาง่าย จองสะดวก และจัดการการเดินทางได้อย่างมืออาชีพ</p>
+        </div>
+
+        <div class="footer-meta">
+          <h3 class="footer-title">ติดต่อเรา</h3>
+          <p>อีเมล: hello@tripder.co</p>
+          <p>โทร: 02-000-0000</p>
+          <p>เวลาทำการ: ทุกวัน 09:00 - 18:00 น.</p>
+        </div>
+
+        <div>
+          <h3 class="footer-title">ลิงก์ด่วน</h3>
+          <nav class="footer-links" aria-label="ลิงก์ส่วนท้าย">
+            <a href="./home.html">หน้าแรก</a>
+            <a href="./trip-search-listing.html">ค้นหาทริป</a>
+            <a href="./trip-detail.html">รายละเอียดทริป</a>
+            <a href="./login-register.html">เข้าสู่ระบบ / สมัครสมาชิก</a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 Tripder. ระบบเว็บไซต์สาธารณะสำหรับการค้นหาและจองทริปท่องเที่ยวแนวผจญภัย</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./shared.js"></script>
+</body>
+</html>

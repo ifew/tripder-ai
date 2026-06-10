@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tripder Member Portal</title>
+  <meta name="description" content="เทมเพลตโครงสร้างร่วมสำหรับพื้นที่สมาชิกของ Tripder" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./shared.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">T</div>
+          <div class="brand-text">
+            <p class="brand-name">Tripder</p>
+            <p class="brand-tagline">พื้นที่สมาชิกสำหรับนักท่องเที่ยวและผู้จัดทัวร์ผจญภัย</p>
+          </div>
+        </div>
+
+        <nav class="top-nav" aria-label="เมนูหลักสมาชิก">
+          <a class="top-nav-link nav-link" href="./member-dashboard.html">แดชบอร์ดสมาชิก</a>
+          <a class="top-nav-link nav-link" href="./profile-settings.html">ตั้งค่าโปรไฟล์</a>
+          <a class="top-nav-link nav-link" href="./my-bookings.html">การจองของฉัน</a>
+          <a class="top-nav-link nav-link" href="./booking-detail-payment.html">รายละเอียดการจองและชำระเงิน</a>
+          <a class="top-nav-link nav-link" href="./organizer-upgrade-request.html">คำขออัปเกรดเป็นผู้จัดทัวร์</a>
+          <a class="top-nav-link nav-link" href="./notification-center.html">ศูนย์การแจ้งเตือน</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="app-layout">
+      <aside class="sidebar">
+        <p class="sidebar-label">Member Portal</p>
+        <h2 class="sidebar-title">เมนูการใช้งานสมาชิก</h2>
+
+        <nav class="side-nav" aria-label="เมนูนำทางภายในพื้นที่สมาชิก">
+          <a class="side-nav-link nav-link" href="./member-dashboard.html">
+            <span class="side-nav-name">Member Dashboard</span>
+            <span class="side-nav-desc">หน้า landing หลังเข้าสู่ระบบของสมาชิก</span>
+          </a>
+
+          <a class="side-nav-link nav-link" href="./profile-settings.html">
+            <span class="side-nav-name">Profile Settings</span>
+            <span class="side-nav-desc">จัดการข้อมูลสมาชิก</span>
+          </a>
+
+          <a class="side-nav-link nav-link" href="./my-bookings.html">
+            <span class="side-nav-name">My Bookings</span>
+            <span class="side-nav-desc">ติดตามรายการ booking ของตนเอง</span>
+          </a>
+
+          <a class="side-nav-link nav-link" href="./booking-detail-payment.html">
+            <span class="side-nav-name">Booking Detail / Payment</span>
+            <span class="side-nav-desc">แสดงข้อมูลการจองและการชำระเงิน</span>
+          </a>
+
+          <a class="side-nav-link nav-link" href="./organizer-upgrade-request.html">
+            <span class="side-nav-name">Organizer Upgrade Request</span>
+            <span class="side-nav-desc">ยื่นคำขอเป็นผู้จัดทัวร์</span>
+          </a>
+
+          <a class="side-nav-link nav-link" href="./notification-center.html">
+            <span class="side-nav-name">Notification Center</span>
+            <span class="side-nav-desc">ดูแจ้งเตือนภายในระบบ</span>
+          </a>
+        </nav>
+      </aside>
+
+      <section class="content-panel">
+        <div class="content-head">
+          <div class="content-kicker">Tripder สมาชิก</div>
+          <h1 class="content-title">ศูนย์กลางการใช้งานสำหรับสมาชิก Tripder</h1>
+          <p class="content-subtitle">โครงสร้างหน้านี้ถูกออกแบบให้ใช้งานร่วมกันทุกหน้าในพื้นที่สมาชิก เพื่อให้ประสบการณ์ใช้งานสม่ำเสมอ ชัดเจน และรองรับทั้งมือถือและเดสก์ท็อป</p>
+        </div>
+
+        <main id="page-content">
+          <div class="placeholder-card">
+            <h2 class="placeholder-title">พื้นที่เนื้อหาของหน้า</h2>
+            <p class="placeholder-text">ส่วนนี้เป็นตำแหน่งสำหรับเนื้อหาจริงของแต่ละหน้าในระบบสมาชิก โดยหน้าปลายทางจะทำการแทนที่เฉพาะส่วน <strong>#page-content</strong> เท่านั้น</p>
+          </div>
+        </main>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <h3 class="footer-brand-name">Tripder</h3>
+          <p class="footer-text">แพลตฟอร์มจัดการทริปท่องเที่ยวแนวผจญภัยสำหรับนักเดินทางและผู้จัดทัวร์ขนาดเล็ก</p>
+          <p class="footer-text">ติดต่อทีมงาน: support@tripder.co</p>
+          <p class="footer-text">เวลาทำการ: ทุกวัน 09:00 - 18:00 น.</p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">เมนูสมาชิก</h4>
+          <div class="footer-links">
+            <a class="footer-link" href="./member-dashboard.html">แดชบอร์ดสมาชิก</a>
+            <a class="footer-link" href="./profile-settings.html">ตั้งค่าโปรไฟล์</a>
+            <a class="footer-link" href="./my-bookings.html">การจองของฉัน</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">บริการและการติดตาม</h4>
+          <div class="footer-links">
+            <a class="footer-link" href="./booking-detail-payment.html">รายละเอียดการจองและชำระเงิน</a>
+            <a class="footer-link" href="./organizer-upgrade-request.html">คำขออัปเกรดเป็นผู้จัดทัวร์</a>
+            <a class="footer-link" href="./notification-center.html">ศูนย์การแจ้งเตือน</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./shared.js"></script>
+</body>
+</html>

@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tripder Admin Console</title>
+  <meta name="description" content="แม่แบบโครงสร้างกลางสำหรับพื้นที่จัดการระบบ Tripder" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./shared.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">TD</div>
+          <div class="brand-text">
+            <h1 class="brand-title">Tripder Admin Console</h1>
+            <p class="brand-subtitle">ศูนย์กลางกำกับดูแลระบบสำหรับทีมปฏิบัติการและอนุมัติผู้จัดทริป</p>
+          </div>
+        </div>
+        <div class="topbar-nav">
+          <span class="topbar-badge">พื้นที่ผู้ดูแลระบบ</span>
+          <span class="topbar-meta">แพลตฟอร์มจัดการทริปผจญภัย</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar">
+        <div class="sidebar-label">Admin Area</div>
+        <h2 class="sidebar-title">เมนูนำทางหลัก</h2>
+        <p class="sidebar-description">เข้าถึงทุกหน้าสำคัญในพื้นที่จัดการระบบด้วยโครงสร้างเดียวกันทุกหน้า</p>
+
+        <nav class="side-nav" aria-label="เมนูนำทางพื้นที่ผู้ดูแลระบบ">
+          <div class="nav-section-title">หน้าระบบ</div>
+
+          <a class="nav-link" href="./admin-dashboard.html" data-page="admin-dashboard.html">
+            <span class="nav-link-title">Admin Dashboard</span>
+            <span class="nav-link-desc">สรุปงานกำกับดูแลระบบ</span>
+          </a>
+
+          <a class="nav-link" href="./organizer-approval-queue.html" data-page="organizer-approval-queue.html">
+            <span class="nav-link-title">Organizer Approval Queue</span>
+            <span class="nav-link-desc">จัดการคำขออัปเกรดเป็นผู้จัด</span>
+          </a>
+
+          <a class="nav-link" href="./organizer-approval-detail.html" data-page="organizer-approval-detail.html">
+            <span class="nav-link-title">Organizer Approval Detail</span>
+            <span class="nav-link-desc">ตรวจรายละเอียดผู้สมัครเป็นผู้จัด</span>
+          </a>
+        </nav>
+      </aside>
+
+      <section class="content-panel" aria-label="พื้นที่เนื้อหาหลัก">
+        <div class="content-header">
+          <div class="content-eyebrow">Tripder · Admin Console</div>
+          <h2 class="content-title">แม่แบบหน้าระบบสำหรับงานดูแลและอนุมัติ</h2>
+          <p class="content-subtitle">ส่วนหัว เมนูนำทาง รูปแบบตัวอักษร สี และส่วนท้ายถูกกำหนดให้ใช้งานร่วมกันทุกหน้า เพื่อให้ประสบการณ์ใช้งานสม่ำเสมอและดูเป็นมืออาชีพ</p>
+        </div>
+
+        <main id="page-content">
+          <style>
+            #page-content {
+              --brand-black: #000000;
+              --brand-white: #ffffff;
+              --brand-cement: #6e767a;
+              --brand-steel: #b4bbbf;
+              --brand-orange: #d26132;
+              --brand-sand: #ddc69a;
+              --surface-soft: #f6f6f4;
+              --surface-panel: #fbfbfa;
+              --border-soft: rgba(110, 118, 122, 0.22);
+              --border-strong: rgba(110, 118, 122, 0.42);
+              --success-soft: rgba(221, 198, 154, 0.28);
+              --danger-soft: rgba(210, 97, 50, 0.12);
+              --shadow-photo: rgba(0, 0, 0, 0.22) 3px 5px 30px 0;
+              font-family: "DB Heavent", "Noto Sans Thai", Arial, Helvetica, sans-serif;
+              color: var(--brand-black);
+            }
+
+            #page-content * {
+              box-sizing: border-box;
+            }
+
+            .approval-page {
+              display: grid;
+              gap: 24px;
+            }
+
+            .queue-hero {
+              background: var(--brand-black);
+              color: var(--brand-white);
+              padding: 28px;
+              border: 1px solid rgba(255, 255, 255, 0.08);
+              overflow: hidden;
+              position: relative;
+            }
+
+            .queue-hero::after {
+              content: "";
+              position: absolute;
+              inset: auto -80px -80px auto;
+              width: 240px;
+              height: 240px;
+              border-radius: 50%;
+              background: radial-gradient(circle, rgba(221,198,154,0.28) 0%, rgba(221,198,154,0) 68%);
+              pointer-events: none;
+            }
+
+            .queue-hero-top {
+              display: flex;
+              justify-content: space-between;
+              gap: 16px;
+              align-items: flex-start;
+              margin-bottom: 18px;
+            }
+
+            .hero-kicker {
+              display: inline-flex;
+              align-items: center;
+              gap: 8px;
+              border: 1px solid rgba(221, 198, 154, 0.35);
+              color: var(--brand-sand);
+              border-radius: 999px;
+              padding: 8px 14px;
+              font-size: 14px;
+              letter-spacing: 0.02em;
+              margin-bottom: 16px;
+            }
+
+            .queue-hero h3 {
+              margin: 0;
+              font-size: 40px;
+              line-height: 1.08;
+              font-weight: 700;
+              letter-spacing: -0.02em;
+            }
+
+            .queue-hero p {
+              margin: 12px 0 0;
+              max-width: 760px;
+              color: rgba(255, 255, 255, 0.8);
+              font-size: 17px;
+              line-height: 1.55;
+            }
+
+            .hero-summary {
+              display: grid;
+              grid-template-columns: repeat(4, minmax(0, 1fr));
+              gap: 12px;
+              margin-top: 24px;
+            }
+
+            .summary-card {
+              background: rgba(255, 255, 255, 0.04);
+              border: 1px solid rgba(255, 255, 255, 0.08);
+              padding: 18px;
+              min-height: 108px;
+              transition: transform 0.24s ease, border-color 0.24s ease, background 0.24s ease;
+            }
+
+            .summary-card:hover {
+              transform: translateY(-2px);
+              border-color: rgba(221, 198, 154, 0.38);
+              background: rgba(255, 255, 255, 0.06);
+            }
+
+            .summary-label {
+              display: block;
+              color: rgba(255, 255, 255, 0.68);
+              font-size: 13px;
+              margin-bottom: 10px;
+            }
+
+            .summary-value {
+              display: block;
+              font-size: 31px;
+              line-height: 1;
+              font-weight: 700;
+              color: var(--brand-white);
+              margin-bottom: 8px;
+            }
+
+            .summary-note {
+              font-size: 14px;
+              color: rgba(255, 255, 255, 0.74);
+            }
+
+            .toolbar-shell,
+            .queue-table-card,
+            .insight-card {
+              background: var(--brand-white);
+              border: 1px solid var(--border-soft);
+            }
+
+            .toolbar-shell {
+              padding: 20px;
+              display: grid;
+              gap: 16px;
+            }
+
+            .toolbar-top {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              gap: 16px;
+              flex-wrap: wrap;
+            }
+
+            .toolbar-title {
+              margin: 0;
+              font-size: 24px;
+              font-weight: 700;
+              letter-spacing: -0.01em;
+            }
+
+            .toolbar-desc {
+              margin: 6px 0 0;
+              color: var(--brand-cement);
+              font-size: 15px;
+            }
+
+            .toolbar-actions {
+              display: flex;
+              gap: 10px;
+              flex-wrap: wrap;
+            }
+
+            .btn {
+              appearance: none;
+              border: none;
+              text-decoration: none;
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              gap: 8px;
+              min-height: 44px;
+              padding: 11px 18px;
+              font-size: 15px;
+              font-weight: 700;
+              cursor: pointer;
+              transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+              font-family: inherit;
+            }
+
+            .btn:active {
+              transform: scale(0.95);
+            }
+
+            .btn-primary {
+              background: var(--brand-orange);
+              color: var(--brand-white);
+              border-radius: 999px;
+            }
+
+            .btn-primary:hover {
+              background: #bb542a;
+            }
+
+            .btn-secondary {
+              background: transparent;
+              color: var(--brand-orange);
+              border: 1px solid var(--brand-orange);
+              border-radius: 999px;
+            }
+
+            .btn-secondary:hover {
+              background: rgba(210, 97, 50, 0.06);
+            }
+
+            .btn-dark {
+              background: var(--brand-black);
+              color: var(--brand-white);
+              border-radius: 8px;
+            }
+
+            .btn-dark:hover {
+              opacity: 0.92;
+            }
+
+            .btn-muted {
+              background: transparent;
+              color: var(--brand-cement);
+              border: 1px solid var(--border-strong);
+              border-radius: 999px;
+            }
+
+            .btn-muted:hover {
+              background: rgba(180, 187, 191, 0.12);
+              color: var(--brand-black);
+            }
+
+            .filters-grid {
+              display: grid;
+              grid-template-columns: 1.6fr 1fr 1fr 1fr;
+              gap: 12px;
+            }
+
+            .field {
+              display: grid;
+              gap: 8px;
+            }
+
+            .field label {
+              font-size: 13px;
+              font-weight: 700;
+              color: var(--brand-cement);
+            }
+
+            .field input,
+            .field select {
+              width: 100%;
+              min-height: 46px;
+              border-radius: 999px;
+              border: 1px solid var(--border-soft);
+              padding: 0 18px;
+              background: var(--surface-panel);
+              color: var(--brand-black);
+              font-size: 15px;
+              font-family: inherit;
+              outline: none;
+              transition: border-color 0.18s ease, background 0.18s ease;
+            }
+
+            .field input:focus,
+            .field select:focus {
+              border-color: var(--brand-orange);
+              background: var(--brand-white);
+            }
+
+            .insight-grid {
+              display: grid;
+              grid-template-columns: 1.1fr 0.9fr;
+              gap: 16px;
+            }
+
+            .insight-card {
+              padding: 20px;
+            }
+
+            .insight-card h4 {
+              margin: 0 0 14px;
+              font-size: 20px;
+              font-weight: 700;
+              letter-spacing: -0.01em;
+            }
+
+            .checkpoint-list {
+              display: grid;
+              gap: 12px;
+            }
+
+            .checkpoint-item {
+              display: grid;
+              grid-template-columns: auto 1fr auto;
+              gap: 12px;
+              align-items: start;
+              padding: 14px 0;
+              border-top: 1px solid rgba(180, 187, 191, 0.24);
+            }
+
+            .checkpoint-item:first-child {
+              border-top: none;
+              padding-top: 0;
+            }
+
+            .checkpoint-mark {
+              width: 12px;
+              height: 12px;
+              border-radius: 50%;
+              margin-top: 6px;
+              background: var(--brand-orange);
+            }
+
+            .checkpoint-title {
+              font-size: 16px;
+              font-weight: 700;
+              margin-bottom: 4px;
+            }
+
+            .checkpoint-text {
+              font-size: 14px;
+              color: var(--brand-cement);
+              line-height: 1.5;
+            }
+
+            .checkpoint-status {
+              white-space: nowrap;
+              font-size: 13px;
+              color: var(--brand-cement);
+            }
+
+            .doc-stats {
+              display: grid;
+              gap: 12px;
+            }
+
+            .doc-stat {
+              border: 1px solid var(--border-soft);
+              background: var(--surface-soft);
+              padding: 14px 16px;
+            }
+
+            .doc-stat strong {
+              display: block;
+              font-size: 24px;
+              margin-bottom: 4px;
+            }
+
+            .doc-stat span {
+              color: var(--brand-cement);
+              font-size: 14px;
+            }
+
+            .queue-table-card {
+              overflow: hidden;
+            }
+
+            .table-head {
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              gap: 12px;
+              padding: 18px 20px;
+              border-bottom: 1px solid var(--border-soft);
+              background: var(--surface-soft);
+            }
+
+            .table-head h4 {
+              margin: 0;
+              font-size: 22px;
+              font-weight: 700;
+            }
+
+            .table-head p {
+              margin: 4px 0 0;
+              color: var(--brand-cement);
+              font-size: 14px;
+            }
+
+            .table-wrap {
+              overflow-x: auto;
+            }
+
+            table {
+              width: 100%;
+              border-collapse: collapse;
+              min-width: 1080px;
+            }
+
+            thead th {
+              background: var(--brand-white);
+              color: var(--brand-cement);
+              text-align: left;
+              font-size: 13px;
+              font-weight: 700;
+              padding: 14px 20px;
+              border-bottom: 1px solid var(--border-soft);
+              white-space: nowrap;
+            }
+
+            tbody td {
+              padding: 18px 20px;
+              border-bottom: 1px solid rgba(180, 187, 191, 0.2);
+              vertical-align: top;
+              font-size: 15px;
+            }
+
+            tbody tr {
+              transition: background 0.18s ease;
+            }
+
+            tbody tr:hover {
+              background: rgba(221, 198, 154, 0.08);
+            }
+
+            .applicant-cell {
+              display: grid;
+              grid-template-columns: 52px 1fr;
+              gap: 14px;
+              align-items: start;
+            }
+
+            .avatar {
+              width: 52px;
+              height: 52px;
+              border-radius: 50%;
+              background: var(--brand-black);
+              color: var(--brand-white);
+              display: grid;
+              place-items: center;
+              font-weight: 700;
+              font-size: 18px;
+              box-shadow: var(--shadow-photo);
+            }
+
+            .applicant-name {
+              margin: 0 0 4px;
+              font-size: 17px;
+              font-weight: 700;
+            }
+
+            .applicant-meta {
+              margin: 0;
+              color: var(--brand-cement);
+              line-height: 1.5;
+              font-size: 14px;
+            }
+
+            .trip-tags,
+            .doc-tags {
+              display: flex;
+              gap: 8px;
+              flex-wrap: wrap;
+            }
+
+            .chip {
+              display: inline-flex;
+              align-items: center;
+              min-height: 30px;
+              padding: 6px 12px;
+              border-radius: 999px;
+              font-size: 13px;
+              font-weight: 700;
+              border: 1px solid transparent;
+              white-space: nowrap;
+            }
+
+            .chip-dark {
+              background: var(--brand-black);
+              color: var(--brand-white);
+            }
+
+            .chip-sand {
+              background: rgba(221, 198, 154, 0.22);
+              color: #6f5730;
+              border-color: rgba(221, 198, 154, 0.5);
+            }
+
+            .chip-steel {
+              background: rgba(180, 187, 191, 0.18);
+              color: #556066;
+              border-color: rgba(180, 187, 191, 0.34);
+            }
+
+            .chip-pending {
+              background: rgba(221, 198, 154, 0.26);
+              color: #795f31;
+              border-color: rgba(221, 198, 154, 0.58);
+            }
+
+            .chip-review {
+              background: rgba(110, 118, 122, 0.14);
+              color: #4d565a;
+              border-color: rgba(110, 118, 122, 0.34);
+            }
+
+            .chip-risk {
+              background: rgba(210, 97, 50, 0.1);
+              color: #a24b27;
+              border-color: rgba(210, 97, 50, 0.3);
+            }
+
+            .meta-stack {
+              display: grid;
+              gap: 6px;
+            }
+
+            .meta-label {
+              font-size: 13px;
+              color: var(--brand-cement);
+            }
+
+            .meta-value {
+              font-size: 15px;
+              color: var(--brand-black);
+              font-weight: 700;
+            }
+
+            .doc-list {
+              display: grid;
+              gap: 8px;
+            }
+
+            .doc-item {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              gap: 12px;
+              padding: 10px 12px;
+              background: var(--surface-soft);
+              border: 1px solid rgba(180, 187, 191, 0.18);
+            }
+
+            .doc-left {
+              display: grid;
+              gap: 2px;
+            }
+
+            .doc-name {
+              font-size: 14px;
+              font-weight: 700;
+            }
+
+            .doc-note {
+              font-size: 12px;
+              color: var(--brand-cement);
+            }
+
+            .status-block {
+              display: grid;
+              gap: 10px;
+            }
+
+            .status-note {
+              color: var(--brand-cement);
+              font-size: 13px;
+              line-height: 1.45;
+            }
+
+            .row-actions {
+              display: flex;
+              gap: 8px;
+              flex-wrap: wrap;
+              justify-content: flex-end;
+            }
+
+            .mini-btn {
+              min-height: 40px;
+              padding: 10px 14px;
+              font-size: 14px;
+            }
+
+            .bottom-note {
+              padding: 14px 20px 20px;
+              color: var(--brand-cement);
+              font-size: 13px;
+              background: var(--brand-white);
+            }
+
+            @media (max-width: 1100px) {
+              .hero-summary,
+              .filters-grid,
+              .insight-grid {
+                grid-template-columns: 1fr 1fr;
+              }
+            }
+
+            @media (max-width: 720px) {
+              .queue-hero {
+                padding: 22px;
+              }
+
+              .queue-hero h3 {
+                font-size: 30px;
+              }
+
+              .toolbar-shell,
+              .insight-card {
+                padding: 16px;
+              }
+
+              .hero-summary,
+              .filters-grid,
+              .insight-grid {
+                grid-template-columns: 1fr;
+              }
+
+              .queue-hero-top,
+              .table-head,
+              .toolbar-top {
+                flex-direction: column;
+                align-items: flex-start;
+              }
+
+              .toolbar-actions,
+              .row-actions {
+                width: 100%;
+              }
+
+              .toolbar-actions .btn,
+              .row-actions .btn {
+                flex: 1 1 auto;
+              }
+            }
+          </style>
+
+          <div class="approval-page">
+            <section class="queue-hero" aria-labelledby="queue-hero-title">
+              <div class="queue-hero-top">
+                <div>
+                  <div class="hero-kicker">คิวอนุมัติผู้จัด · Admin Only</div>
+                  <h3 id="queue-hero-title">จัดการคำขออัปเกรดเป็นผู้จัดทริปอย่างเป็นระบบ</h3>
+                  <p>ตรวจสอบข้อมูลผู้สมัคร เอกสารแนบ และสถานะอนุมัติจากหน้ารวมเดียว เพื่อช่วยให้ทีมแอดมินตัดสินใจได้เร็ว ลดความเสี่ยงจากข้อมูลไม่ครบ และส่งต่อการตรวจเชิงลึกไปยังหน้ารายละเอียดได้ทันที</p>
+                </div>
+                <a class="btn btn-secondary" href="./organizer-approval-detail.html">ดูตัวอย่างหน้ารายละเอียด</a>
+              </div>
+
+              <div class="hero-summary">
+                <div class="summary-card">
+                  <span class="summary-label">คำขอรอพิจารณาทั้งหมด</span>
+                  <strong class="summary-value">18</strong>
+                  <span class="summary-note">เข้ามาใหม่ใน 7 วันล่าสุด 6 รายการ</span>
+                </div>
+                <div class="summary-card">
+                  <span class="summary-label">เอกสารครบถ้วน</span>
+                  <strong class="summary-value">11</strong>
+                  <span class="summary-note">พร้อมเข้าสู่การอนุมัติทันที</span>
+                </div>
+                <div class="summary-card">
+                  <span class="summary-label">ต้องติดตามข้อมูลเพิ่ม</span>
+                  <strong class="summary-value">4</strong>
+                  <span class="summary-note">เอกสารแนบหรือข้อมูลบัญชียังไม่ครบ</span>
+                </div>
+                <div class="summary-card">
+                  <span class="summary-label">อนุมัติแล้ววันนี้</span>
+                  <strong class="summary-value">3</strong>
+                  <span class="summary-note">เฉลี่ยเวลาตรวจสอบ 18 นาทีต่อรายการ</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="toolbar-shell" aria-label="ตัวกรองและการค้นหา">
+              <div class="toolbar-top">
+                <div>
+                  <h3 class="toolbar-title">รายการคำขออัปเกรดเป็นผู้จัด</h3>
+                  <p class="toolbar-desc">ค้นหา คัดกรอง และดำเนินการอนุมัติหรือปฏิเสธจากตารางรายการด้านล่าง</p>
+                </div>
+                <div class="toolbar-actions">
+                  <button class="btn btn-muted" type="button">ล้างตัวกรอง</button>
+                  <button class="btn btn-dark" type="button">ส่งออกคิวอนุมัติ</button>
+                </div>
+              </div>
+
+              <div class="filters-grid">
+                <div class="field">
+                  <label for="search-request">ค้นหาผู้สมัคร / อีเมล / รหัสคำขอ</label>
+                  <input id="search-request" type="text" placeholder="เช่น ORG-2026-041, กานต์พิชชา, guide@tripmail.com" />
+                </div>
+                <div class="field">
+                  <label for="filter-status">สถานะอนุมัติ</label>
+                  <select id="filter-status">
+                    <option>ทั้งหมด</option>
+                    <option selected>รอพิจารณา</option>
+                    <option>กำลังตรวจเอกสาร</option>
+                    <option>ต้องแก้ไขข้อมูล</option>
+                    <option>อนุมัติแล้ว</option>
+                    <option>ปฏิเสธแล้ว</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="filter-doc">ความครบถ้วนเอกสาร</label>
+                  <select id="filter-doc">
+                    <option>ทั้งหมด</option>
+                    <option selected>ครบถ้วน</option>
+                    <option>ขาดบางรายการ</option>
+                    <option>ยังไม่แนบ</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="filter-date">ช่วงวันที่ส่งคำขอ</label>
+                  <select id="filter-date">
+                    <option>ทั้งหมด</option>
+                    <option selected>7 วันล่าสุด</option>
+                    <option>30 วันล่าสุด</option>
+                    <option>ไตรมาสนี้</option>
+                  </select>
+                </div>
+              </div>
+            </section>
+
+            <section class="insight-grid" aria-label="ข้อมูลประกอบการตัดสินใจ">
+              <article class="insight-card">
+                <h4>เช็กลิสต์การอนุมัติที่แอดมินควรตรวจ</h4>
+                <div class="checkpoint-list">
+                  <div class="checkpoint-item">
+                    <div class="checkpoint-mark" aria-hidden="true"></div>
+                    <div>
+                      <div class="checkpoint-title">ยืนยันตัวตนผู้สมัคร</div>
+                      <div class="checkpoint-text">ตรวจชื่อ-นามสกุล เลขบัตรประชาชน และรูปเอกสารให้ตรงกับข้อมูลบัญชีผู้ใช้งาน</div>
+                    </div>
+                    <div class="checkpoint-status">สำคัญสูง</div>
+                  </div>
+                  <div class="checkpoint-item">
+                    <div class="checkpoint-mark" aria-hidden="true"></div>
+                    <div>
+                      <div class="checkpoint-title">ตรวจเอกสารประกอบการจัดทริป</div>
+                      <div class="checkpoint-text">พิจารณาใบอนุญาต, โปรไฟล์ประสบการณ์, และภาพกิจกรรมที่ใช้ยืนยันความน่าเชื่อถือ</div>
+                    </div>
+                    <div class="checkpoint-status">สำคัญสูง</div>
+                  </div>
+                  <div class="checkpoint-item">
+                    <div class="checkpoint-mark" aria-hidden="true"></div>
+                    <div>
+                      <div class="checkpoint-title">ตรวจสอบบัญชีรับเงิน</div>
+                      <div class="checkpoint-text">ตรวจชื่อบัญชีธนาคารให้สอดคล้องกับผู้สมัครก่อนเปิดสิทธิ์รับชำระเงินและสร้าง PromptPay QR</div>
+                    </div>
+                    <div class="checkpoint-status">ก่อนอนุมัติ</div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="insight-card">
+                <h4>ภาพรวมเอกสารแนบในคิว</h4>
+                <div class="doc-stats">
+                  <div class="doc-stat">
+                    <strong>29</strong>
+                    <span>ไฟล์เอกสารที่แนบเข้ามาในคิวปัจจุบัน</span>
+                  </div>
+                  <div class="doc-stat">
+                    <strong>7</strong>
+                    <span>รายการที่มีไฟล์หลักฐานบัญชีธนาคารครบ</span>
+                  </div>
+                  <div class="doc-stat">
+                    <strong>4</strong>
+                    <span>รายการที่ต้องติดตามเอกสารยืนยันประสบการณ์เพิ่ม</span>
+                  </div>
+                </div>
+              </article>
+            </section>
+
+            <section class="queue-table-card" aria-labelledby="approval-queue-table">
+              <div class="table-head">
+                <div>
+                  <h4 id="approval-queue-table">คิวคำขอที่ต้องดำเนินการ</h4>
+                  <p>แสดงข้อมูลผู้สมัคร เอกสารแนบ และสถานะอนุมัติ พร้อมปุ่มดำเนินการในแต่ละแถว</p>
+                </div>
+                <div class="trip-tags">
+                  <span class="chip chip-pending">รอพิจารณา 12</span>
+                  <span class="chip chip-review">กำลังตรวจ 4</span>
+                  <span class="chip chip-risk">ต้องติดตาม 2</span>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>ผู้สมัคร</th>
+                      <th>ประเภทผู้จัด / แนวทริป</th>
+                      <th>วันที่ส่งคำขอ</th>
+                      <th>เอกสารแนบ</th>
+                      <th>สถานะอนุมัติ</th>
+                      <th style="text-align:right;">ดำเนินการ</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <div class="applicant-cell">
+                          <div class="avatar" aria-hidden="true">กพ</div>
+                          <div>
+                            <h5 class="applicant-name">กานต์พิชชา วงศ์ภักดี</h5>
+                            <p class="applicant-meta">รหัสคำขอ ORG-2026-041<br>guide.kp@tripmail.com<br>โทร 089-451-2287</p>
+                          </div>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="trip-tags">
+                          <span class="chip chip-dark">ไกด์อิสระ</span>
+                          <span class="chip chip-sand">เดินป่า</span>
+                          <span class="chip chip-sand">วิ่งเทรล</span>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="meta-stack">
+                          <span class="meta-label">ส่งเมื่อ</span>
+                          <span class="meta-value">27 พ.ค. 2026 · 10:42 น.</span>
+                          <span class="meta-label">รอมาแล้ว 2 วัน</span>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="doc-list">
+                          <div class="doc-item">
+                            <div class="doc-left">
+                              <span class="doc-name">บัตรประชาชน.pdf</span>
+                              <span class="doc-note">แนบแล้ว · 1.8 MB</span>
+                            </div>
+                            <span class="chip chip-steel">พร้อมตรวจ</span>
+                          </div>
+                          <div class="doc-item">
+                            <div class="doc-left">
+                              <span class="doc-name">โปรไฟล์ประสบการณ์.jpg</span>
+                              <span class="doc-note">แนบแล้ว · 2 ภาพ</span>
+                            </div>
+                            <span class="chip chip-steel">ครบ</span>
+                          </div>
+                          <div class="doc-item">
+                            <div class="doc-left">
+                              <span class="doc-name">หน้าบัญชีธนาคาร.png</span>
+                              <span class="doc-note">แนบแล้ว · KBANK</span>
+                            </div>
+                            <span class="chip chip-steel">ครบ</span>
+                          </div>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="status-block">
+                          <span class="chip chip-pending">รอพิจารณา</span>
+                          <div class="status-note">ข้อมูลและเอกสารแนบครบถ้วน พร้อมอนุมัติเปิดสิทธิ์ผู้จัด</div>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="row-actions">
+                          <a class="btn btn-muted mini-btn" href="./organizer-approval-detail.html">ดูรายละเอียด</a>
+                          <button class="btn btn-secondary mini-btn" type="button">ปฏิเสธ</button>
+                          <button class="btn btn-primary mini-btn" type="button">อนุมัติ</button>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>
+                        <div class="applicant-cell">
+                          <div class="avatar" aria-hidden="true">ธศ</div>
+                          <div>
+                            <h5 class="applicant-name">ธนศักดิ์ เจริญทวี</h5>
+                            <p class="applicant-meta">รหัสคำขอ ORG-2026-039<br>northpeak@adventurehub.co<br>โทร 081-224-9098</p>
+                          </div>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="trip-tags">
+                          <span class="chip chip-dark">บริษัททัวร์ขนาดเล็ก</span>
+                          <span class="chip chip-sand">ปีนเขา</span>
+                          <span class="chip chip-sand">แคมป์ปิง</span>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="meta-stack">
+                          <span class="meta-label">ส่งเมื่อ</span>
+                          <span class="meta-value">26 พ.ค. 2026 · 15:18 น.</span>
+                          <span class="meta-label">รอมาแล้ว 3 วัน</span>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="doc-list">
+                          <div class="doc-item">
+                            <div class="doc-left">
+                              <span class="doc-name">หนังสือรับรองบริษัท.pdf</span>
+                              <span class="doc-note">แนบแล้ว · 3.2 MB</span>
+                            </div>
+                            <span class="chip chip-steel">พร้อมตรวจ</span>
+                          </div>
+                          <div class="doc-item">
+                            <div class="doc-left">
+                              <span class="doc-name">ใบอนุญาตนำเที่ยว.pdf</span>
+                              <span class="doc-note">แนบแล้ว · หมดอายุ 12/2027</span>
+                            </div>
+                            <span class="chip chip-steel">ครบ</span>
+                          </div>
+                          <div class="doc-item">
+                            <div class="doc-left">
+                              <span class="doc-name">บัญชีธนาคาร</span>
+                              <span class="doc-note">ยังไม่พบไฟล์แนบ</span>
+                            </div>
+                            <span class="chip chip-risk">ขาดเอกสาร</span>
+                          </div>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="status-block">
+                          <span class="chip chip-review">กำลังตรวจเอกสาร</span>
+                          <div class="status-note">เอกสารธุรกิจครบ แต่ยังต้องติดตามหลักฐานบัญชีรับเงินก่อนอนุมัติ</div>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="row-actions">
+                          <a class="btn btn-muted mini-btn" href="./organizer-approval-detail.html">ดูรายละเอียด</a>
+                          <button class="btn btn-secondary mini-btn" type="button">ปฏิเสธ</button>
+                          <button class="btn btn-primary mini-btn" type="button">อนุมัติ</button>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>
+                        <div class="applicant-cell">
+                          <div class="avatar" aria-hidden="true">พม</div>
+                          <div>
+                            <h5 class="applicant-name">พิมพ์มาดา รัตนโชติ</h5>
+                            <p class="applicant-meta">รหัสคำขอ ORG-2026-037<br>sea.summit.guide@gmail.com<br>โทร 094-663-1170</p>
+                          </div>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="trip-tags">
+                          <span class="chip chip-dark">ผู้จัดทริปอิสระ</span>
+                          <span class="chip chip-sand">ดำน้ำ</span>
+                          <span class="chip chip-sand">ไตรกีฬา</span>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="meta-stack">
+                          <span class="meta-label">ส่งเมื่อ</span>
+                          <span class="meta-value">25 พ.ค. 2026 · 09:05 น.</span>
+                          <span class="meta-label">รอมาแล้ว 4 วัน</span>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="doc-list">
+                          <div class="doc-item">
+                            <div class="doc-left">
+                              <span class="doc-name">บัตรประชาชน.pdf</span>
+                              <span class="doc-note">แนบแล้ว · ชัดเจน</span>
+                            </div>
+                            <span class="chip chip-steel">ครบ</span>
+                          </div>
+                          <div class="doc-item">
+                            <div class="doc-left">
+                              <span class="doc-name">ใบรับรองดำน้ำ.pdf</span>
+                              <span class="doc-note">แนบแล้ว · PADI Advanced</span>
+                            </div>
+                            <span class="chip chip-steel">ครบ</span>
+                          </div>
+                          <div class="doc-item">
+                            <div class="doc-left">
+                              <span class="doc-name">หน้าบัญชีธนาคาร.jpg</span>
+                              <span class="doc-note">ชื่อบัญชีไม่ตรงกับผู้สมัคร</span>
+                            </div>
+                            <span class="chip chip-risk">ต้องตรวจเพิ่ม</span>
+                          </div>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="status-block">
+                          <span class="chip chip-risk">ต้องแก้ไขข้อมูล</span>
+                          <div class="status-note">ระบบพบชื่อบัญชีธนาคารต่างจากชื่อผู้สมัคร ควรติดต่อยืนยันก่อนอนุมัติ</div>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="row-actions">
+                          <a class="btn btn-muted mini-btn" href="./organizer-approval-detail.html">ดูรายละเอียด</a>
+                          <button class="btn btn-secondary mini-btn" type="button">ปฏิเสธ</button>
+                          <button class="btn btn-primary mini-btn" type="button">อนุมัติ</button>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>
+                        <div class="applicant-cell">
+                          <div class="avatar" aria-hidden="true">นธ</div>
+                          <div>
+                            <h5 class="applicant-name">นทีธร ภูวนารถ</h5>
+                            <p class="applicant-meta">รหัสคำขอ ORG-2026-034<br>cliff.run.team@outlook.com<br>โทร 086-302-5414</p>
+                          </div>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="trip-tags">
+                          <span class="chip chip-dark">ทีมกิจกรรมกลางแจ้ง</span>
+                          <span class="chip chip-sand">ปีนหน้าผา</span>
+                          <span class="chip chip-sand">วิ่งเทรล</span>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="meta-stack">
+                          <span class="meta-label">ส่งเมื่อ</span>
+                          <span class="meta-value">24 พ.ค. 2026 · 18:27 น.</span>
+                          <span class="meta-label">รอมาแล้ว 5 วัน</span>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="doc-list">
+                          <div class="doc-item">
+                            <div class="doc-left">
+                              <span class="doc-name">บัตรประชาชน.pdf</span>
+                              <span class="doc-note">แนบแล้ว</span>
+                            </div>
+                            <span class="chip chip-steel">ครบ</span>
+                          </div>
+                          <div class="doc-item">
+                            <div class="doc-left">
+                              <span class="doc-name">ประวัติการจัดกิจกรรม.pdf</span>
+                              <span class="doc-note">แนบแล้ว · 5 หน้า</span>
+                            </div>
+                            <span class="chip chip-steel">พร้อมตรวจ</span>
+                          </div>
+                          <div class="doc-item">
+                            <div class="doc-left">
+                              <span class="doc-name">เอกสารประกันความเสี่ยง</span>
+                              <span class="doc-note">ยังไม่แนบ</span>
+                            </div>
+                            <span class="chip chip-risk">ขาดเอกสาร</span>
+                          </div>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="status-block">
+                          <span class="chip chip-review">กำลังตรวจเอกสาร</span>
+                          <div class="status-note">กิจกรรมมีความเสี่ยงสูง ควรขอเอกสารประกันหรือเงื่อนไขความปลอดภัยเพิ่มเติม</div>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="row-actions">
+                          <a class="btn btn-muted mini-btn" href="./organizer-approval-detail.html">ดูรายละเอียด</a>
+                          <button class="btn btn-secondary mini-btn" type="button">ปฏิเสธ</button>
+                          <button class="btn btn-primary mini-btn" type="button">อนุมัติ</button>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="bottom-note">
+                แสดงผล 4 จาก 18 รายการ · ผู้ดูแลระบบสามารถกด “ดูรายละเอียด” เพื่อเปิดหน้าตรวจสอบเชิงลึก, หรือดำเนินการ “อนุมัติ” / “ปฏิเสธ” ได้จากตารางนี้โดยตรง
+              </div>
+            </section>
+          </div>
+        </main>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div>
+          <h3 class="footer-brand-title">Tripder</h3>
+          <p class="footer-text">แพลตฟอร์มรวมทริปท่องเที่ยวแนวผจญภัยสำหรับผู้จัดทริป ไกด์ และนักเดินทางที่ต้องการประสบการณ์จองทริปที่ชัดเจน จัดการง่าย และเชื่อถือได้</p>
+        </div>
+        <div>
+          <h4 class="footer-heading">ข้อมูลติดต่อ</h4>
+          <ul class="footer-list">
+            <li>อีเมล: support@tripder.local</li>
+            <li>โทร: 02-000-0000</li>
+            <li>เวลาทำการ: จันทร์–ศุกร์ 09:00–18:00 น.</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">ศูนย์ปฏิบัติการ</h4>
+          <ul class="footer-list">
+            <li>Admin Console สำหรับงานกำกับดูแล</li>
+            <li>ตรวจสอบคำขอผู้จัดและสถานะระบบ</li>
+            <li>ใช้งานร่วมกันทุกหน้าด้วยมาตรฐานเดียวกัน</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Tripder. สงวนลิขสิทธิ์ทั้งหมด</span>
+        <span>Admin Console Layout Template</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./shared.js"></script>
+</body>
+</html>

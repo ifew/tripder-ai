@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tripder Member Portal</title>
+  <meta name="description" content="เทมเพลตโครงสร้างร่วมสำหรับพื้นที่สมาชิกของ Tripder" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./shared.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">T</div>
+          <div class="brand-text">
+            <p class="brand-name">Tripder</p>
+            <p class="brand-tagline">พื้นที่สมาชิกสำหรับนักท่องเที่ยวและผู้จัดทัวร์ผจญภัย</p>
+          </div>
+        </div>
+
+        <nav class="top-nav" aria-label="เมนูหลักสมาชิก">
+          <a class="top-nav-link nav-link" href="./member-dashboard.html">แดชบอร์ดสมาชิก</a>
+          <a class="top-nav-link nav-link" href="./profile-settings.html">ตั้งค่าโปรไฟล์</a>
+          <a class="top-nav-link nav-link" href="./my-bookings.html">การจองของฉัน</a>
+          <a class="top-nav-link nav-link" href="./booking-detail-payment.html">รายละเอียดการจองและชำระเงิน</a>
+          <a class="top-nav-link nav-link" href="./organizer-upgrade-request.html">คำขออัปเกรดเป็นผู้จัดทัวร์</a>
+          <a class="top-nav-link nav-link" href="./notification-center.html">ศูนย์การแจ้งเตือน</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="app-layout">
+      <aside class="sidebar">
+        <p class="sidebar-label">Member Portal</p>
+        <h2 class="sidebar-title">เมนูการใช้งานสมาชิก</h2>
+
+        <nav class="side-nav" aria-label="เมนูนำทางภายในพื้นที่สมาชิก">
+          <a class="side-nav-link nav-link" href="./member-dashboard.html">
+            <span class="side-nav-name">Member Dashboard</span>
+            <span class="side-nav-desc">หน้า landing หลังเข้าสู่ระบบของสมาชิก</span>
+          </a>
+
+          <a class="side-nav-link nav-link" href="./profile-settings.html">
+            <span class="side-nav-name">Profile Settings</span>
+            <span class="side-nav-desc">จัดการข้อมูลสมาชิก</span>
+          </a>
+
+          <a class="side-nav-link nav-link" href="./my-bookings.html">
+            <span class="side-nav-name">My Bookings</span>
+            <span class="side-nav-desc">ติดตามรายการ booking ของตนเอง</span>
+          </a>
+
+          <a class="side-nav-link nav-link" href="./booking-detail-payment.html">
+            <span class="side-nav-name">Booking Detail / Payment</span>
+            <span class="side-nav-desc">แสดงข้อมูลการจองและการชำระเงิน</span>
+          </a>
+
+          <a class="side-nav-link nav-link" href="./organizer-upgrade-request.html">
+            <span class="side-nav-name">Organizer Upgrade Request</span>
+            <span class="side-nav-desc">ยื่นคำขอเป็นผู้จัดทัวร์</span>
+          </a>
+
+          <a class="side-nav-link nav-link" href="./notification-center.html">
+            <span class="side-nav-name">Notification Center</span>
+            <span class="side-nav-desc">ดูแจ้งเตือนภายในระบบ</span>
+          </a>
+        </nav>
+      </aside>
+
+      <section class="content-panel">
+        <div class="content-head">
+          <div class="content-kicker">Tripder สมาชิก</div>
+          <h1 class="content-title">ศูนย์กลางการใช้งานสำหรับสมาชิก Tripder</h1>
+          <p class="content-subtitle">โครงสร้างหน้านี้ถูกออกแบบให้ใช้งานร่วมกันทุกหน้าในพื้นที่สมาชิก เพื่อให้ประสบการณ์ใช้งานสม่ำเสมอ ชัดเจน และรองรับทั้งมือถือและเดสก์ท็อป</p>
+        </div>
+
+        <main id="page-content">
+          <style>
+            #page-content {
+              font-family: "DB Heavent", "Noto Sans Thai", Arial, Helvetica, sans-serif;
+            }
+
+            #page-content .notify-page {
+              --trip-black: #000000;
+              --trip-white: #ffffff;
+              --trip-gray: #6e767a;
+              --trip-steel: #b4bbbf;
+              --trip-orange: #d26132;
+              --trip-sand: #ddc69a;
+              display: grid;
+              gap: 24px;
+              color: var(--trip-black);
+            }
+
+            #page-content .notify-hero,
+            #page-content .notify-toolbar,
+            #page-content .notify-summary,
+            #page-content .notify-list-wrap {
+              background: var(--trip-white);
+              border: 1px solid rgba(180, 187, 191, 0.45);
+              border-radius: 24px;
+              overflow: hidden;
+            }
+
+            #page-content .notify-hero {
+              background:
+                linear-gradient(180deg, rgba(221, 198, 154, 0.2), rgba(255,255,255,0.98)),
+                var(--trip-white);
+              padding: 28px;
+              display: grid;
+              grid-template-columns: 1.4fr 0.8fr;
+              gap: 20px;
+              align-items: end;
+            }
+
+            #page-content .notify-eyebrow {
+              display: inline-flex;
+              align-items: center;
+              gap: 8px;
+              min-height: 36px;
+              padding: 0 14px;
+              border-radius: 999px;
+              background: var(--trip-black);
+              color: var(--trip-white);
+              font-size: 14px;
+              font-weight: 700;
+              letter-spacing: 0.02em;
+              margin-bottom: 14px;
+            }
+
+            #page-content .notify-title {
+              margin: 0;
+              font-size: 42px;
+              line-height: 1.02;
+              font-weight: 900;
+              letter-spacing: -0.03em;
+            }
+
+            #page-content .notify-desc {
+              margin: 12px 0 0;
+              max-width: 62ch;
+              color: var(--trip-gray);
+              font-size: 18px;
+              line-height: 1.6;
+            }
+
+            #page-content .notify-hero-side {
+              display: grid;
+              gap: 14px;
+              justify-items: end;
+            }
+
+            #page-content .notify-stat-card {
+              width: 100%;
+              background: var(--trip-black);
+              color: var(--trip-white);
+              border-radius: 22px;
+              padding: 22px;
+              min-height: 100%;
+              display: grid;
+              gap: 10px;
+              align-content: space-between;
+            }
+
+            #page-content .notify-stat-label {
+              color: rgba(255,255,255,0.72);
+              font-size: 14px;
+              margin: 0;
+            }
+
+            #page-content .notify-stat-value {
+              margin: 0;
+              font-size: 44px;
+              font-weight: 900;
+              line-height: 1;
+              letter-spacing: -0.04em;
+            }
+
+            #page-content .notify-stat-sub {
+              margin: 0;
+              color: var(--trip-sand);
+              font-size: 16px;
+            }
+
+            #page-content .notify-toolbar {
+              padding: 20px;
+              display: grid;
+              grid-template-columns: 1fr auto;
+              gap: 16px;
+              align-items: center;
+            }
+
+            #page-content .notify-filters {
+              display: flex;
+              flex-wrap: wrap;
+              gap: 10px;
+            }
+
+            #page-content .notify-chip {
+              border: 1px solid var(--trip-steel);
+              background: var(--trip-white);
+              color: var(--trip-black);
+              min-height: 44px;
+              padding: 0 16px;
+              border-radius: 999px;
+              font-size: 15px;
+              font-weight: 700;
+              cursor: pointer;
+              transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+            }
+
+            #page-content .notify-chip:hover,
+            #page-content .notify-chip:focus-visible {
+              transform: translateY(-1px);
+              border-color: var(--trip-orange);
+              outline: none;
+            }
+
+            #page-content .notify-chip.is-active {
+              background: var(--trip-orange);
+              color: var(--trip-white);
+              border-color: var(--trip-orange);
+            }
+
+            #page-content .notify-actions {
+              display: flex;
+              flex-wrap: wrap;
+              gap: 10px;
+              justify-content: end;
+            }
+
+            #page-content .notify-btn {
+              min-height: 46px;
+              padding: 0 18px;
+              border-radius: 999px;
+              font-size: 15px;
+              font-weight: 800;
+              text-decoration: none;
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              cursor: pointer;
+              transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+            }
+
+            #page-content .notify-btn:hover,
+            #page-content .notify-btn:focus-visible {
+              transform: translateY(-1px);
+              outline: none;
+            }
+
+            #page-content .notify-btn-primary {
+              background: var(--trip-orange);
+              color: var(--trip-white);
+              border: 1px solid var(--trip-orange);
+            }
+
+            #page-content .notify-btn-secondary {
+              background: var(--trip-white);
+              color: var(--trip-black);
+              border: 1px solid var(--trip-steel);
+            }
+
+            #page-content .notify-summary {
+              padding: 22px;
+              display: grid;
+              grid-template-columns: repeat(4, minmax(0, 1fr));
+              gap: 14px;
+            }
+
+            #page-content .notify-metric {
+              border-radius: 20px;
+              background: #f8f8f8;
+              padding: 18px;
+              border: 1px solid rgba(180, 187, 191, 0.4);
+            }
+
+            #page-content .notify-metric:nth-child(2) {
+              background: rgba(221, 198, 154, 0.18);
+            }
+
+            #page-content .notify-metric:nth-child(3) {
+              background: rgba(210, 97, 50, 0.08);
+            }
+
+            #page-content .notify-metric:nth-child(4) {
+              background: rgba(110, 118, 122, 0.08);
+            }
+
+            #page-content .notify-metric-label {
+              margin: 0 0 8px;
+              font-size: 14px;
+              color: var(--trip-gray);
+            }
+
+            #page-content .notify-metric-value {
+              margin: 0;
+              font-size: 28px;
+              line-height: 1;
+              font-weight: 900;
+              letter-spacing: -0.03em;
+            }
+
+            #page-content .notify-list-wrap {
+              padding: 10px;
+            }
+
+            #page-content .notify-list-head {
+              padding: 16px 16px 8px;
+              display: flex;
+              justify-content: space-between;
+              gap: 12px;
+              align-items: center;
+            }
+
+            #page-content .notify-list-title {
+              margin: 0;
+              font-size: 24px;
+              font-weight: 900;
+              letter-spacing: -0.02em;
+            }
+
+            #page-content .notify-list-caption {
+              margin: 4px 0 0;
+              color: var(--trip-gray);
+              font-size: 15px;
+            }
+
+            #page-content .notify-list {
+              list-style: none;
+              margin: 0;
+              padding: 0;
+              display: grid;
+              gap: 10px;
+            }
+
+            #page-content .notify-item {
+              border: 1px solid rgba(180, 187, 191, 0.45);
+              border-radius: 20px;
+              padding: 18px;
+              display: grid;
+              grid-template-columns: auto 1fr auto;
+              gap: 16px;
+              align-items: start;
+              transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+              background: var(--trip-white);
+            }
+
+            #page-content .notify-item:hover {
+              transform: translateY(-2px);
+              border-color: rgba(210, 97, 50, 0.5);
+            }
+
+            #page-content .notify-item.is-unread {
+              background: linear-gradient(180deg, rgba(221, 198, 154, 0.12), rgba(255,255,255,1));
+            }
+
+            #page-content .notify-icon {
+              width: 52px;
+              height: 52px;
+              border-radius: 16px;
+              background: var(--trip-black);
+              color: var(--trip-white);
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              font-size: 22px;
+              font-weight: 900;
+              flex-shrink: 0;
+            }
+
+            #page-content .notify-body {
+              display: grid;
+              gap: 8px;
+            }
+
+            #page-content .notify-meta {
+              display: flex;
+              flex-wrap: wrap;
+              gap: 8px;
+              align-items: center;
+            }
+
+            #page-content .notify-badge {
+              display: inline-flex;
+              align-items: center;
+              min-height: 28px;
+              padding: 0 10px;
+              border-radius: 999px;
+              font-size: 13px;
+              font-weight: 800;
+            }
+
+            #page-content .notify-badge-type {
+              background: rgba(210, 97, 50, 0.12);
+              color: var(--trip-orange);
+            }
+
+            #page-content .notify-badge-status-unread {
+              background: var(--trip-black);
+              color: var(--trip-white);
+            }
+
+            #page-content .notify-badge-status-read {
+              background: rgba(110, 118, 122, 0.12);
+              color: var(--trip-gray);
+            }
+
+            #page-content .notify-time {
+              font-size: 14px;
+              color: var(--trip-gray);
+            }
+
+            #page-content .notify-item-title {
+              margin: 0;
+              font-size: 22px;
+              line-height: 1.15;
+              font-weight: 900;
+              letter-spacing: -0.02em;
+            }
+
+            #page-content .notify-item-text {
+              margin: 0;
+              color: var(--trip-gray);
+              font-size: 16px;
+              line-height: 1.6;
+            }
+
+            #page-content .notify-link-row {
+              display: flex;
+              flex-wrap: wrap;
+              gap: 10px;
+              align-items: center;
+              margin-top: 4px;
+            }
+
+            #page-content .notify-related-link {
+              color: var(--trip-orange);
+              font-size: 15px;
+              font-weight: 800;
+              text-decoration: none;
+              border-bottom: 1px solid rgba(210, 97, 50, 0.25);
+              padding-bottom: 2px;
+            }
+
+            #page-content .notify-related-link:hover,
+            #page-content .notify-related-link:focus-visible {
+              outline: none;
+              color: var(--trip-black);
+              border-color: var(--trip-black);
+            }
+
+            #page-content .notify-item-actions {
+              display: grid;
+              gap: 10px;
+              min-width: 174px;
+            }
+
+            #page-content .notify-item-actions .notify-btn {
+              width: 100%;
+            }
+
+            #page-content .notify-empty {
+              display: none;
+              padding: 28px 18px 18px;
+              text-align: center;
+              color: var(--trip-gray);
+            }
+
+            #page-content .notify-empty strong {
+              display: block;
+              color: var(--trip-black);
+              font-size: 22px;
+              margin-bottom: 6px;
+            }
+
+            @media (max-width: 1024px) {
+              #page-content .notify-hero,
+              #page-content .notify-toolbar {
+                grid-template-columns: 1fr;
+              }
+
+              #page-content .notify-hero-side,
+              #page-content .notify-actions {
+                justify-items: start;
+                justify-content: start;
+              }
+
+              #page-content .notify-summary {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+              }
+
+              #page-content .notify-item {
+                grid-template-columns: auto 1fr;
+              }
+
+              #page-content .notify-item-actions {
+                grid-column: 1 / -1;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                min-width: 0;
+              }
+            }
+
+            @media (max-width: 640px) {
+              #page-content .notify-hero {
+                padding: 22px;
+              }
+
+              #page-content .notify-title {
+                font-size: 32px;
+              }
+
+              #page-content .notify-desc {
+                font-size: 16px;
+              }
+
+              #page-content .notify-summary {
+                grid-template-columns: 1fr;
+              }
+
+              #page-content .notify-list-head {
+                flex-direction: column;
+                align-items: start;
+              }
+
+              #page-content .notify-item {
+                grid-template-columns: 1fr;
+              }
+
+              #page-content .notify-icon {
+                width: 46px;
+                height: 46px;
+                border-radius: 14px;
+              }
+
+              #page-content .notify-item-actions {
+                grid-template-columns: 1fr;
+              }
+
+              #page-content .notify-toolbar,
+              #page-content .notify-list-wrap {
+                padding-left: 14px;
+                padding-right: 14px;
+              }
+            }
+          </style>
+
+          <div class="notify-page">
+            <section class="notify-hero" aria-labelledby="notification-page-title">
+              <div>
+                <div class="notify-eyebrow">Notification Center • ทุกบทบาทการใช้งาน</div>
+                <h2 class="notify-title" id="notification-page-title">ศูนย์การแจ้งเตือน</h2>
+                <p class="notify-desc">ติดตามการอัปเดตสำคัญของการจอง การชำระเงิน การอนุมัติ และการดำเนินการในระบบ Tripder ได้ในที่เดียว พร้อมเปิดดูรายการที่เกี่ยวข้องและจัดการสถานะอ่านแล้วทันที</p>
+              </div>
+
+              <div class="notify-hero-side">
+                <div class="notify-stat-card">
+                  <p class="notify-stat-label">แจ้งเตือนที่ยังไม่อ่าน</p>
+                  <p class="notify-stat-value" id="unreadCounter">4</p>
+                  <p class="notify-stat-sub">อัปเดตล่าสุดเมื่อ 27 พ.ค. 2026 เวลา 14:35 น.</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="notify-toolbar" aria-label="เครื่องมือจัดการแจ้งเตือน">
+              <div class="notify-filters" role="tablist" aria-label="กรองรายการแจ้งเตือน">
+                <button class="notify-chip is-active" type="button" data-filter="all" aria-pressed="true">ทั้งหมด</button>
+                <button class="notify-chip" type="button" data-filter="unread" aria-pressed="false">ยังไม่อ่าน</button>
+                <button class="notify-chip" type="button" data-filter="booking" aria-pressed="false">Booking</button>
+                <button class="notify-chip" type="button" data-filter="payment" aria-pressed="false">Payment</button>
+                <button class="notify-chip" type="button" data-filter="system" aria-pressed="false">System</button>
+              </div>
+
+              <div class="notify-actions">
+                <button class="notify-btn notify-btn-secondary" type="button" id="openAllVisible">เปิดดูรายการ</button>
+                <button class="notify-btn notify-btn-primary" type="button" id="markAllRead">ทำเครื่องหมายว่าอ่านแล้ว</button>
+              </div>
+            </section>
+
+            <section class="notify-summary" aria-label="สรุปสถานะการแจ้งเตือน">
+              <article class="notify-metric">
+                <p class="notify-metric-label">ทั้งหมดวันนี้</p>
+                <p class="notify-metric-value">8 รายการ</p>
+              </article>
+              <article class="notify-metric">
+                <p class="notify-metric-label">รอเปิดอ่าน</p>
+                <p class="notify-metric-value" id="summaryUnread">4 รายการ</p>
+              </article>
+              <article class="notify-metric">
+                <p class="notify-metric-label">เกี่ยวกับการชำระเงิน</p>
+                <p class="notify-metric-value">2 รายการ</p>
+              </article>
+              <article class="notify-metric">
+                <p class="notify-metric-label">บทบาทที่เข้าใช้ได้</p>
+                <p class="notify-metric-value">นักท่องเที่ยว / ผู้จัดทัวร์ / Admin</p>
+              </article>
+            </section>
+
+            <section class="notify-list-wrap" aria-labelledby="notify-list-title">
+              <div class="notify-list-head">
+                <div>
+                  <h3 class="notify-list-title" id="notify-list-title">รายการแจ้งเตือนล่าสุด</h3>
+                  <p class="notify-list-caption">เลือกเปิดดูรายละเอียด หรือทำเครื่องหมายว่าอ่านแล้วเป็นรายรายการ</p>
+                </div>
+              </div>
+
+              <ul class="notify-list" id="notificationList">
+                <li class="notify-item is-unread" data-category="payment" data-read="false">
+                  <div class="notify-icon" aria-hidden="true">฿</div>
+                  <div class="notify-body">
+                    <div class="notify-meta">
+                      <span class="notify-badge notify-badge-type">Payment</span>
+                      <span class="notify-badge notify-badge-status-unread status-badge">ยังไม่อ่าน</span>
+                      <span class="notify-time">27 พ.ค. 2026 • 14:35 น.</span>
+                    </div>
+                    <h4 class="notify-item-title">ได้รับแจ้งการชำระเงินสำหรับทริป “พิชิตดอยหลวงเชียงดาว 3 วัน 2 คืน”</h4>
+                    <p class="notify-item-text">คุณพิมพ์ชนก ศรีวิชัย ได้อัปโหลดหลักฐานโอนเงินจำนวน 4,500 บาท กรุณาตรวจสอบสถานะการชำระเงินและยืนยันการจอง</p>
+                    <div class="notify-link-row">
+                      <a class="notify-related-link" href="./booking-detail-payment.html">ไปยังรายละเอียดการจองและชำระเงิน</a>
+                    </div>
+                  </div>
+                  <div class="notify-item-actions">
+                    <a class="notify-btn notify-btn-secondary" href="./booking-detail-payment.html">เปิดดูรายการ</a>
+                    <button class="notify-btn notify-btn-primary mark-read-btn" type="button">ทำเครื่องหมายว่าอ่านแล้ว</button>
+                  </div>
+                </li>
+
+                <li class="notify-item is-unread" data-category="booking" data-read="false">
+                  <div class="notify-icon" aria-hidden="true">จ</div>
+                  <div class="notify-body">
+                    <div class="notify-meta">
+                      <span class="notify-badge notify-badge-type">Booking</span>
+                      <span class="notify-badge notify-badge-status-unread status-badge">ยังไม่อ่าน</span>
+                      <span class="notify-time">27 พ.ค. 2026 • 11:20 น.</span>
+                    </div>
+                    <h4 class="notify-item-title">การจองของคุณได้รับการอนุมัติแล้ว</h4>
+                    <p class="notify-item-text">คำขอจองทริป “ดำน้ำเกาะเต่า Advanced Weekend” ของคุณได้รับการอนุมัติโดยผู้จัดทัวร์แล้ว กรุณาเปิดดูรายละเอียดกำหนดการและข้อมูลติดต่อ</p>
+                    <div class="notify-link-row">
+                      <a class="notify-related-link" href="./my-bookings.html">ไปยังการจองของฉัน</a>
+                    </div>
+                  </div>
+                  <div class="notify-item-actions">
+                    <a class="notify-btn notify-btn-secondary" href="./my-bookings.html">เปิดดูรายการ</a>
+                    <button class="notify-btn notify-btn-primary mark-read-btn" type="button">ทำเครื่องหมายว่าอ่านแล้ว</button>
+                  </div>
+                </li>
+
+                <li class="notify-item" data-category="system" data-read="true">
+                  <div class="notify-icon" aria-hidden="true">!</div>
+                  <div class="notify-body">
+                    <div class="notify-meta">
+                      <span class="notify-badge notify-badge-type">System</span>
+                      <span class="notify-badge notify-badge-status-read status-badge">อ่านแล้ว</span>
+                      <span class="notify-time">26 พ.ค. 2026 • 18:10 น.</span>
+                    </div>
+                    <h4 class="notify-item-title">คำขออัปเกรดเป็นผู้จัดทัวร์อยู่ระหว่างการตรวจสอบ</h4>
+                    <p class="notify-item-text">ทีมงานได้รับเอกสารของคุณเรียบร้อยแล้ว และกำลังตรวจสอบข้อมูลเบื้องต้น คุณสามารถติดตามความคืบหน้าได้จากหน้าคำขออัปเกรด</p>
+                    <div class="notify-link-row">
+                      <a class="notify-related-link" href="./organizer-upgrade-request.html">ไปยังคำขออัปเกรดเป็นผู้จัดทัวร์</a>
+                    </div>
+                  </div>
+                  <div class="notify-item-actions">
+                    <a class="notify-btn notify-btn-secondary" href="./organizer-upgrade-request.html">เปิดดูรายการ</a>
+                    <button class="notify-btn notify-btn-secondary mark-read-btn" type="button" disabled aria-disabled="true">อ่านแล้ว</button>
+                  </div>
+                </li>
+
+                <li class="notify-item is-unread" data-category="payment" data-read="false">
+                  <div class="notify-icon" aria-hidden="true">✓</div>
+                  <div class="notify-body">
+                    <div class="notify-meta">
+                      <span class="notify-badge notify-badge-type">Payment</span>
+                      <span class="notify-badge notify-badge-status-unread status-badge">ยังไม่อ่าน</span>
+                      <span class="notify-time">26 พ.ค. 2026 • 15:42 น.</span>
+                    </div>
+                    <h4 class="notify-item-title">ระบบยืนยันยอดชำระเงินสำเร็จ</h4>
+                    <p class="notify-item-text">การชำระเงินผ่าน PromptPay สำหรับ Booking #BK-260527-018 ได้รับการบันทึกเรียบร้อยแล้ว สามารถเปิดดูใบยืนยันรายการได้ทันที</p>
+                    <div class="notify-link-row">
+                      <a class="notify-related-link" href="./booking-detail-payment.html">ไปยังรายละเอียดการชำระเงิน</a>
+                    </div>
+                  </div>
+                  <div class="notify-item-actions">
+                    <a class="notify-btn notify-btn-secondary" href="./booking-detail-payment.html">เปิดดูรายการ</a>
+                    <button class="notify-btn notify-btn-primary mark-read-btn" type="button">ทำเครื่องหมายว่าอ่านแล้ว</button>
+                  </div>
+                </li>
+
+                <li class="notify-item" data-category="booking" data-read="true">
+                  <div class="notify-icon" aria-hidden="true">T</div>
+                  <div class="notify-body">
+                    <div class="notify-meta">
+                      <span class="notify-badge notify-badge-type">Booking</span>
+                      <span class="notify-badge notify-badge-status-read status-badge">อ่านแล้ว</span>
+                      <span class="notify-time">25 พ.ค. 2026 • 09:05 น.</span>
+                    </div>
+                    <h4 class="notify-item-title">มีการอัปเดตกำหนดการทริป “วิ่งเทรลดอยอินทนนท์ Sunrise Route”</h4>
+                    <p class="notify-item-text">ผู้จัดทัวร์ได้ปรับเวลาเริ่มกิจกรรมและจุดนัดพบ กรุณาตรวจสอบรายละเอียดล่าสุดก่อนวันเดินทาง</p>
+                    <div class="notify-link-row">
+                      <a class="notify-related-link" href="./my-bookings.html">เปิดดูรายการจองที่เกี่ยวข้อง</a>
+                    </div>
+                  </div>
+                  <div class="notify-item-actions">
+                    <a class="notify-btn notify-btn-secondary" href="./my-bookings.html">เปิดดูรายการ</a>
+                    <button class="notify-btn notify-btn-secondary mark-read-btn" type="button" disabled aria-disabled="true">อ่านแล้ว</button>
+                  </div>
+                </li>
+
+                <li class="notify-item is-unread" data-category="system" data-read="false">
+                  <div class="notify-icon" aria-hidden="true">★</div>
+                  <div class="notify-body">
+                    <div class="notify-meta">
+                      <span class="notify-badge notify-badge-type">System</span>
+                      <span class="notify-badge notify-badge-status-unread status-badge">ยังไม่อ่าน</span>
+                      <span class="notify-time">24 พ.ค. 2026 • 20:15 น.</span>
+                    </div>
+                    <h4 class="notify-item-title">โปรไฟล์ของคุณยังกรอกไม่ครบถ้วน</h4>
+                    <p class="notify-item-text">เพื่อเพิ่มความน่าเชื่อถือและความสะดวกในการติดต่อ กรุณาอัปเดตรูปโปรไฟล์ เบอร์โทรศัพท์ และข้อมูลฉุกเฉินของคุณ</p>
+                    <div class="notify-link-row">
+                      <a class="notify-related-link" href="./profile-settings.html">ไปยังตั้งค่าโปรไฟล์</a>
+                    </div>
+                  </div>
+                  <div class="notify-item-actions">
+                    <a class="notify-btn notify-btn-secondary" href="./profile-settings.html">เปิดดูรายการ</a>
+                    <button class="notify-btn notify-btn-primary mark-read-btn" type="button">ทำเครื่องหมายว่าอ่านแล้ว</button>
+                  </div>
+                </li>
+              </ul>
+
+              <div class="notify-empty" id="emptyState">
+                <strong>ไม่พบรายการแจ้งเตือน</strong>
+                <span>ลองเปลี่ยนตัวกรองเพื่อดูรายการประเภทอื่น</span>
+              </div>
+            </section>
+          </div>
+
+          <script>
+            (function () {
+              const chips = Array.from(document.querySelectorAll('#page-content .notify-chip'));
+              const items = Array.from(document.querySelectorAll('#notificationList .notify-item'));
+              const unreadCounter = document.getElementById('unreadCounter');
+              const summaryUnread = document.getElementById('summaryUnread');
+              const emptyState = document.getElementById('emptyState');
+              const markAllBtn = document.getElementById('markAllRead');
+              const openAllVisibleBtn = document.getElementById('openAllVisible');
+
+              function updateCounters() {
+                const unread = items.filter(item => item.dataset.read === 'false').length;
+                unreadCounter.textContent = unread;
+                summaryUnread.textContent = unread + ' รายการ';
+              }
+
+              function applyFilter(filter) {
+                let visibleCount = 0;
+                items.forEach(item => {
+                  const category = item.dataset.category;
+                  const isUnread = item.dataset.read === 'false';
+                  let show = false;
+
+                  if (filter === 'all') show = true;
+                  if (filter === 'unread') show = isUnread;
+                  if (filter === 'booking') show = category === 'booking';
+                  if (filter === 'payment') show = category === 'payment';
+                  if (filter === 'system') show = category === 'system';
+
+                  item.style.display = show ? 'grid' : 'none';
+                  if (show) visibleCount += 1;
+                });
+
+                emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+              }
+
+              function markItemAsRead(item) {
+                if (!item || item.dataset.read === 'true') return;
+
+                item.dataset.read = 'true';
+                item.classList.remove('is-unread');
+
+                const badge = item.querySelector('.status-badge');
+                if (badge) {
+                  badge.textContent = 'อ่านแล้ว';
+                  badge.classList.remove('notify-badge-status-unread');
+                  badge.classList.add('notify-badge-status-read');
+                }
+
+                const button = item.querySelector('.mark-read-btn');
+                if (button) {
+                  button.textContent = 'อ่านแล้ว';
+                  button.classList.remove('notify-btn-primary');
+                  button.classList.add('notify-btn-secondary');
+                  button.disabled = true;
+                  button.setAttribute('aria-disabled', 'true');
+                }
+
+                updateCounters();
+              }
+
+              chips.forEach(chip => {
+                chip.addEventListener('click', function () {
+                  chips.forEach(c => {
+                    c.classList.remove('is-active');
+                    c.setAttribute('aria-pressed', 'false');
+                  });
+                  this.classList.add('is-active');
+                  this.setAttribute('aria-pressed', 'true');
+                  applyFilter(this.dataset.filter);
+                });
+              });
+
+              items.forEach(item => {
+                const button = item.querySelector('.mark-read-btn');
+                if (button && !button.disabled) {
+                  button.addEventListener('click', function () {
+                    markItemAsRead(item);
+                  });
+                }
+              });
+
+              markAllBtn.addEventListener('click', function () {
+                items.forEach(item => {
+                  if (item.style.display !== 'none') {
+                    markItemAsRead(item);
+                  }
+                });
+              });
+
+              openAllVisibleBtn.addEventListener('click', function () {
+                const firstVisibleLink = items
+                  .filter(item => item.style.display !== 'none')
+                  .map(item => item.querySelector('.notify-item-actions a'))
+                  .find(Boolean);
+
+                if (firstVisibleLink) {
+                  window.location.href = firstVisibleLink.getAttribute('href');
+                }
+              });
+
+              updateCounters();
+              applyFilter('all');
+            })();
+          </script>
+        </main>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <h3 class="footer-brand-name">Tripder</h3>
+          <p class="footer-text">แพลตฟอร์มจัดการทริปท่องเที่ยวแนวผจญภัยสำหรับนักเดินทางและผู้จัดทัวร์ขนาดเล็ก</p>
+          <p class="footer-text">ติดต่อทีมงาน: support@tripder.co</p>
+          <p class="footer-text">เวลาทำการ: ทุกวัน 09:00 - 18:00 น.</p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">เมนูสมาชิก</h4>
+          <div class="footer-links">
+            <a class="footer-link" href="./member-dashboard.html">แดชบอร์ดสมาชิก</a>
+            <a class="footer-link" href="./profile-settings.html">ตั้งค่าโปรไฟล์</a>
+            <a class="footer-link" href="./my-bookings.html">การจองของฉัน</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">บริการและการติดตาม</h4>
+          <div class="footer-links">
+            <a class="footer-link" href="./booking-detail-payment.html">รายละเอียดการจองและชำระเงิน</a>
+            <a class="footer-link" href="./organizer-upgrade-request.html">คำขออัปเกรดเป็นผู้จัดทัวร์</a>
+            <a class="footer-link" href="./notification-center.html">ศูนย์การแจ้งเตือน</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./shared.js"></script>
+</body>
+</html>

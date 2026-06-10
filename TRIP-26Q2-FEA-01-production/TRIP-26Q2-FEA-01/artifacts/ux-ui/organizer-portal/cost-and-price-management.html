@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tripder Organizer Portal</title>
+  <meta name="description" content="เทมเพลตร่วมสำหรับพื้นที่ผู้จัดทริปของ Tripder" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Arial:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./shared.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">T</div>
+          <div class="brand-text">
+            <h1 class="brand-name">Tripder Organizer Portal</h1>
+            <p class="brand-tagline">ศูนย์กลางจัดการทริป จองทริป และรับชำระเงินสำหรับผู้จัดทัวร์</p>
+          </div>
+        </div>
+
+        <nav class="header-nav" aria-label="เมนูหลักพื้นที่ผู้จัด">
+          <a href="./organizer-dashboard.html">แดชบอร์ด</a>
+          <a href="./trip-list.html">รายการทริป</a>
+          <a href="./trip-create-edit.html">สร้าง/แก้ไขทริป</a>
+          <a href="./booking-management.html">การจอง</a>
+          <a href="./bank-account-and-promptpay.html">บัญชีรับเงิน</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="app-frame">
+      <aside class="sidebar">
+        <div class="sidebar-head">
+          <p class="sidebar-label">Organizer Area</p>
+          <h2 class="sidebar-title">เมนูการทำงาน</h2>
+          <p class="sidebar-desc">เข้าถึงทุกหน้าที่ใช้จัดการทริป ต้นทุน การจอง และข้อมูลนักท่องเที่ยว</p>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="เมนูนำทางพื้นที่ผู้จัดทริป">
+          <a class="nav-link" href="./organizer-dashboard.html">
+            <span class="nav-link-title">Organizer Dashboard</span>
+            <span class="nav-link-desc">สรุปภาพรวมการขายและการจัดการทริป</span>
+          </a>
+          <a class="nav-link" href="./trip-list.html">
+            <span class="nav-link-title">Trip List</span>
+            <span class="nav-link-desc">แสดงรายการทริปที่ผู้จัดสร้าง</span>
+          </a>
+          <a class="nav-link" href="./trip-create-edit.html">
+            <span class="nav-link-title">Trip Create / Edit</span>
+            <span class="nav-link-desc">สร้างและแก้ไขข้อมูลทริป</span>
+          </a>
+          <a class="nav-link" href="./cost-and-price-management.html">
+            <span class="nav-link-title">Cost &amp; Price Management</span>
+            <span class="nav-link-desc">จัดการต้นทุน ราคา รายได้ กำไร</span>
+          </a>
+          <a class="nav-link" href="./booking-management.html">
+            <span class="nav-link-title">Booking Management</span>
+            <span class="nav-link-desc">จัดการ booking ของแต่ละทริป</span>
+          </a>
+          <a class="nav-link" href="./traveler-detail-remarks.html">
+            <span class="nav-link-title">Traveler Detail / Remarks</span>
+            <span class="nav-link-desc">ดูข้อมูลเชิงลึกของนักท่องเที่ยวและ remark ภายใน</span>
+          </a>
+          <a class="nav-link" href="./bank-account-and-promptpay.html">
+            <span class="nav-link-title">Bank Account &amp; PromptPay</span>
+            <span class="nav-link-desc">จัดการข้อมูลรับเงินของผู้จัด</span>
+          </a>
+        </nav>
+      </aside>
+
+      <section class="content-panel">
+        <div class="content-topbar">
+          <div class="content-heading">
+            <span class="content-eyebrow">Tripder • พื้นที่ผู้จัดทริป</span>
+            <h2 class="content-title">เทมเพลตโครงสร้างหน้าร่วม</h2>
+            <p class="content-subtitle">ส่วนหัว เมนูนำทาง และส่วนท้ายจะคงรูปแบบเดียวกันทุกหน้าในระบบนี้</p>
+          </div>
+          <div class="content-status">พร้อมใช้งานสำหรับทุกหน้าภายในระบบ</div>
+        </div>
+
+        <main id="page-content">
+          <style>
+            #page-content{
+              --trip-black:#000000;
+              --trip-white:#ffffff;
+              --trip-cement:#6e767a;
+              --trip-steel:#b4bbbf;
+              --trip-orange:#d26132;
+              --trip-sand:#ddc69a;
+              --trip-border:rgba(180,187,191,.34);
+              --trip-soft:rgba(221,198,154,.14);
+              --trip-soft-2:rgba(210,97,50,.10);
+              --trip-font:"Arial","Helvetica",sans-serif;
+              font-family:var(--trip-font);
+              background:var(--trip-white);
+              color:var(--trip-black);
+            }
+            #page-content *{box-sizing:border-box}
+            #page-content .cost-page{
+              display:flex;
+              flex-direction:column;
+              gap:24px;
+              padding:4px 0 8px;
+            }
+            #page-content .hero-panel{
+              background:var(--trip-black);
+              color:var(--trip-white);
+              border:1px solid var(--trip-black);
+              padding:28px;
+              position:relative;
+              overflow:hidden;
+            }
+            #page-content .hero-panel::after{
+              content:"";
+              position:absolute;
+              inset:auto -80px -80px auto;
+              width:220px;
+              height:220px;
+              border-radius:50%;
+              background:radial-gradient(circle, rgba(210,97,50,.35) 0%, rgba(210,97,50,0) 68%);
+              pointer-events:none;
+            }
+            #page-content .hero-grid{
+              display:grid;
+              grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);
+              gap:24px;
+              align-items:end;
+            }
+            #page-content .eyebrow{
+              display:inline-block;
+              font-size:12px;
+              letter-spacing:.08em;
+              text-transform:uppercase;
+              color:var(--trip-sand);
+              margin-bottom:10px;
+            }
+            #page-content .page-title{
+              margin:0;
+              font-size:38px;
+              line-height:1.05;
+              letter-spacing:-.03em;
+              font-weight:700;
+            }
+            #page-content .page-desc{
+              margin:12px 0 0;
+              max-width:760px;
+              color:rgba(255,255,255,.78);
+              font-size:17px;
+              line-height:1.6;
+            }
+            #page-content .hero-stats{
+              display:grid;
+              grid-template-columns:repeat(2, minmax(0,1fr));
+              gap:12px;
+            }
+            #page-content .stat-tile{
+              border:1px solid rgba(255,255,255,.12);
+              background:rgba(255,255,255,.04);
+              padding:16px;
+              min-height:98px;
+              transition:transform .22s ease, border-color .22s ease, background .22s ease;
+            }
+            #page-content .stat-tile:hover{
+              transform:translateY(-2px);
+              border-color:rgba(221,198,154,.6);
+              background:rgba(255,255,255,.07);
+            }
+            #page-content .stat-label{
+              display:block;
+              font-size:12px;
+              color:rgba(255,255,255,.62);
+              margin-bottom:8px;
+            }
+            #page-content .stat-value{
+              display:block;
+              font-size:28px;
+              line-height:1.1;
+              font-weight:700;
+              color:var(--trip-white);
+            }
+            #page-content .stat-note{
+              display:block;
+              margin-top:6px;
+              font-size:13px;
+              color:var(--trip-sand);
+            }
+            #page-content .toolbar{
+              display:flex;
+              justify-content:space-between;
+              gap:16px;
+              align-items:center;
+              flex-wrap:wrap;
+              border:1px solid var(--trip-border);
+              padding:18px 20px;
+              background:linear-gradient(180deg, rgba(221,198,154,.12), rgba(255,255,255,1));
+            }
+            #page-content .toolbar-meta{
+              display:flex;
+              gap:14px;
+              flex-wrap:wrap;
+              align-items:center;
+            }
+            #page-content .meta-chip{
+              display:inline-flex;
+              align-items:center;
+              gap:8px;
+              min-height:40px;
+              padding:8px 14px;
+              border-radius:999px;
+              border:1px solid var(--trip-border);
+              background:var(--trip-white);
+              color:var(--trip-black);
+              font-size:14px;
+            }
+            #page-content .meta-chip strong{font-weight:700}
+            #page-content .action-row{
+              display:flex;
+              gap:10px;
+              flex-wrap:wrap;
+            }
+            #page-content .btn{
+              appearance:none;
+              border:none;
+              cursor:pointer;
+              min-height:44px;
+              padding:11px 18px;
+              border-radius:999px;
+              font-size:15px;
+              font-weight:700;
+              transition:transform .16s ease, background .22s ease, color .22s ease, border-color .22s ease;
+            }
+            #page-content .btn:active{transform:scale(.96)}
+            #page-content .btn-primary{
+              background:var(--trip-orange);
+              color:var(--trip-white);
+            }
+            #page-content .btn-primary:hover{background:#b9552d}
+            #page-content .btn-secondary{
+              background:transparent;
+              color:var(--trip-black);
+              border:1px solid var(--trip-black);
+            }
+            #page-content .btn-secondary:hover{
+              background:var(--trip-black);
+              color:var(--trip-white);
+            }
+            #page-content .btn-ghost{
+              background:var(--trip-white);
+              color:var(--trip-black);
+              border:1px solid var(--trip-border);
+            }
+            #page-content .btn-ghost:hover{
+              border-color:var(--trip-orange);
+              color:var(--trip-orange);
+            }
+            #page-content .content-grid{
+              display:grid;
+              grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);
+              gap:24px;
+            }
+            #page-content .panel{
+              border:1px solid var(--trip-border);
+              background:var(--trip-white);
+            }
+            #page-content .panel-header{
+              display:flex;
+              justify-content:space-between;
+              gap:16px;
+              align-items:flex-start;
+              padding:20px 20px 14px;
+              border-bottom:1px solid var(--trip-border);
+            }
+            #page-content .panel-title{
+              margin:0;
+              font-size:24px;
+              line-height:1.15;
+              letter-spacing:-.02em;
+              font-weight:700;
+            }
+            #page-content .panel-subtitle{
+              margin:6px 0 0;
+              color:var(--trip-cement);
+              font-size:14px;
+              line-height:1.5;
+            }
+            #page-content .panel-tag{
+              display:inline-flex;
+              align-items:center;
+              gap:8px;
+              padding:8px 12px;
+              font-size:13px;
+              color:var(--trip-black);
+              background:var(--trip-soft);
+              border:1px solid rgba(221,198,154,.44);
+              white-space:nowrap;
+            }
+            #page-content .cost-table-wrap{
+              overflow:auto;
+            }
+            #page-content table{
+              width:100%;
+              border-collapse:collapse;
+              min-width:780px;
+            }
+            #page-content th,
+            #page-content td{
+              text-align:left;
+              padding:14px 20px;
+              border-bottom:1px solid var(--trip-border);
+              vertical-align:top;
+            }
+            #page-content thead th{
+              font-size:12px;
+              text-transform:uppercase;
+              letter-spacing:.08em;
+              color:var(--trip-cement);
+              background:#fafafa;
+            }
+            #page-content tbody tr{
+              transition:background .2s ease;
+            }
+            #page-content tbody tr:hover{
+              background:rgba(221,198,154,.10);
+            }
+            #page-content .cost-name{
+              font-weight:700;
+              font-size:15px;
+            }
+            #page-content .cost-sub{
+              margin-top:4px;
+              color:var(--trip-cement);
+              font-size:13px;
+              line-height:1.45;
+            }
+            #page-content .pill{
+              display:inline-flex;
+              align-items:center;
+              gap:6px;
+              padding:5px 10px;
+              border-radius:999px;
+              font-size:12px;
+              font-weight:700;
+              border:1px solid transparent;
+            }
+            #page-content .pill-fixed{
+              background:rgba(0,0,0,.06);
+              color:var(--trip-black);
+              border-color:rgba(0,0,0,.08);
+            }
+            #page-content .pill-variable{
+              background:rgba(210,97,50,.10);
+              color:var(--trip-orange);
+              border-color:rgba(210,97,50,.24);
+            }
+            #page-content .pill-master{
+              background:rgba(221,198,154,.18);
+              color:#6a5227;
+              border-color:rgba(221,198,154,.44);
+            }
+            #page-content .money{
+              font-weight:700;
+              white-space:nowrap;
+            }
+            #page-content .qty{
+              color:var(--trip-cement);
+              font-size:13px;
+              margin-top:4px;
+            }
+            #page-content .input-cell{
+              display:flex;
+              align-items:center;
+              gap:8px;
+            }
+            #page-content .input-cell input,
+            #page-content .master-form input,
+            #page-content .master-form select{
+              width:100%;
+              min-height:42px;
+              border:1px solid var(--trip-border);
+              background:var(--trip-white);
+              padding:10px 12px;
+              font-size:14px;
+              color:var(--trip-black);
+              font-family:var(--trip-font);
+              transition:border-color .2s ease, box-shadow .2s ease;
+            }
+            #page-content .input-cell input:focus,
+            #page-content .master-form input:focus,
+            #page-content .master-form select:focus{
+              outline:none;
+              border-color:var(--trip-orange);
+              box-shadow:0 0 0 3px rgba(210,97,50,.12);
+            }
+            #page-content .inline-action{
+              background:none;
+              border:none;
+              padding:0;
+              color:var(--trip-orange);
+              font-weight:700;
+              cursor:pointer;
+              font-size:13px;
+            }
+            #page-content .summary-stack{
+              display:flex;
+              flex-direction:column;
+              gap:18px;
+            }
+            #page-content .summary-card{
+              border:1px solid var(--trip-border);
+              background:var(--trip-white);
+              padding:20px;
+            }
+            #page-content .summary-lead{
+              background:var(--trip-black);
+              color:var(--trip-white);
+              border-color:var(--trip-black);
+            }
+            #page-content .summary-kicker{
+              font-size:12px;
+              text-transform:uppercase;
+              letter-spacing:.08em;
+              color:var(--trip-sand);
+              margin-bottom:8px;
+              display:block;
+            }
+            #page-content .summary-main{
+              display:flex;
+              justify-content:space-between;
+              align-items:flex-end;
+              gap:16px;
+            }
+            #page-content .summary-amount{
+              font-size:34px;
+              line-height:1;
+              font-weight:700;
+              letter-spacing:-.03em;
+            }
+            #page-content .summary-note{
+              color:rgba(255,255,255,.72);
+              font-size:14px;
+            }
+            #page-content .metric-list{
+              display:grid;
+              gap:12px;
+              margin-top:16px;
+            }
+            #page-content .metric-item{
+              display:flex;
+              justify-content:space-between;
+              gap:12px;
+              align-items:center;
+              padding:13px 0;
+              border-bottom:1px solid rgba(255,255,255,.10);
+            }
+            #page-content .metric-item:last-child{border-bottom:none;padding-bottom:0}
+            #page-content .metric-label{
+              color:rgba(255,255,255,.72);
+              font-size:14px;
+            }
+            #page-content .metric-value{
+              font-weight:700;
+              font-size:16px;
+              color:var(--trip-white);
+            }
+            #page-content .summary-grid{
+              display:grid;
+              grid-template-columns:1fr 1fr;
+              gap:12px;
+              margin-top:14px;
+            }
+            #page-content .summary-mini{
+              background:var(--trip-soft);
+              border:1px solid rgba(221,198,154,.35);
+              padding:14px;
+            }
+            #page-content .summary-mini span{
+              display:block;
+            }
+            #page-content .summary-mini .mini-label{
+              font-size:12px;
+              color:var(--trip-cement);
+              margin-bottom:6px;
+            }
+            #page-content .summary-mini .mini-value{
+              font-size:22px;
+              line-height:1.1;
+              font-weight:700;
+              color:var(--trip-black);
+            }
+            #page-content .master-form{
+              display:grid;
+              gap:14px;
+            }
+            #page-content .master-grid{
+              display:grid;
+              grid-template-columns:1fr 1fr;
+              gap:12px;
+            }
+            #page-content .field label{
+              display:block;
+              margin-bottom:7px;
+              font-size:13px;
+              font-weight:700;
+              color:var(--trip-black);
+            }
+            #page-content .master-list{
+              display:grid;
+              gap:10px;
+              margin-top:8px;
+            }
+            #page-content .master-item{
+              display:flex;
+              justify-content:space-between;
+              gap:12px;
+              align-items:flex-start;
+              padding:14px;
+              border:1px solid var(--trip-border);
+              background:#fcfcfc;
+              transition:border-color .2s ease, transform .2s ease;
+            }
+            #page-content .master-item:hover{
+              transform:translateY(-1px);
+              border-color:rgba(210,97,50,.34);
+            }
+            #page-content .master-item h4{
+              margin:0;
+              font-size:15px;
+            }
+            #page-content .master-item p{
+              margin:4px 0 0;
+              color:var(--trip-cement);
+              font-size:13px;
+              line-height:1.45;
+            }
+            #page-content .master-item .master-price{
+              text-align:right;
+              min-width:100px;
+              font-weight:700;
+            }
+            #page-content .recommend-list{
+              display:grid;
+              gap:10px;
+            }
+            #page-content .recommend-item{
+              display:flex;
+              justify-content:space-between;
+              gap:12px;
+              align-items:center;
+              padding:12px 14px;
+              background:var(--trip-soft-2);
+              border:1px solid rgba(210,97,50,.18);
+            }
+            #page-content .recommend-title{
+              font-weight:700;
+              font-size:14px;
+            }
+            #page-content .recommend-meta{
+              color:var(--trip-cement);
+              font-size:13px;
+              margin-top:4px;
+            }
+            #page-content .footer-actions{
+              display:flex;
+              justify-content:space-between;
+              gap:16px;
+              align-items:center;
+              flex-wrap:wrap;
+              padding:20px 22px;
+              border:1px solid var(--trip-border);
+              background:#fbfbfb;
+            }
+            #page-content .footer-actions p{
+              margin:0;
+              color:var(--trip-cement);
+              font-size:14px;
+            }
+            #page-content .profit-positive{
+              color:#2f6b46;
+              font-weight:700;
+            }
+            @media (max-width: 1080px){
+              #page-content .hero-grid,
+              #page-content .content-grid{
+                grid-template-columns:1fr;
+              }
+            }
+            @media (max-width: 720px){
+              #page-content .hero-panel,
+              #page-content .toolbar,
+              #page-content .panel-header,
+              #page-content .summary-card,
+              #page-content .footer-actions{
+                padding:16px;
+              }
+              #page-content .page-title{font-size:30px}
+              #page-content .hero-stats,
+              #page-content .summary-grid,
+              #page-content .master-grid{
+                grid-template-columns:1fr;
+              }
+              #page-content .summary-main{
+                flex-direction:column;
+                align-items:flex-start;
+              }
+            }
+          </style>
+
+          <div class="cost-page">
+            <section class="hero-panel" aria-labelledby="page-title">
+              <div class="hero-grid">
+                <div>
+                  <span class="eyebrow">Cost &amp; Price Management</span>
+                  <h1 class="page-title" id="page-title">จัดการต้นทุน ราคา รายได้ และกำไรของทริปแบบเห็นภาพรวมทันที</h1>
+                  <p class="page-desc">วางแผนต้นทุนที่พัก รถ อาหาร อุปกรณ์ และค่าดำเนินการต่อทริป พร้อมคำนวณต้นทุนรวม ต้นทุนต่อคน และกำไรขั้นต้นสำหรับการตั้งราคาขายอย่างมั่นใจ</p>
+                </div>
+                <div class="hero-stats" aria-label="สรุปข้อมูลสำคัญ">
+                  <div class="stat-tile">
+                    <span class="stat-label">ทริปที่กำลังคำนวณ</span>
+                    <span class="stat-value">พิชิตดอยหลวงเชียงดาว 3 วัน 2 คืน</span>
+                    <span class="stat-note">ออกเดินทาง 12 ก.ค. 2026</span>
+                  </div>
+                  <div class="stat-tile">
+                    <span class="stat-label">จำนวนผู้ร่วมทริปเป้าหมาย</span>
+                    <span class="stat-value">18 คน</span>
+                    <span class="stat-note">เปิดรับขั้นต่ำ 12 คน</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="toolbar" aria-label="ข้อมูลทริปและคำสั่งหลัก">
+              <div class="toolbar-meta">
+                <div class="meta-chip"><strong>รหัสทริป:</strong> TR-CHIANGDAO-0726</div>
+                <div class="meta-chip"><strong>ผู้จัด:</strong> กฤตภาส เอาท์ดอร์ทัวร์</div>
+                <div class="meta-chip"><strong>สถานะราคา:</strong> รอการบันทึก</div>
+              </div>
+              <div class="action-row">
+                <button class="btn btn-primary" type="button">เพิ่มต้นทุน</button>
+                <button class="btn btn-ghost" type="button">ใช้รายการเดิม</button>
+                <button class="btn btn-secondary" type="button">บันทึก</button>
+              </div>
+            </section>
+
+            <div class="content-grid">
+              <section class="panel" aria-labelledby="cost-list-title">
+                <div class="panel-header">
+                  <div>
+                    <h2 class="panel-title" id="cost-list-title">รายการต้นทุน</h2>
+                    <p class="panel-subtitle">ระบุรายการค่าใช้จ่ายหลักของทริปเพื่อให้ระบบคำนวณต้นทุนรวมและต้นทุนต่อคนโดยอัตโนมัติ</p>
+                  </div>
+                  <div class="panel-tag">อ้างอิงจาก master cost item และรายการเฉพาะทริป</div>
+                </div>
+
+                <div class="cost-table-wrap">
+                  <table aria-label="ตารางรายการต้นทุน">
+                    <thead>
+                      <tr>
+                        <th>รายการต้นทุน</th>
+                        <th>ประเภท</th>
+                        <th>จำนวน/หน่วย</th>
+                        <th>ต้นทุนต่อหน่วย</th>
+                        <th>รวม</th>
+                        <th>จัดการ</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <div class="cost-name">ค่ารถตู้ไป-กลับ เชียงใหม่–เชียงดาว</div>
+                          <div class="cost-sub">รับที่สนามบินเชียงใหม่ และส่งกลับตัวเมืองหลังจบทริป</div>
+                        </td>
+                        <td>
+                          <span class="pill pill-fixed">คงที่</span>
+                          <div class="cost-sub"><span class="pill pill-master">Master</span></div>
+                        </td>
+                        <td>
+                          <div class="qty">1 คัน</div>
+                        </td>
+                        <td class="money">฿8,500</td>
+                        <td class="money">฿8,500</td>
+                        <td><button class="inline-action" type="button">แก้ไข</button></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div class="cost-name">ค่าที่พักโฮมสเตย์</div>
+                          <div class="cost-sub">ห้องรวม 2 คืน สำหรับทีมงานและลูกทัวร์</div>
+                        </td>
+                        <td>
+                          <span class="pill pill-variable">ผันแปร</span>
+                          <div class="cost-sub"><span class="pill pill-master">Master</span></div>
+                        </td>
+                        <td>
+                          <div class="input-cell">
+                            <input type="number" value="18" aria-label="จำนวนผู้เข้าพัก" />
+                            <span>คน</span>
+                          </div>
+                        </td>
+                        <td class="money">฿650</td>
+                        <td class="money">฿11,700</td>
+                        <td><button class="inline-action" type="button">แก้ไข</button></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div class="cost-name">อาหาร 6 มื้อ</div>
+                          <div class="cost-sub">อาหารเย็นวันแรก อาหารเช้า/กลางวัน/เย็นวันที่สอง และเช้า/กลางวันวันสุดท้าย</div>
+                        </td>
+                        <td>
+                          <span class="pill pill-variable">ผันแปร</span>
+                          <div class="cost-sub"><span class="pill pill-master">Master</span></div>
+                        </td>
+                        <td>
+                          <div class="input-cell">
+                            <input type="number" value="18" aria-label="จำนวนผู้รับอาหาร" />
+                            <span>คน</span>
+                          </div>
+                        </td>
+                        <td class="money">฿780</td>
+                        <td class="money">฿14,040</td>
+                        <td><button class="inline-action" type="button">แก้ไข</button></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div class="cost-name">ค่าไกด์ท้องถิ่นและลูกหาบ</div>
+                          <div class="cost-sub">ทีมไกด์ 2 คน พร้อมเจ้าหน้าที่ประสานงานเส้นทาง</div>
+                        </td>
+                        <td>
+                          <span class="pill pill-fixed">คงที่</span>
+                          <div class="cost-sub">เฉพาะทริปนี้</div>
+                        </td>
+                        <td>
+                          <div class="qty">1 ชุดบริการ</div>
+                        </td>
+                        <td class="money">฿9,800</td>
+                        <td class="money">฿9,800</td>
+                        <td><button class="inline-action" type="button">แก้ไข</button></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div class="cost-name">ค่าประกันอุบัติเหตุ</div>
+                          <div class="cost-sub">คุ้มครองรายบุคคลตลอดระยะเวลาทริป</div>
+                        </td>
+                        <td>
+                          <span class="pill pill-variable">ผันแปร</span>
+                          <div class="cost-sub"><span class="pill pill-master">Master</span></div>
+                        </td>
+                        <td>
+                          <div class="input-cell">
+                            <input type="number" value="18" aria-label="จำนวนผู้เอาประกัน" />
+                            <span>คน</span>
+                          </div>
+                        </td>
+                        <td class="money">฿85</td>
+                        <td class="money">฿1,530</td>
+                        <td><button class="inline-action" type="button">แก้ไข</button></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div class="cost-name">ชุดปฐมพยาบาลและอุปกรณ์ส่วนกลาง</div>
+                          <div class="cost-sub">รวมค่ายาเบื้องต้น วิทยุสื่อสาร และอุปกรณ์ฉุกเฉิน</div>
+                        </td>
+                        <td>
+                          <span class="pill pill-fixed">คงที่</span>
+                          <div class="cost-sub">เฉพาะทริปนี้</div>
+                        </td>
+                        <td>
+                          <div class="qty">1 ชุด</div>
+                        </td>
+                        <td class="money">฿3,200</td>
+                        <td class="money">฿3,200</td>
+                        <td><button class="inline-action" type="button">แก้ไข</button></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
+              <aside class="summary-stack">
+                <section class="summary-card summary-lead" aria-labelledby="profit-summary-title">
+                  <span class="summary-kicker">กำไรขั้นต้น</span>
+                  <div class="summary-main">
+                    <div>
+                      <h2 class="panel-title" id="profit-summary-title" style="margin:0;color:#ffffff;">สรุปการตั้งราคา</h2>
+                      <p class="summary-note">คำนวณจากราคาขายต่อคน ฿3,450 × 18 คน</p>
+                    </div>
+                    <div class="summary-amount">฿13,330</div>
+                  </div>
+                  <div class="metric-list">
+                    <div class="metric-item">
+                      <span class="metric-label">ต้นทุนรวม</span>
+                      <span class="metric-value">฿48,770</span>
+                    </div>
+                    <div class="metric-item">
+                      <span class="metric-label">รายได้รวมคาดการณ์</span>
+                      <span class="metric-value">฿62,100</span>
+                    </div>
+                    <div class="metric-item">
+                      <span class="metric-label">กำไรต่อคน</span>
+                      <span class="metric-value">฿740.56</span>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="summary-card" aria-labelledby="cost-metrics-title">
+                  <div class="panel-header" style="padding:0 0 14px;border-bottom:1px solid var(--trip-border);">
+                    <div>
+                      <h3 class="panel-title" id="cost-metrics-title" style="font-size:20px;">ตัวเลขหลัก</h3>
+                      <p class="panel-subtitle">ตัวชี้วัดที่ใช้ตัดสินใจเรื่องราคา</p>
+                    </div>
+                  </div>
+                  <div class="summary-grid">
+                    <div class="summary-mini">
+                      <span class="mini-label">ต้นทุนรวม</span>
+                      <span class="mini-value">฿48,770</span>
+                    </div>
+                    <div class="summary-mini">
+                      <span class="mini-label">ต้นทุนต่อคน</span>
+                      <span class="mini-value">฿2,709</span>
+                    </div>
+                    <div class="summary-mini">
+                      <span class="mini-label">ราคาขายต่อคน</span>
+                      <span class="mini-value">฿3,450</span>
+                    </div>
+                    <div class="summary-mini">
+                      <span class="mini-label">อัตรากำไรขั้นต้น</span>
+                      <span class="mini-value">21.47%</span>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="summary-card" aria-labelledby="master-cost-title">
+                  <div class="panel-header" style="padding:0 0 14px;border-bottom:1px solid var(--trip-border);">
+                    <div>
+                      <h3 class="panel-title" id="master-cost-title" style="font-size:20px;">Master Cost Item</h3>
+                      <p class="panel-subtitle">สร้างรายการต้นทุนมาตรฐานเพื่อใช้ซ้ำในทริปถัดไป</p>
+                    </div>
+                  </div>
+                  <form class="master-form" action="#" method="post">
+                    <div class="master-grid">
+                      <div class="field">
+                        <label for="master-name">ชื่อรายการ</label>
+                        <input id="master-name" type="text" value="ค่าอาหารต่อคน 6 มื้อ" />
+                      </div>
+                      <div class="field">
+                        <label for="master-type">ประเภทต้นทุน</label>
+                        <select id="master-type">
+                          <option selected>ผันแปรต่อคน</option>
+                          <option>คงที่ต่อทริป</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="master-grid">
+                      <div class="field">
+                        <label for="master-unit">หน่วยนับ</label>
+                        <input id="master-unit" type="text" value="คน" />
+                      </div>
+                      <div class="field">
+                        <label for="master-price">ราคามาตรฐาน</label>
+                        <input id="master-price" type="number" value="780" />
+                      </div>
+                    </div>
+                  </form>
+
+                  <div class="master-list" aria-label="รายการ master cost item ล่าสุด">
+                    <div class="master-item">
+                      <div>
+                        <h4>ค่าประกันอุบัติเหตุ</h4>
+                        <p>ประเภทผันแปรต่อคน • ใช้ล่าสุดกับ 9 ทริป</p>
+                      </div>
+                      <div class="master-price">฿85 / คน</div>
+                    </div>
+                    <div class="master-item">
+                      <div>
+                        <h4>ค่ารถตู้รับส่งสนามบิน</h4>
+                        <p>ประเภทคงที่ต่อทริป • ใช้ล่าสุดกับ 4 ทริป</p>
+                      </div>
+                      <div class="master-price">฿8,500</div>
+                    </div>
+                    <div class="master-item">
+                      <div>
+                        <h4>ชุดปฐมพยาบาลส่วนกลาง</h4>
+                        <p>ประเภทคงที่ต่อทริป • ใช้ล่าสุดกับ 7 ทริป</p>
+                      </div>
+                      <div class="master-price">฿3,200</div>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="summary-card" aria-labelledby="reuse-title">
+                  <div class="panel-header" style="padding:0 0 14px;border-bottom:1px solid var(--trip-border);">
+                    <div>
+                      <h3 class="panel-title" id="reuse-title" style="font-size:20px;">รายการเดิมที่แนะนำ</h3>
+                      <p class="panel-subtitle">ใช้ต้นทุนจากทริปแนวใกล้เคียงเพื่อเริ่มต้นเร็วขึ้น</p>
+                    </div>
+                  </div>
+                  <div class="recommend-list">
+                    <div class="recommend-item">
+                      <div>
+                        <div class="recommend-title">ดอยอินทนนท์ เทรลแคมป์ 2 วัน 1 คืน</div>
+                        <div class="recommend-meta">ใช้รายการต้นทุน 8 รายการ • อัปเดตล่าสุด 15 พ.ค. 2026</div>
+                      </div>
+                      <button class="inline-action" type="button">เลือกใช้</button>
+                    </div>
+                    <div class="recommend-item">
+                      <div>
+                        <div class="recommend-title">ม่อนจอง Adventure Trek</div>
+                        <div class="recommend-meta">ใช้รายการต้นทุน 7 รายการ • อัปเดตล่าสุด 29 เม.ย. 2026</div>
+                      </div>
+                      <button class="inline-action" type="button">เลือกใช้</button>
+                    </div>
+                  </div>
+                </section>
+              </aside>
+            </div>
+
+            <section class="footer-actions" aria-label="ส่วนบันทึกข้อมูล">
+              <p>ราคาปัจจุบันสร้าง <span class="profit-positive">กำไรขั้นต้นเป็นบวก</span> และเหมาะกับจำนวนผู้ร่วมทริปเป้าหมาย 18 คน</p>
+              <div class="action-row">
+                <button class="btn btn-primary" type="button">เพิ่มต้นทุน</button>
+                <button class="btn btn-ghost" type="button">ใช้รายการเดิม</button>
+                <button class="btn btn-secondary" type="button">บันทึก</button>
+              </div>
+            </section>
+          </div>
+        </main>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <h3>Tripder</h3>
+          <p>แพลตฟอร์มจัดการทริปผจญภัยสำหรับผู้จัดทัวร์ ไกด์ และผู้ประกอบการทัวร์ขนาดเล็ก</p>
+          <p>ออกแบบเพื่อให้การสร้างทริป รับจอง และติดตามการชำระเงินเป็นเรื่องง่ายในที่เดียว</p>
+        </div>
+
+        <div class="footer-meta">
+          <h4>ข้อมูลระบบ</h4>
+          <p>พื้นที่ระบบ: Organizer Portal</p>
+          <p>ผลิตภัณฑ์: TRIP</p>
+          <p>เวอร์ชัน: 0.0.1</p>
+        </div>
+
+        <div class="footer-contact">
+          <h4>ติดต่อ</h4>
+          <p>อีเมล: support@tripder.local</p>
+          <p>โทร: 02-000-0000</p>
+          <p>เวลาทำการ: จันทร์–ศุกร์ 09:00–18:00 น.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Tripder. ระบบสำหรับบริหารจัดการทริปและการจองของผู้จัดทัวร์
+      </div>
+    </footer>
+  </div>
+
+  <script src="./shared.js"></script>
+</body>
+</html>

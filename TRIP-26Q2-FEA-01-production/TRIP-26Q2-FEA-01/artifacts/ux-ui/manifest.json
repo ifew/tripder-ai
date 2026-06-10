@@ -1,0 +1,319 @@
+{
+  "change_id": "TRIP-26Q2-FEA-01",
+  "created_at": "2026-05-29",
+  "updated_at": "2026-05-30",
+  "system_areas": [
+    {
+      "id": "public-website",
+      "name": "Public Website",
+      "pages": [
+        {
+          "id": "home",
+          "name": "Home",
+          "purpose": "หน้าแรกของระบบและจุดเริ่มต้นการค้นหาทริป",
+          "details": "- แนะนำแพลตฟอร์ม<br>- ลิงก์ค้นหาทริป<br>- แสดงทริปเด่น",
+          "call_to_action": "ค้นหาทริป, สมัครสมาชิก, เข้าสู่ระบบ",
+          "accessible_by": "All",
+          "journey_order": 1,
+          "file": "artifacts/ux-ui/public-website/home.html",
+          "status": "generated",
+          "generated_at": "2026-05-30",
+          "additional_prompt": ""
+        },
+        {
+          "id": "trip-search-listing",
+          "name": "Trip Search / Listing*",
+          "purpose": "แสดงรายการทริปที่เปิดขายและค้นหาได้",
+          "details": "- filter ประเภทกิจกรรม<br>- filter สถานที่/ประเทศ<br>- filter วันที่เดินทาง<br>- รายการทริป",
+          "call_to_action": "ดูรายละเอียดทริป, ล้างตัวกรอง",
+          "accessible_by": "All",
+          "journey_order": 2,
+          "file": "artifacts/ux-ui/public-website/trip-search-listing.html",
+          "status": "generated",
+          "generated_at": "2026-05-30",
+          "additional_prompt": ""
+        },
+        {
+          "id": "trip-detail",
+          "name": "Trip Detail*",
+          "purpose": "แสดงรายละเอียดทริปและแพ็กเกจ",
+          "details": "- รายละเอียดทริป<br>- รูปภาพ<br>- จุดนัดหมายและ map link<br>- ราคาแพ็กเกจ<br>- ข้อมูลรวม/ไม่รวม",
+          "call_to_action": "จองทริป, เข้าสู่ระบบ",
+          "accessible_by": "All",
+          "journey_order": 3,
+          "file": "artifacts/ux-ui/public-website/trip-detail.html",
+          "status": "generated",
+          "generated_at": "2026-05-30",
+          "additional_prompt": ""
+        },
+        {
+          "id": "login-register",
+          "name": "Login / Register*",
+          "purpose": "ใช้เข้าสู่ระบบและสมัครสมาชิก",
+          "details": "- Gmail login<br>- Facebook login<br>- email signup<br>- ลิงก์ลืมรหัสผ่าน",
+          "call_to_action": "สมัครสมาชิก, เข้าสู่ระบบ",
+          "accessible_by": "Guest",
+          "journey_order": 4,
+          "file": "artifacts/ux-ui/public-website/login-register.html",
+          "status": "generated",
+          "generated_at": "2026-05-30",
+          "additional_prompt": ""
+        }
+      ],
+      "layout_template": {
+        "status": "generated",
+        "file": "artifacts/ux-ui/public-website/layout.html",
+        "notes": "- full width 100%, 3-tier = header , content, footer\n- header navigator = logo left,, menu center, sign up/sign in right, font size ใหญ่หน่อย",
+        "generated_at": "2026-05-30"
+      }
+    },
+    {
+      "id": "member-portal",
+      "name": "Member Portal",
+      "pages": [
+        {
+          "id": "member-dashboard",
+          "name": "Member Dashboard*",
+          "purpose": "หน้า landing หลังเข้าสู่ระบบของสมาชิก",
+          "details": "- สรุป booking<br>- สถานะล่าสุด<br>- notification summary",
+          "call_to_action": "ดูโปรไฟล์, ดู booking, ขออัปเกรดผู้จัด",
+          "accessible_by": "นักท่องเที่ยว, ผู้จัดทัวร์",
+          "journey_order": 5,
+          "file": "artifacts/ux-ui/member-portal/member-dashboard.html",
+          "status": "generated",
+          "generated_at": "2026-05-30",
+          "additional_prompt": ""
+        },
+        {
+          "id": "profile-settings",
+          "name": "Profile Settings*",
+          "purpose": "จัดการข้อมูลสมาชิก",
+          "details": "- ข้อมูลส่วนตัว<br>- เบอร์ติดต่อ<br>- อีเมล<br>- ข้อมูลใช้ซ้ำสำหรับ booking",
+          "call_to_action": "บันทึกข้อมูล",
+          "accessible_by": "นักท่องเที่ยว, ผู้จัดทัวร์",
+          "journey_order": 6,
+          "file": "artifacts/ux-ui/member-portal/profile-settings.html",
+          "status": "generated",
+          "generated_at": "2026-05-30",
+          "additional_prompt": ""
+        },
+        {
+          "id": "my-bookings",
+          "name": "My Bookings*",
+          "purpose": "ติดตามรายการ booking ของตนเอง",
+          "details": "- รายการ booking<br>- สถานะชำระเงิน<br>- สถานะอนุมัติ<br>- รายละเอียดแต่ละ booking",
+          "call_to_action": "ดูรายละเอียด, อัปโหลดหลักฐานชำระ",
+          "accessible_by": "นักท่องเที่ยว",
+          "journey_order": 7,
+          "file": "artifacts/ux-ui/member-portal/my-bookings.html",
+          "status": "generated",
+          "generated_at": "2026-05-30",
+          "additional_prompt": ""
+        },
+        {
+          "id": "booking-detail-payment",
+          "name": "Booking Detail / Payment*",
+          "purpose": "แสดงข้อมูลการจองและการชำระเงิน",
+          "details": "- ข้อมูลทริป<br>- ข้อมูลแพ็กเกจ<br>- บัญชีธนาคาร/QR<br>- สถานะ payment",
+          "call_to_action": "อัปโหลดหลักฐาน, ดูนโยบาย, กลับรายการจอง",
+          "accessible_by": "นักท่องเที่ยว",
+          "journey_order": 8,
+          "file": "artifacts/ux-ui/member-portal/booking-detail-payment.html",
+          "status": "generated",
+          "generated_at": "2026-05-30",
+          "additional_prompt": ""
+        },
+        {
+          "id": "organizer-upgrade-request",
+          "name": "Organizer Upgrade Request*",
+          "purpose": "ยื่นคำขอเป็นผู้จัดทัวร์",
+          "details": "- ข้อมูลคำขอ<br>- อัปโหลดเอกสาร<br>- สถานะคำขอ",
+          "call_to_action": "ส่งคำขอ, บันทึกฉบับร่าง",
+          "accessible_by": "นักท่องเที่ยว",
+          "journey_order": 9,
+          "file": "artifacts/ux-ui/member-portal/organizer-upgrade-request.html",
+          "status": "generated",
+          "generated_at": "2026-05-30",
+          "additional_prompt": ""
+        },
+        {
+          "id": "notification-center",
+          "name": "Notification Center*",
+          "purpose": "ดูแจ้งเตือนภายในระบบ",
+          "details": "- รายการแจ้งเตือน<br>- สถานะอ่านแล้ว<br>- ลิงก์ไปหน้าที่เกี่ยวข้อง",
+          "call_to_action": "เปิดดูรายการ, ทำเครื่องหมายว่าอ่านแล้ว",
+          "accessible_by": "นักท่องเที่ยว, ผู้จัดทัวร์, Admin",
+          "journey_order": 10,
+          "file": "artifacts/ux-ui/member-portal/notification-center.html",
+          "status": "generated",
+          "generated_at": "2026-05-30",
+          "additional_prompt": ""
+        }
+      ],
+      "layout_template": {
+        "status": "generated",
+        "file": "artifacts/ux-ui/member-portal/layout.html",
+        "notes": "",
+        "generated_at": "2026-05-30"
+      }
+    },
+    {
+      "id": "organizer-portal",
+      "name": "Organizer Portal",
+      "pages": [
+        {
+          "id": "organizer-dashboard",
+          "name": "Organizer Dashboard*",
+          "purpose": "สรุปภาพรวมการขายและการจัดการทริป",
+          "details": "- ทริปของฉัน<br>- booking ล่าสุด<br>- สถานะต้องดำเนินการ<br>- shortcut ไปหน้าจัดการ",
+          "call_to_action": "สร้างทริป, ดู booking, จัดการบัญชีรับเงิน",
+          "accessible_by": "ผู้จัดทัวร์",
+          "journey_order": 11,
+          "file": "artifacts/ux-ui/organizer-portal/organizer-dashboard.html",
+          "status": "generated",
+          "generated_at": "2026-05-30",
+          "additional_prompt": ""
+        },
+        {
+          "id": "trip-list",
+          "name": "Trip List*",
+          "purpose": "แสดงรายการทริปที่ผู้จัดสร้าง",
+          "details": "- ตารางรายการทริป<br>- สถานะเปิด/ปิด<br>- วันเดินทาง<br>- จำนวนที่เปิดรับ",
+          "call_to_action": "สร้างทริป, แก้ไข, เปิดทริป, ปิดทริป",
+          "accessible_by": "ผู้จัดทัวร์",
+          "journey_order": 12,
+          "file": "artifacts/ux-ui/organizer-portal/trip-list.html",
+          "status": "generated",
+          "generated_at": "2026-05-30",
+          "additional_prompt": ""
+        },
+        {
+          "id": "trip-create-edit",
+          "name": "Trip Create / Edit*",
+          "purpose": "สร้างและแก้ไขข้อมูลทริป",
+          "details": "- ข้อมูลหลักทริป<br>- แพ็กเกจ<br>- รูปภาพ<br>- cut-off<br>- map link",
+          "call_to_action": "บันทึก, เปิดขาย, ปิดขาย",
+          "accessible_by": "ผู้จัดทัวร์",
+          "journey_order": 13,
+          "file": "artifacts/ux-ui/organizer-portal/trip-create-edit.html",
+          "status": "generated",
+          "generated_at": "2026-05-30",
+          "additional_prompt": ""
+        },
+        {
+          "id": "cost-and-price-management",
+          "name": "Cost & Price Management*",
+          "purpose": "จัดการต้นทุน ราคา รายได้ กำไร",
+          "details": "- รายการต้นทุน<br>- master cost item<br>- ต้นทุนรวม<br>- ต้นทุนต่อคน<br>- กำไรขั้นต้น",
+          "call_to_action": "เพิ่มต้นทุน, ใช้รายการเดิม, บันทึก",
+          "accessible_by": "ผู้จัดทัวร์",
+          "journey_order": 14,
+          "file": "artifacts/ux-ui/organizer-portal/cost-and-price-management.html",
+          "status": "generated",
+          "generated_at": "2026-05-30",
+          "additional_prompt": ""
+        },
+        {
+          "id": "booking-management",
+          "name": "Booking Management*",
+          "purpose": "จัดการ booking ของแต่ละทริป",
+          "details": "- รายการผู้จอง<br>- สถานะ payment<br>- สถานะ booking<br>- remark ภายใน<br>- ข้อมูลผู้เดินทาง",
+          "call_to_action": "ยืนยันชำระเงิน, ปฏิเสธ, เพิ่ม remark",
+          "accessible_by": "ผู้จัดทัวร์",
+          "journey_order": 15,
+          "file": "artifacts/ux-ui/organizer-portal/booking-management.html",
+          "status": "generated",
+          "generated_at": "2026-05-30",
+          "additional_prompt": ""
+        },
+        {
+          "id": "traveler-detail-remarks",
+          "name": "Traveler Detail / Remarks*",
+          "purpose": "ดูข้อมูลเชิงลึกของนักท่องเที่ยวและ remark ภายใน",
+          "details": "- โปรไฟล์ผู้จอง<br>- ข้อมูลสุขภาพ<br>- remark ระดับผู้ใช้<br>- ประวัติ booking",
+          "call_to_action": "บันทึก remark, กลับไป booking",
+          "accessible_by": "ผู้จัดทัวร์",
+          "journey_order": 16,
+          "file": "artifacts/ux-ui/organizer-portal/traveler-detail-remarks.html",
+          "status": "generated",
+          "generated_at": "2026-05-30",
+          "additional_prompt": ""
+        },
+        {
+          "id": "bank-account-and-promptpay",
+          "name": "Bank Account & PromptPay*",
+          "purpose": "จัดการข้อมูลรับเงินของผู้จัด",
+          "details": "- บัญชีธนาคาร<br>- PromptPay identifier<br>- QR preview",
+          "call_to_action": "บันทึกบัญชี, สร้าง QR",
+          "accessible_by": "ผู้จัดทัวร์",
+          "journey_order": 17,
+          "file": "artifacts/ux-ui/organizer-portal/bank-account-and-promptpay.html",
+          "status": "generated",
+          "generated_at": "2026-05-30",
+          "additional_prompt": ""
+        }
+      ],
+      "layout_template": {
+        "status": "generated",
+        "file": "artifacts/ux-ui/organizer-portal/layout.html",
+        "notes": "",
+        "generated_at": "2026-05-30"
+      }
+    },
+    {
+      "id": "admin-console",
+      "name": "Admin Console",
+      "pages": [
+        {
+          "id": "admin-dashboard",
+          "name": "Admin Dashboard*",
+          "purpose": "สรุปงานกำกับดูแลระบบ",
+          "details": "- คำขอรออนุมัติ<br>- กิจกรรมล่าสุด<br>- แจ้งเตือนสำคัญ",
+          "call_to_action": "ดูคำขอผู้จัด, ดูแจ้งเตือน",
+          "accessible_by": "Admin",
+          "journey_order": 18,
+          "file": "artifacts/ux-ui/admin-console/admin-dashboard.html",
+          "status": "generated",
+          "generated_at": "2026-05-30T16:40:34.259Z",
+          "additional_prompt": "",
+          "generated_by": "admin@local"
+        },
+        {
+          "id": "organizer-approval-queue",
+          "name": "Organizer Approval Queue*",
+          "purpose": "จัดการคำขออัปเกรดเป็นผู้จัด",
+          "details": "- รายการคำขอ<br>- เอกสารแนบ<br>- สถานะอนุมัติ",
+          "call_to_action": "อนุมัติ, ปฏิเสธ, ดูรายละเอียด",
+          "accessible_by": "Admin",
+          "journey_order": 19,
+          "file": "artifacts/ux-ui/admin-console/organizer-approval-queue.html",
+          "status": "generated",
+          "generated_at": "2026-05-30T16:42:18.778Z",
+          "additional_prompt": "",
+          "generated_by": "admin@local"
+        },
+        {
+          "id": "organizer-approval-detail",
+          "name": "Organizer Approval Detail*",
+          "purpose": "ตรวจรายละเอียดผู้สมัครเป็นผู้จัด",
+          "details": "- ข้อมูลผู้สมัคร<br>- เอกสารยืนยันตัวตน<br>- เอกสารใบอนุญาต<br>- สมุดบัญชี",
+          "call_to_action": "อนุมัติ, ปฏิเสธ, กลับรายการ",
+          "accessible_by": "Admin",
+          "journey_order": 20,
+          "file": "artifacts/ux-ui/admin-console/organizer-approval-detail.html",
+          "status": "generated",
+          "generated_at": "2026-05-30T16:43:54.368Z",
+          "additional_prompt": "",
+          "generated_by": "admin@local"
+        }
+      ],
+      "layout_template": {
+        "status": "generated",
+        "file": "artifacts/ux-ui/admin-console/layout.html",
+        "notes": "",
+        "generated_at": "2026-05-30T16:39:14.966Z",
+        "generated_by": "admin@local"
+      }
+    }
+  ]
+}

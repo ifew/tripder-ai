@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tripder Admin Console</title>
+  <meta name="description" content="แม่แบบโครงสร้างกลางสำหรับพื้นที่จัดการระบบ Tripder" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./shared.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">TD</div>
+          <div class="brand-text">
+            <h1 class="brand-title">Tripder Admin Console</h1>
+            <p class="brand-subtitle">ศูนย์กลางกำกับดูแลระบบสำหรับทีมปฏิบัติการและอนุมัติผู้จัดทริป</p>
+          </div>
+        </div>
+        <div class="topbar-nav">
+          <span class="topbar-badge">พื้นที่ผู้ดูแลระบบ</span>
+          <span class="topbar-meta">แพลตฟอร์มจัดการทริปผจญภัย</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar">
+        <div class="sidebar-label">Admin Area</div>
+        <h2 class="sidebar-title">เมนูนำทางหลัก</h2>
+        <p class="sidebar-description">เข้าถึงทุกหน้าสำคัญในพื้นที่จัดการระบบด้วยโครงสร้างเดียวกันทุกหน้า</p>
+
+        <nav class="side-nav" aria-label="เมนูนำทางพื้นที่ผู้ดูแลระบบ">
+          <div class="nav-section-title">หน้าระบบ</div>
+
+          <a class="nav-link" href="./admin-dashboard.html" data-page="admin-dashboard.html">
+            <span class="nav-link-title">Admin Dashboard</span>
+            <span class="nav-link-desc">สรุปงานกำกับดูแลระบบ</span>
+          </a>
+
+          <a class="nav-link" href="./organizer-approval-queue.html" data-page="organizer-approval-queue.html">
+            <span class="nav-link-title">Organizer Approval Queue</span>
+            <span class="nav-link-desc">จัดการคำขออัปเกรดเป็นผู้จัด</span>
+          </a>
+
+          <a class="nav-link" href="./organizer-approval-detail.html" data-page="organizer-approval-detail.html">
+            <span class="nav-link-title">Organizer Approval Detail</span>
+            <span class="nav-link-desc">ตรวจรายละเอียดผู้สมัครเป็นผู้จัด</span>
+          </a>
+        </nav>
+      </aside>
+
+      <section class="content-panel" aria-label="พื้นที่เนื้อหาหลัก">
+        <div class="content-header">
+          <div class="content-eyebrow">Tripder · Admin Console</div>
+          <h2 class="content-title">แม่แบบหน้าระบบสำหรับงานดูแลและอนุมัติ</h2>
+          <p class="content-subtitle">ส่วนหัว เมนูนำทาง รูปแบบตัวอักษร สี และส่วนท้ายถูกกำหนดให้ใช้งานร่วมกันทุกหน้า เพื่อให้ประสบการณ์ใช้งานสม่ำเสมอและดูเป็นมืออาชีพ</p>
+        </div>
+
+        <main id="page-content">
+          <div class="placeholder-card">
+            <div class="placeholder-icon" aria-hidden="true">≡</div>
+            <h3 class="placeholder-title">พื้นที่เนื้อหาหน้าปัจจุบัน</h3>
+            <p class="placeholder-text">หน้านี้ใช้เป็นโครงสร้างกลางของระบบ ผู้พัฒนาสามารถแทนที่เฉพาะส่วนเนื้อหานี้ด้วยข้อมูลจริงของแต่ละหน้าได้ทันที โดยยังคงส่วนหัว เมนู และส่วนท้ายแบบเดียวกันทั้งหมด</p>
+          </div>
+        </main>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div>
+          <h3 class="footer-brand-title">Tripder</h3>
+          <p class="footer-text">แพลตฟอร์มรวมทริปท่องเที่ยวแนวผจญภัยสำหรับผู้จัดทริป ไกด์ และนักเดินทางที่ต้องการประสบการณ์จองทริปที่ชัดเจน จัดการง่าย และเชื่อถือได้</p>
+        </div>
+        <div>
+          <h4 class="footer-heading">ข้อมูลติดต่อ</h4>
+          <ul class="footer-list">
+            <li>อีเมล: support@tripder.local</li>
+            <li>โทร: 02-000-0000</li>
+            <li>เวลาทำการ: จันทร์–ศุกร์ 09:00–18:00 น.</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">ศูนย์ปฏิบัติการ</h4>
+          <ul class="footer-list">
+            <li>Admin Console สำหรับงานกำกับดูแล</li>
+            <li>ตรวจสอบคำขอผู้จัดและสถานะระบบ</li>
+            <li>ใช้งานร่วมกันทุกหน้าด้วยมาตรฐานเดียวกัน</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Tripder. สงวนลิขสิทธิ์ทั้งหมด</span>
+        <span>Admin Console Layout Template</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./shared.js"></script>
+</body>
+</html>

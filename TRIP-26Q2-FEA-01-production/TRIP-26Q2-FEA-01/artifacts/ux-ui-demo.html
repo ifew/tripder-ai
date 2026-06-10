@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DEMO: TRIP-26Q2-FEA-01</title>
+  <style>
+    :root{
+      --c-primary:#2563eb;--c-primary-tx:#fff;
+      --c-bg:#f1f5f9;--c-surface:#fff;
+      --c-border:#e2e8f0;--c-border-lt:#f1f5f9;
+      --c-text:#1e293b;--c-text-md:#475569;--c-text-sm:#64748b;--c-text-xs:#94a3b8;
+      --c-heading:#0f172a;--c-row:#f8fafc;
+      --c-focus-ring:rgba(37,99,235,.1);
+      --r:7px;--r-card:10px;--r-badge:12px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,-apple-system,sans-serif;background:var(--c-bg);color:var(--c-text);font-size:14px}
+    .banner{background:#0f172a;color:#fff;padding:8px 16px;text-align:center;font-size:13px;position:sticky;top:0;z-index:10}
+    .banner b{color:#fbbf24}
+    nav{background:var(--c-surface);border-bottom:1px solid var(--c-border);padding:10px 16px;display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:37px;z-index:9}
+    nav button{padding:6px 14px;border:1px solid #cbd5e1;border-radius:20px;background:var(--c-surface);color:var(--c-text-md);cursor:pointer;font-size:13px;transition:all .15s}
+    nav button:hover{border-color:var(--c-primary);color:var(--c-primary)}
+    nav button.active{background:var(--c-primary);color:var(--c-primary-tx);border-color:var(--c-primary)}
+    .screen{display:none;padding:20px;max-width:960px;margin:0 auto}
+    .screen.on{display:block}
+    .card{background:var(--c-surface);border-radius:var(--r-card);padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.08);margin-bottom:16px}
+    .card h3{font-size:16px;font-weight:600;margin-bottom:14px;color:var(--c-heading);border-bottom:1px solid var(--c-border-lt);padding-bottom:10px}
+    .card p{color:var(--c-text-md);line-height:1.6;margin-bottom:8px}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:9px 12px;border-bottom:1px solid var(--c-border-lt);text-align:left}
+    th{background:var(--c-row);font-weight:600;font-size:13px;color:#374151}
+    tr:last-child td{border-bottom:none}
+    tr:hover td{background:var(--c-row)}
+    .badge{display:inline-block;padding:2px 8px;border-radius:var(--r-badge);font-size:12px;font-weight:500}
+    .b-blue{background:#dbeafe;color:#1d4ed8}
+    .b-green{background:#dcfce7;color:#166534}
+    .b-red{background:#fee2e2;color:#991b1b}
+    .b-amber{background:#fef3c7;color:#92400e}
+    .b-gray{background:var(--c-border-lt);color:var(--c-text-md)}
+    .b-purple{background:#ede9fe;color:#6d28d9}
+    .btn{display:inline-block;padding:8px 18px;border-radius:var(--r);border:none;cursor:pointer;font-size:14px;font-weight:500;transition:opacity .15s}
+    .btn:hover{opacity:.88}
+    .btn-primary{background:var(--c-primary);color:var(--c-primary-tx)}
+    .btn-secondary{background:var(--c-border-lt);color:var(--c-text);border:1px solid var(--c-border)}
+    .btn-danger{background:#dc2626;color:#fff}
+    .btn-success{background:#16a34a;color:#fff}
+    .form-group{margin-bottom:14px}
+    .form-group label{display:block;font-size:13px;font-weight:500;color:#374151;margin-bottom:4px}
+    .form-group input,.form-group select,.form-group textarea{width:100%;padding:8px 10px;border:1px solid var(--c-border);border-radius:var(--r);font-size:14px;outline:none}
+    .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--c-primary);box-shadow:0 0 0 3px var(--c-focus-ring)}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+    .alert{padding:12px 16px;border-radius:8px;margin-bottom:14px;font-size:13px;display:flex;align-items:flex-start;gap:10px}
+    .alert-error{background:#fee2e2;color:#991b1b;border-left:4px solid #dc2626}
+    .alert-success{background:#dcfce7;color:#166534;border-left:4px solid #16a34a}
+    .alert-info{background:#dbeafe;color:#1d4ed8;border-left:4px solid var(--c-primary)}
+    .alert-warn{background:#fef3c7;color:#92400e;border-left:4px solid #d97706}
+    .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+    .stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:16px}
+    .stat{background:var(--c-row);border-radius:8px;padding:14px;text-align:center}
+    .stat .num{font-size:22px;font-weight:700;color:var(--c-heading)}
+    .stat .lbl{font-size:12px;color:var(--c-text-sm);margin-top:2px}
+    .steps{display:flex;gap:0;margin-bottom:20px}
+    .step{flex:1;text-align:center;font-size:12px;padding:8px 4px;color:var(--c-text-xs);position:relative}
+    .step .snum{display:block;width:26px;height:26px;border-radius:50%;background:var(--c-border);color:var(--c-text-sm);margin:0 auto 4px;line-height:26px;font-weight:600;font-size:13px}
+    .step::after{content:'';position:absolute;top:13px;left:calc(50% + 13px);right:calc(-50% + 13px);height:2px;background:var(--c-border)}
+    .step:last-child::after{display:none}
+    .step.done .snum{background:var(--c-primary);color:var(--c-primary-tx)}
+    .step.done::after{background:var(--c-primary)}
+    .step.active .snum{background:var(--c-primary);color:var(--c-primary-tx);box-shadow:0 0 0 3px var(--c-focus-ring)}
+    .step.active{color:var(--c-primary);font-weight:600}
+    .actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;padding-top:14px;border-top:1px solid var(--c-border-lt)}
+    .empty{text-align:center;padding:48px 20px;color:var(--c-text-xs)}
+    .empty .icon{font-size:40px;margin-bottom:12px}
+    .empty p{margin-bottom:16px}
+    .tag{display:inline-block;padding:1px 6px;border-radius:4px;font-size:11px;background:var(--c-border-lt);color:var(--c-text-sm);border:1px solid var(--c-border)}
+    .divider{height:1px;background:var(--c-border-lt);margin:16px 0}
+    .list-item{padding:12px 0;border-bottom:1px solid var(--c-row);display:flex;justify-content:space-between;align-items:center}
+    .list-item:last-child{border-bottom:none}
+    .avatar{width:32px;height:32px;border-radius:50%;background:#dbeafe;color:#1d4ed8;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+    .progress{height:6px;background:var(--c-border);border-radius:3px;overflow:hidden}
+    .progress-bar{height:100%;background:var(--c-primary);border-radius:3px}
+  </style>
+  <style>
+:root {
+  --c-primary: #d26132;
+  --c-primary-tx: #ffffff;
+  --c-bg: #f5f5f7;
+  --c-surface: #ffffff;
+  --c-border: #b4bbbf;
+  --c-heading: #000000;
+  --c-text: #000000;
+  --c-text-md: #6e767a;
+  --r: 8px;
+  --r-card: 18px;
+}
+</style>
+</head>
+<body>
+<div class="banner">⚠️ <b>DEMO — ไม่ใช่ระบบจริง / Not for Production</b> &nbsp;|&nbsp; TRIP-26Q2-FEA-01</div>
+<nav id="nav"></nav>
+<div id="screens"></div>
+
+<template data-label="หน้าค้นหาทริป">
+  <div class="card">
+    <div class="row">
+      <div>
+        <h2>Tripder</h2>
+        <div>ค้นหาทริปผจญภัยทั่วโลก สำหรับนักเดินทางสาย outdoor</div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-secondary" onclick="go(5)">สำหรับผู้จัดทัวร์</button>
+        <button class="btn btn-primary" onclick="go(1)">ดูทริปแนะนำ</button>
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="form-group">
+        <label>ประเภทกิจกรรม</label>
+        <select>
+          <option>เดินป่า</option>
+          <option>ดำน้ำ</option>
+          <option>วิ่งเทรล</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>สถานที่ / ประเทศ</label>
+        <input value="เชียงใหม่, ไทย" />
+      </div>
+      <div class="form-group">
+        <label>วันที่เดินทาง</label>
+        <input value="12 ก.ค. 2026" />
+      </div>
+    </div>
+  </div>
+  <div class="stat-row">
+    <div class="stat"><div>ทริปเปิดรับ</div><strong>128 ทริป</strong></div>
+    <div class="stat"><div>กิจกรรมยอดนิยม</div><strong>เดินป่า</strong></div>
+    <div class="stat"><div>เริ่มต้น</div><strong>฿2,900</strong></div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="badge b-green">เปิดรับจอง</div>
+      <h3>ดอยหลวงเชียงดาว 2 วัน 1 คืน</h3>
+      <div>เดินป่า • เชียงใหม่ • 12 ก.ค. 2026</div>
+      <div class="divider"></div>
+      <div>จุดนัดหมาย: ปั๊ม ปตท. แม่ริม</div>
+      <div>ราคาแพ็กเกจเริ่มต้น: <strong>฿3,900 / คน</strong></div>
+      <div>คงเหลือ 8 จาก 15 ที่</div>
+      <div class="actions">
+        <button class="btn btn-secondary">บันทึกไว้</button>
+        <button class="btn btn-primary" onclick="go(1)">ดูรายละเอียด</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="badge b-amber">ใกล้เต็ม</div>
+      <h3>Open Water Diving เกาะเต่า</h3>
+      <div>ดำน้ำ • สุราษฎร์ธานี • 20 ก.ค. 2026</div>
+      <div class="divider"></div>
+      <div>จุดนัดหมาย: ท่าเรือแม่หาด</div>
+      <div>ราคาแพ็กเกจเริ่มต้น: <strong>฿6,800 / คน</strong></div>
+      <div>คงเหลือ 2 จาก 12 ที่</div>
+      <div class="actions">
+        <button class="btn btn-secondary">บันทึกไว้</button>
+        <button class="btn btn-primary">ดูรายละเอียด</button>
+      </div>
+    </div>
+  </div>
+</template>
+
+<template data-label="รายละเอียดทริปและข้อมูลผู้จอง">
+  <div class="card">
+    <div class="row">
+      <div>
+        <div class="badge b-green">เปิดรับจอง</div>
+        <h2>ดอยหลวงเชียงดาว 2 วัน 1 คืน</h2>
+        <div>โดย TrekwithKeng Guide • เดินป่า • 12 ก.ค. 2026</div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-secondary" onclick="go(0)">กลับไปค้นหา</button>
+        <button class="btn btn-primary" onclick="go(2)">จองทริปนี้</button>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div>
+        <p>สถานที่ท่องเที่ยว: ดอยหลวงเชียงดาว, เชียงใหม่</p>
+        <p>จุดนัดหมาย: ลานจอดรถอำเภอเชียงดาว</p>
+        <p>อายุขั้นต่ำทริป: 20 ปีขึ้นไป</p>
+        <p>ปิดรับจอง: 8 ก.ค. 2026 เวลา 18:00 น.</p>
+        <p>Google Map: maps.google.com/_TBD_</p>
+      </div>
+      <div>
+        <div class="list-item">แพ็กเกจ Standard Trek — ฿3,900</div>
+        <div class="list-item">รวมรถรับส่ง, อาหาร 4 มื้อ, เจ้าหน้าที่นำทาง</div>
+        <div class="list-item">ไม่รวมอุปกรณ์ส่วนตัว และประกันเพิ่มเติม</div>
+      </div>
+    </div>
+    <div class="alert alert-info">1 booking สำหรับผู้เดินทาง 1 คนเท่านั้น และจะยังไม่กันที่นั่งจนกว่าผู้จัดจะยืนยันการชำระเงิน</div>
+  </div>
+  <div class="card">
+    <h3>ข้อมูลผู้จอง</h3>
+    <div class="grid-2">
+      <div class="form-group"><label>ชื่อ</label><input value="ณัฐพล" /></div>
+      <div class="form-group"><label>นามสกุล</label><input value="ศรีสวัสดิ์" /></div>
+      <div class="form-group"><label>เบอร์โทร</label><input value="089-456-7812" /></div>
+      <div class="form-group"><label>อีเมล</label><input value="natthapon.s@example.com" /></div>
+      <div class="form-group"><label>เบอร์ฉุกเฉิน / เจ้าของเบอร์</label><input value="081-222-3344 / มารดา" /></div>
+      <div class="form-group"><label>โรคประจำตัว</label><input value="ไม่มี" /></div>
+      <div class="form-group"><label>เลขบัตรประชาชน (สำหรับทำประกัน)</label><input value="1103700xxxxx12" /></div>
+      <div class="form-group"><label>ประสบการณ์กิจกรรม</label><select><option>เคยเดินป่ามาแล้ว 3 ครั้ง</option></select></div>
+      <div class="form-group"><label>แพ้อาหาร</label><input value="ไม่แพ้" /></div>
+      <div class="form-group"><label>ต้องการอาหารแบบใด</label><select><option>ปกติ</option></select></div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-secondary">บันทึกโปรไฟล์</button>
+      <button class="btn btn-primary" onclick="go(2)">ยืนยันข้อมูลและไปชำระเงิน</button>
+    </div>
+  </div>
+</template>
+
+<template data-label="ชำระเงินและยอมรับนโยบาย">
+  <div class="steps">
+    <div class="step done">เลือกทริป</div>
+    <div class="step done">ข้อมูลผู้จอง</div>
+    <div class="step active">ชำระเงิน</div>
+    <div class="step">รอยืนยัน</div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h3>ช่องทางชำระเงิน</h3>
+      <div class="list-item">Thai PromptPay QR Code</div>
+      <div class="list-item">ชื่อบัญชี: บริษัท เทรค วิท เก่ง จำกัด</div>
+      <div class="list-item">ธนาคารกสิกรไทย • ออมทรัพย์ • 123-4-56789-0</div>
+      <div class="list-item">PromptPay: 0812345678</div>
+      <div class="empty">[ QR Code PromptPay ]</div>
+      <div class="form-group">
+        <label>แนบข้อมูลการโอน / หมายเหตุ</label>
+        <textarea>โอนแล้ววันที่ 1 ก.ค. 2026 เวลา 20:15 น.</textarea>
+      </div>
+    </div>
+    <div class="card">
+      <h3>สรุปรายการจอง</h3>
+      <table class="table">
+        <tr><td>ทริป</td><td>ดอยหลวงเชียงดาว 2 วัน 1 คืน</td></tr>
+        <tr><td>แพ็กเกจ</td><td>Standard Trek</td></tr>
+        <tr><td>ผู้เดินทาง</td><td>ณัฐพล ศรีสวัสดิ์</td></tr>
+        <tr><td>วันเดินทาง</td><td>12 ก.ค. 2026</td></tr>
+        <tr><td>ยอดชำระ</td><td><strong>฿3,900</strong></td></tr>
+      </table>
+      <div class="alert alert-warn">ผู้จัดทัวร์จะตรวจสอบการชำระเงินและอัปเดตสถานะด้วยตนเอง</div>
+      <div class="list-item"><input type="checkbox" checked /> ยอมรับเงื่อนไขความเสี่ยงกิจกรรม</div>
+      <div class="list-item"><input type="checkbox" checked /> ยอมรับนโยบายยกเลิก/คืนเงินของทริป</div>
+      <div class="list-item"><input type="checkbox" checked /> ยินยอมให้ใช้ข้อมูลส่วนบุคคลและข้อมูลสุขภาพตาม PDPA</div>
+      <div class="actions">
+        <button class="btn btn-secondary" onclick="go(1)">กลับไปแก้ไขข้อมูล</button>
+        <button class="btn btn-primary" onclick="go(3)">ยืนยันการจอง</button>
+      </div>
+    </div>
+  </div>
+</template>
+
+<template data-label="ส่งคำขอจองสำเร็จ">
+  <div class="card">
+    <div class="badge b-green">ส่งคำขอสำเร็จ</div>
+    <h2>จองทริปเรียบร้อยแล้ว</h2>
+    <p>Booking ID: BK-20260701-00421</p>
+    <p>สถานะปัจจุบัน: <strong>รอตรวจสอบการชำระเงิน</strong></p>
+    <div class="alert alert-success">ระบบส่ง Email และแจ้งเตือนในระบบให้คุณแล้ว</div>
+    <div class="stat-row">
+      <div class="stat"><div>ทริป</div><strong>ดอยหลวงเชียงดาว</strong></div>
+      <div class="stat"><div>วันเดินทาง</div><strong>12 ก.ค. 2026</strong></div>
+      <div class="stat"><div>ยอดชำระ</div><strong>฿3,900</strong></div>
+    </div>
+    <div class="divider"></div>
+    <div class="list-item">หากผู้จัดยืนยันการชำระเงิน และข้อมูลครบ ระบบจะอนุมัติ booking อัตโนมัติ</div>
+    <div class="list-item">หากทริปเต็ม / ปิด / ยกเลิกหลังชำระเงินแล้ว ผู้จัดต้องคืนเงินเต็มจำนวน</div>
+    <div class="actions">
+      <button class="btn btn-secondary" onclick="go(0)">กลับหน้าค้นหาทริป</button>
+      <button class="btn btn-primary" onclick="go(5)">ดูมุมมองผู้จัดทัวร์</button>
+    </div>
+  </div>
+</template>
+
+<template data-label="ไม่สามารถจองได้">
+  <div class="card">
+    <div class="badge b-red">จองไม่สำเร็จ</div>
+    <h2>ทริปนี้ยังไม่พร้อมให้คุณจอง</h2>
+    <div class="alert alert-error">ระบบตรวจพบว่าคุณอายุไม่ถึงเกณฑ์ขั้นต่ำของระบบหรือทริปนี้ถูกปิดรับจองแล้ว</div>
+    <table class="table">
+      <tr><td>เกณฑ์อายุขั้นต่ำระบบ</td><td>20 ปีบริบูรณ์</td></tr>
+      <tr><td>อายุขั้นต่ำของทริป</td><td>20 ปีขึ้นไป</td></tr>
+      <tr><td>สถานะทริป</td><td>ปิดรับจอง</td></tr>
+      <tr><td>ทางเลือก</td><td>เลือกทริปอื่น หรืออัปเดตข้อมูลให้ครบถ้วน</td></tr>
+    </table>
+    <div class="alert alert-info">กรณีอายุต่ำกว่า 20 ปี ต้องยอมรับนโยบายตามกฎหมายและมีความยินยอมจากผู้ปกครอง</div>
+    <div class="actions">
+      <button class="btn btn-secondary" onclick="go(0)">กลับไปค้นหาทริป</button>
+      <button class="btn btn-primary" onclick="go(1)">แก้ไขข้อมูลผู้จอง</button>
+    </div>
+  </div>
+</template>
+
+<template data-label="แดชบอร์ดผู้จัดทัวร์">
+  <div class="card">
+    <div class="row">
+      <div>
+        <h2>แดชบอร์ดผู้จัดทัวร์</h2>
+        <div>TrekwithKeng Guide • สถานะบัญชี <span class="badge b-green">อนุมัติแล้ว</span></div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-secondary" onclick="go(0)">ดูหน้าเว็บไซต์</button>
+        <button class="btn btn-primary">สร้างทริปใหม่</button>
+      </div>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><div>ทริปที่เปิดขาย</div><strong>6</strong></div>
+      <div class="stat"><div>Booking รอตรวจสอบ</div><strong>14</strong></div>
+      <div class="stat"><div>รายได้คาดการณ์</div><strong>฿186,400</strong></div>
+      <div class="stat"><div>กำไรคาดการณ์</div><strong>฿52,900</strong></div>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Booking ล่าสุด</h3>
+      <table class="table">
+        <tr><th>Booking</th><th>ผู้จอง</th><th>สถานะ</th><th>ยอด</th></tr>
+        <tr><td>BK-00421</td><td>ณัฐพล ศรีสวัสดิ์</td><td><span class="badge b-amber">รอตรวจสอบเงิน</span></td><td>฿3,900</td></tr>
+        <tr><td>BK-00418</td><td>กัญญาภัค มณีวงศ์</td><td><span class="badge b-green">อนุมัติแล้ว</span></td><td>฿3,900</td></tr>
+        <tr><td>BK-00412</td><td>ธีรภัทร์ โชติพงศ์</td><td><span class="badge b-red">ปฏิเสธ</span></td><td>฿6,800</td></tr>
+      </table>
+      <div class="actions">
+        <button class="btn btn-success">ยืนยันชำระเงิน</button>
+        <button class="btn btn-danger">ปฏิเสธ booking</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>ต้นทุนและการรับชำระ</h3>
+      <div class="list-item">ต้นทุนรวมทริป: ฿36,000</div>
+      <div class="list-item">ต้นทุนต่อคน: ฿2,400</div>
+      <div class="list-item">จำนวนรับรวม: 15 คน</div>
+      <div class="list-item">บัญชีรับเงิน: กสิกรไทย 123-4-56789-0</div>
+      <div class="progress"><div class="progress-bar" style="width:53%"></div></div>
+      <div>ยอดจองแล้ว 8 / 15 คน</div>
+      <div class="actions">
+        <button class="btn btn-secondary">จัดการต้นทุน</button>
+        <button class="btn btn-primary">จัดการบัญชีธนาคาร</button>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+// Apply __theme__ block if server embedded it directly (old server compat)
+const themeTemplate = document.querySelector('template[data-label="__theme__"]');
+if (themeTemplate) {
+  const s = document.createElement('style');
+  s.textContent = themeTemplate.innerHTML;
+  document.head.appendChild(s);
+}
+const templates = document.querySelectorAll('template[data-label]:not([data-label="__theme__"])');
+const screens = Array.from(templates).map(t => ({ label: t.dataset.label, html: t.innerHTML }));
+let cur = 0;
+function go(i) { cur = i; render(); window.scrollTo(0, 0); }
+function render() {
+  document.getElementById('nav').innerHTML = screens.map((s, i) =>
+    `<button class="${i === cur ? 'active' : ''}" onclick="go(${i})">${i + 1}. ${s.label}</button>`
+  ).join('');
+  document.getElementById('screens').innerHTML = screens.map((s, i) =>
+    `<div class="screen ${i === cur ? 'on' : ''}">${s.html}</div>`
+  ).join('');
+}
+render();
+</script>
+</body>
+</html>

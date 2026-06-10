@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tripder Member Portal</title>
+  <meta name="description" content="เทมเพลตโครงสร้างร่วมสำหรับพื้นที่สมาชิกของ Tripder" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./shared.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">T</div>
+          <div class="brand-text">
+            <p class="brand-name">Tripder</p>
+            <p class="brand-tagline">พื้นที่สมาชิกสำหรับนักท่องเที่ยวและผู้จัดทัวร์ผจญภัย</p>
+          </div>
+        </div>
+
+        <nav class="top-nav" aria-label="เมนูหลักสมาชิก">
+          <a class="top-nav-link nav-link" href="./member-dashboard.html">แดชบอร์ดสมาชิก</a>
+          <a class="top-nav-link nav-link" href="./profile-settings.html">ตั้งค่าโปรไฟล์</a>
+          <a class="top-nav-link nav-link" href="./my-bookings.html">การจองของฉัน</a>
+          <a class="top-nav-link nav-link" href="./booking-detail-payment.html">รายละเอียดการจองและชำระเงิน</a>
+          <a class="top-nav-link nav-link" href="./organizer-upgrade-request.html">คำขออัปเกรดเป็นผู้จัดทัวร์</a>
+          <a class="top-nav-link nav-link" href="./notification-center.html">ศูนย์การแจ้งเตือน</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="app-layout">
+      <aside class="sidebar">
+        <p class="sidebar-label">Member Portal</p>
+        <h2 class="sidebar-title">เมนูการใช้งานสมาชิก</h2>
+
+        <nav class="side-nav" aria-label="เมนูนำทางภายในพื้นที่สมาชิก">
+          <a class="side-nav-link nav-link" href="./member-dashboard.html">
+            <span class="side-nav-name">Member Dashboard</span>
+            <span class="side-nav-desc">หน้า landing หลังเข้าสู่ระบบของสมาชิก</span>
+          </a>
+
+          <a class="side-nav-link nav-link" href="./profile-settings.html">
+            <span class="side-nav-name">Profile Settings</span>
+            <span class="side-nav-desc">จัดการข้อมูลสมาชิก</span>
+          </a>
+
+          <a class="side-nav-link nav-link" href="./my-bookings.html">
+            <span class="side-nav-name">My Bookings</span>
+            <span class="side-nav-desc">ติดตามรายการ booking ของตนเอง</span>
+          </a>
+
+          <a class="side-nav-link nav-link" href="./booking-detail-payment.html">
+            <span class="side-nav-name">Booking Detail / Payment</span>
+            <span class="side-nav-desc">แสดงข้อมูลการจองและการชำระเงิน</span>
+          </a>
+
+          <a class="side-nav-link nav-link" href="./organizer-upgrade-request.html">
+            <span class="side-nav-name">Organizer Upgrade Request</span>
+            <span class="side-nav-desc">ยื่นคำขอเป็นผู้จัดทัวร์</span>
+          </a>
+
+          <a class="side-nav-link nav-link" href="./notification-center.html">
+            <span class="side-nav-name">Notification Center</span>
+            <span class="side-nav-desc">ดูแจ้งเตือนภายในระบบ</span>
+          </a>
+        </nav>
+      </aside>
+
+      <section class="content-panel">
+        <div class="content-head">
+          <div class="content-kicker">Tripder สมาชิก</div>
+          <h1 class="content-title">ศูนย์กลางการใช้งานสำหรับสมาชิก Tripder</h1>
+          <p class="content-subtitle">โครงสร้างหน้านี้ถูกออกแบบให้ใช้งานร่วมกันทุกหน้าในพื้นที่สมาชิก เพื่อให้ประสบการณ์ใช้งานสม่ำเสมอ ชัดเจน และรองรับทั้งมือถือและเดสก์ท็อป</p>
+        </div>
+
+        <main id="page-content">
+          <style>
+            #page-content {
+              --trip-black: #000000;
+              --trip-white: #ffffff;
+              --trip-gray: #6e767a;
+              --trip-steel: #b4bbbf;
+              --trip-orange: #d26132;
+              --trip-sand: #ddc69a;
+              --trip-border: rgba(110, 118, 122, 0.24);
+              --trip-surface: #ffffff;
+              --trip-surface-muted: #f7f7f5;
+              --trip-dark-surface: #000000;
+              --trip-radius-lg: 24px;
+              --trip-radius-md: 18px;
+              --trip-radius-sm: 12px;
+              --trip-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+              color: var(--trip-black);
+            }
+
+            #page-content * {
+              box-sizing: border-box;
+            }
+
+            .dashboard-wrap {
+              display: grid;
+              gap: 24px;
+            }
+
+            .hero-panel {
+              position: relative;
+              overflow: hidden;
+              border-radius: 28px;
+              background: var(--trip-dark-surface);
+              color: var(--trip-white);
+              padding: 28px;
+              border: 1px solid rgba(255, 255, 255, 0.08);
+            }
+
+            .hero-panel::before {
+              content: "";
+              position: absolute;
+              inset: 0;
+              background:
+                radial-gradient(circle at top right, rgba(210, 97, 50, 0.26), transparent 28%),
+                radial-gradient(circle at left bottom, rgba(221, 198, 154, 0.24), transparent 30%);
+              pointer-events: none;
+            }
+
+            .hero-content {
+              position: relative;
+              z-index: 1;
+              display: grid;
+              grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.9fr);
+              gap: 24px;
+              align-items: end;
+            }
+
+            .hero-copy {
+              display: grid;
+              gap: 14px;
+            }
+
+            .eyebrow {
+              display: inline-flex;
+              align-items: center;
+              width: fit-content;
+              gap: 8px;
+              padding: 8px 14px;
+              border-radius: 999px;
+              border: 1px solid rgba(255, 255, 255, 0.14);
+              color: var(--trip-sand);
+              background: rgba(255, 255, 255, 0.04);
+              font-size: 0.92rem;
+              font-weight: 500;
+              letter-spacing: 0.02em;
+            }
+
+            .hero-title {
+              margin: 0;
+              font-size: clamp(2rem, 4vw, 3.5rem);
+              line-height: 1.05;
+              font-weight: 900;
+              letter-spacing: -0.03em;
+            }
+
+            .hero-text {
+              margin: 0;
+              max-width: 700px;
+              color: rgba(255, 255, 255, 0.82);
+              font-size: 1rem;
+              line-height: 1.75;
+            }
+
+            .hero-meta {
+              display: flex;
+              flex-wrap: wrap;
+              gap: 12px;
+              margin-top: 6px;
+            }
+
+            .meta-chip {
+              display: inline-flex;
+              align-items: center;
+              gap: 8px;
+              min-height: 44px;
+              padding: 10px 14px;
+              border-radius: 999px;
+              background: rgba(255, 255, 255, 0.06);
+              border: 1px solid rgba(255, 255, 255, 0.1);
+              color: var(--trip-white);
+              font-size: 0.95rem;
+            }
+
+            .meta-dot {
+              width: 8px;
+              height: 8px;
+              border-radius: 50%;
+              background: var(--trip-orange);
+              flex: 0 0 auto;
+            }
+
+            .hero-side {
+              display: grid;
+              gap: 14px;
+            }
+
+            .spotlight-card {
+              border-radius: 22px;
+              padding: 18px;
+              background: rgba(255, 255, 255, 0.06);
+              border: 1px solid rgba(255, 255, 255, 0.1);
+              backdrop-filter: blur(8px);
+            }
+
+            .spotlight-label {
+              margin: 0 0 8px;
+              font-size: 0.82rem;
+              color: var(--trip-sand);
+              letter-spacing: 0.08em;
+              text-transform: uppercase;
+            }
+
+            .spotlight-title {
+              margin: 0 0 8px;
+              font-size: 1.2rem;
+              font-weight: 700;
+            }
+
+            .spotlight-text {
+              margin: 0;
+              color: rgba(255, 255, 255, 0.78);
+              line-height: 1.65;
+              font-size: 0.96rem;
+            }
+
+            .cta-row {
+              display: flex;
+              flex-wrap: wrap;
+              gap: 12px;
+              margin-top: 8px;
+            }
+
+            .cta-btn {
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              min-height: 46px;
+              padding: 0 18px;
+              border-radius: 999px;
+              text-decoration: none;
+              font-weight: 700;
+              transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+            }
+
+            .cta-btn:hover {
+              transform: translateY(-1px);
+            }
+
+            .cta-btn:active {
+              transform: scale(0.97);
+            }
+
+            .cta-btn-primary {
+              background: var(--trip-orange);
+              color: var(--trip-white);
+              border: 1px solid var(--trip-orange);
+            }
+
+            .cta-btn-secondary {
+              background: transparent;
+              color: var(--trip-white);
+              border: 1px solid rgba(255, 255, 255, 0.22);
+            }
+
+            .summary-grid {
+              display: grid;
+              grid-template-columns: repeat(3, minmax(0, 1fr));
+              gap: 16px;
+            }
+
+            .summary-card {
+              border-radius: var(--trip-radius-lg);
+              padding: 22px;
+              background: var(--trip-surface);
+              border: 1px solid var(--trip-border);
+              box-shadow: var(--trip-shadow);
+              transition: transform 0.2s ease, border-color 0.2s ease;
+            }
+
+            .summary-card:hover {
+              transform: translateY(-2px);
+              border-color: rgba(210, 97, 50, 0.38);
+            }
+
+            .summary-card-dark {
+              background: var(--trip-dark-surface);
+              color: var(--trip-white);
+              border-color: rgba(255, 255, 255, 0.08);
+              box-shadow: none;
+            }
+
+            .summary-label {
+              margin: 0 0 10px;
+              font-size: 0.86rem;
+              color: var(--trip-gray);
+              text-transform: uppercase;
+              letter-spacing: 0.08em;
+            }
+
+            .summary-card-dark .summary-label {
+              color: var(--trip-sand);
+            }
+
+            .summary-value {
+              margin: 0;
+              font-size: clamp(2rem, 3vw, 2.6rem);
+              line-height: 1;
+              font-weight: 900;
+              letter-spacing: -0.03em;
+            }
+
+            .summary-note {
+              margin: 10px 0 0;
+              color: var(--trip-gray);
+              line-height: 1.6;
+              font-size: 0.96rem;
+            }
+
+            .summary-card-dark .summary-note {
+              color: rgba(255, 255, 255, 0.75);
+            }
+
+            .dashboard-grid {
+              display: grid;
+              grid-template-columns: minmax(0, 1.3fr) minmax(320px, 0.8fr);
+              gap: 24px;
+            }
+
+            .stack {
+              display: grid;
+              gap: 24px;
+            }
+
+            .panel-card {
+              background: var(--trip-surface);
+              border: 1px solid var(--trip-border);
+              border-radius: 28px;
+              padding: 24px;
+              box-shadow: var(--trip-shadow);
+            }
+
+            .panel-head {
+              display: flex;
+              align-items: flex-start;
+              justify-content: space-between;
+              gap: 16px;
+              margin-bottom: 18px;
+            }
+
+            .panel-title-wrap {
+              display: grid;
+              gap: 6px;
+            }
+
+            .panel-kicker {
+              margin: 0;
+              color: var(--trip-orange);
+              text-transform: uppercase;
+              letter-spacing: 0.08em;
+              font-size: 0.82rem;
+              font-weight: 700;
+            }
+
+            .panel-title {
+              margin: 0;
+              font-size: 1.4rem;
+              line-height: 1.2;
+              letter-spacing: -0.02em;
+            }
+
+            .panel-subtitle {
+              margin: 0;
+              color: var(--trip-gray);
+              line-height: 1.6;
+              font-size: 0.96rem;
+            }
+
+            .inline-link {
+              color: var(--trip-black);
+              text-decoration: none;
+              font-weight: 700;
+              padding: 10px 14px;
+              border-radius: 999px;
+              border: 1px solid var(--trip-border);
+              white-space: nowrap;
+              transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+            }
+
+            .inline-link:hover {
+              color: var(--trip-orange);
+              border-color: rgba(210, 97, 50, 0.45);
+              transform: translateY(-1px);
+            }
+
+            .booking-list,
+            .notification-list,
+            .status-list {
+              display: grid;
+              gap: 14px;
+            }
+
+            .booking-item,
+            .notification-item,
+            .status-item {
+              border: 1px solid var(--trip-border);
+              border-radius: 20px;
+              padding: 18px;
+              background: var(--trip-surface-muted);
+              transition: border-color 0.2s ease, transform 0.2s ease;
+            }
+
+            .booking-item:hover,
+            .notification-item:hover,
+            .status-item:hover {
+              border-color: rgba(210, 97, 50, 0.34);
+              transform: translateY(-1px);
+            }
+
+            .item-top {
+              display: flex;
+              justify-content: space-between;
+              align-items: flex-start;
+              gap: 12px;
+              margin-bottom: 10px;
+            }
+
+            .item-title {
+              margin: 0;
+              font-size: 1.08rem;
+              line-height: 1.35;
+              font-weight: 700;
+            }
+
+            .item-meta {
+              margin: 4px 0 0;
+              color: var(--trip-gray);
+              line-height: 1.6;
+              font-size: 0.94rem;
+            }
+
+            .badge {
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              min-height: 34px;
+              padding: 6px 12px;
+              border-radius: 999px;
+              font-size: 0.85rem;
+              font-weight: 700;
+              white-space: nowrap;
+              border: 1px solid transparent;
+            }
+
+            .badge-success {
+              background: rgba(221, 198, 154, 0.26);
+              color: var(--trip-black);
+              border-color: rgba(221, 198, 154, 0.5);
+            }
+
+            .badge-warning {
+              background: rgba(210, 97, 50, 0.12);
+              color: var(--trip-orange);
+              border-color: rgba(210, 97, 50, 0.28);
+            }
+
+            .badge-dark {
+              background: var(--trip-black);
+              color: var(--trip-white);
+            }
+
+            .item-details {
+              display: grid;
+              grid-template-columns: repeat(3, minmax(0, 1fr));
+              gap: 10px;
+              margin-top: 12px;
+            }
+
+            .detail-chip {
+              border-radius: 14px;
+              padding: 12px;
+              background: var(--trip-white);
+              border: 1px solid rgba(180, 187, 191, 0.42);
+            }
+
+            .detail-label {
+              display: block;
+              margin-bottom: 4px;
+              color: var(--trip-gray);
+              font-size: 0.8rem;
+            }
+
+            .detail-value {
+              display: block;
+              font-weight: 700;
+              line-height: 1.45;
+              color: var(--trip-black);
+            }
+
+            .status-list {
+              gap: 12px;
+            }
+
+            .status-item {
+              background: var(--trip-white);
+            }
+
+            .status-head {
+              display: flex;
+              align-items: center;
+              gap: 12px;
+              margin-bottom: 8px;
+            }
+
+            .status-icon {
+              width: 42px;
+              height: 42px;
+              border-radius: 50%;
+              display: grid;
+              place-items: center;
+              background: var(--trip-black);
+              color: var(--trip-sand);
+              font-weight: 900;
+              flex: 0 0 auto;
+            }
+
+            .status-title {
+              margin: 0;
+              font-size: 1rem;
+              font-weight: 700;
+            }
+
+            .status-desc {
+              margin: 0;
+              color: var(--trip-gray);
+              line-height: 1.6;
+              font-size: 0.94rem;
+            }
+
+            .notification-item {
+              display: grid;
+              gap: 8px;
+            }
+
+            .notification-meta {
+              display: flex;
+              flex-wrap: wrap;
+              gap: 10px;
+              color: var(--trip-gray);
+              font-size: 0.9rem;
+            }
+
+            .notification-actions {
+              display: flex;
+              flex-wrap: wrap;
+              gap: 10px;
+              margin-top: 2px;
+            }
+
+            .text-action {
+              color: var(--trip-orange);
+              text-decoration: none;
+              font-weight: 700;
+            }
+
+            .mini-overview {
+              display: grid;
+              gap: 12px;
+            }
+
+            .mini-row {
+              display: flex;
+              justify-content: space-between;
+              gap: 12px;
+              padding-bottom: 12px;
+              border-bottom: 1px solid rgba(180, 187, 191, 0.36);
+            }
+
+            .mini-row:last-child {
+              border-bottom: 0;
+              padding-bottom: 0;
+            }
+
+            .mini-label {
+              color: var(--trip-gray);
+            }
+
+            .mini-value {
+              font-weight: 700;
+              text-align: right;
+            }
+
+            @media (max-width: 1080px) {
+              .hero-content,
+              .dashboard-grid {
+                grid-template-columns: 1fr;
+              }
+            }
+
+            @media (max-width: 760px) {
+              .summary-grid {
+                grid-template-columns: 1fr;
+              }
+
+              .item-details {
+                grid-template-columns: 1fr;
+              }
+
+              .panel-head,
+              .item-top {
+                flex-direction: column;
+                align-items: flex-start;
+              }
+
+              .hero-panel,
+              .panel-card,
+              .summary-card {
+                padding: 20px;
+                border-radius: 22px;
+              }
+
+              .cta-row {
+                flex-direction: column;
+              }
+
+              .cta-btn,
+              .inline-link {
+                width: 100%;
+              }
+            }
+          </style>
+
+          <div class="dashboard-wrap">
+            <section class="hero-panel" aria-labelledby="member-dashboard-title">
+              <div class="hero-content">
+                <div class="hero-copy">
+                  <div class="eyebrow">สวัสดีอีกครั้ง • คุณพิมพ์ชนก สุวรรณกิจ</div>
+                  <h2 class="hero-title" id="member-dashboard-title">ภาพรวมการเดินทาง การจอง และการแจ้งเตือนล่าสุดในที่เดียว</h2>
+                  <p class="hero-text">
+                    ติดตามสถานะการจองทริปผจญภัยของคุณ ตรวจสอบการชำระเงินที่ต้องดำเนินการต่อ
+                    และดูความคืบหน้าล่าสุดจากผู้จัดทัวร์ได้ทันทีหลังเข้าสู่ระบบ
+                  </p>
+                  <div class="hero-meta">
+                    <div class="meta-chip"><span class="meta-dot"></span>สมาชิกประเภท: นักท่องเที่ยว</div>
+                    <div class="meta-chip"><span class="meta-dot"></span>ทริปถัดไป: 14 มิ.ย. 2026</div>
+                    <div class="meta-chip"><span class="meta-dot"></span>การแจ้งเตือนใหม่: 3 รายการ</div>
+                  </div>
+                  <div class="cta-row" aria-label="เมนูดำเนินการหลัก">
+                    <a class="cta-btn cta-btn-primary" href="./profile-settings.html">ดูโปรไฟล์</a>
+                    <a class="cta-btn cta-btn-secondary" href="./my-bookings.html">ดู booking</a>
+                    <a class="cta-btn cta-btn-secondary" href="./organizer-upgrade-request.html">ขออัปเกรดผู้จัด</a>
+                  </div>
+                </div>
+
+                <div class="hero-side">
+                  <div class="spotlight-card">
+                    <p class="spotlight-label">สถานะล่าสุด</p>
+                    <h3 class="spotlight-title">รออัปโหลดหลักฐานการโอนสำหรับทริป “พิชิตดอยหลวงเชียงดาว 2 วัน 1 คืน”</h3>
+                    <p class="spotlight-text">กรุณาชำระเงินมัดจำ 2,500 บาท ภายในวันที่ 30 พ.ค. 2026 เพื่อยืนยันสิทธิ์การเข้าร่วมทริป</p>
+                  </div>
+                  <div class="spotlight-card">
+                    <p class="spotlight-label">แจ้งเตือนด่วน</p>
+                    <h3 class="spotlight-title">ผู้จัดทัวร์ส่งรายละเอียดจุดนัดพบใหม่</h3>
+                    <p class="spotlight-text">จุดรวมพลเปลี่ยนเป็น สถานี MRT สวนจตุจักร เวลา 04:30 น. สำหรับทริปวิ่งเทรลดอยอินทนนท์</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="summary-grid" aria-label="สรุป booking และการแจ้งเตือน">
+              <article class="summary-card">
+                <p class="summary-label">Booking ทั้งหมด</p>
+                <p class="summary-value">7</p>
+                <p class="summary-note">รวมรายการจองที่เสร็จสมบูรณ์ รอชำระ และกำลังรอการอนุมัติจากผู้จัดทัวร์</p>
+              </article>
+
+              <article class="summary-card summary-card-dark">
+                <p class="summary-label">สถานะที่ต้องดำเนินการ</p>
+                <p class="summary-value">2</p>
+                <p class="summary-note">มี 1 รายการรอชำระเงิน และ 1 รายการรอยืนยันผู้เข้าร่วมจากผู้จัดทัวร์</p>
+              </article>
+
+              <article class="summary-card">
+                <p class="summary-label">Notification Summary</p>
+                <p class="summary-value">3</p>
+                <p class="summary-note">แจ้งเตือนใหม่วันนี้เกี่ยวกับการชำระเงิน ตารางนัดหมาย และการอัปเดตจากผู้จัดทัวร์</p>
+              </article>
+            </section>
+
+            <section class="dashboard-grid">
+              <div class="stack">
+                <article class="panel-card" aria-labelledby="booking-summary-title">
+                  <div class="panel-head">
+                    <div class="panel-title-wrap">
+                      <p class="panel-kicker">Booking Summary</p>
+                      <h3 class="panel-title" id="booking-summary-title">สรุปรายการ booking ล่าสุด</h3>
+                      <p class="panel-subtitle">รายการล่าสุดที่เกี่ยวข้องกับการเดินป่า วิ่งเทรล และทริปกิจกรรมกลางแจ้งที่คุณกำลังติดตาม</p>
+                    </div>
+                    <a class="inline-link" href="./my-bookings.html">ดู booking ทั้งหมด</a>
+                  </div>
+
+                  <div class="booking-list">
+                    <article class="booking-item">
+                      <div class="item-top">
+                        <div>
+                          <h4 class="item-title">พิชิตดอยหลวงเชียงดาว 2 วัน 1 คืน</h4>
+                          <p class="item-meta">ผู้จัดทัวร์: เชียงดาวเทรคเกอร์คลับ • เลขที่จอง BK-260614-018</p>
+                        </div>
+                        <span class="badge badge-warning">รอชำระเงิน</span>
+                      </div>
+                      <div class="item-details">
+                        <div class="detail-chip">
+                          <span class="detail-label">วันเดินทาง</span>
+                          <span class="detail-value">14 - 15 มิ.ย. 2026</span>
+                        </div>
+                        <div class="detail-chip">
+                          <span class="detail-label">ยอดที่ต้องชำระ</span>
+                          <span class="detail-value">2,500 บาท (มัดจำ)</span>
+                        </div>
+                        <div class="detail-chip">
+                          <span class="detail-label">จำนวนผู้ร่วมทริป</span>
+                          <span class="detail-value">2 คน</span>
+                        </div>
+                      </div>
+                    </article>
+
+                    <article class="booking-item">
+                      <div class="item-top">
+                        <div>
+                          <h4 class="item-title">วิ่งเทรลดอยอินทนนท์ Sunrise Route</h4>
+                          <p class="item-meta">ผู้จัดทัวร์: Northern Trail Crew • เลขที่จอง BK-260701-005</p>
+                        </div>
+                        <span class="badge badge-success">ชำระแล้ว</span>
+                      </div>
+                      <div class="item-details">
+                        <div class="detail-chip">
+                          <span class="detail-label">วันเดินทาง</span>
+                          <span class="detail-value">1 ก.ค. 2026</span>
+                        </div>
+                        <div class="detail-chip">
+                          <span class="detail-label">ยอดชำระรวม</span>
+                          <span class="detail-value">3,900 บาท</span>
+                        </div>
+                        <div class="detail-chip">
+                          <span class="detail-label">สถานะยืนยัน</span>
+                          <span class="detail-value">ยืนยันสิทธิ์แล้ว</span>
+                        </div>
+                      </div>
+                    </article>
+
+                    <article class="booking-item">
+                      <div class="item-top">
+                        <div>
+                          <h4 class="item-title">ดำน้ำเกาะร้านเป็ด ร้านไก่ แบบ One Day Trip</h4>
+                          <p class="item-meta">ผู้จัดทัวร์: Deep Blue Expedition • เลขที่จอง BK-260720-011</p>
+                        </div>
+                        <span class="badge badge-dark">รออนุมัติ</span>
+                      </div>
+                      <div class="item-details">
+                        <div class="detail-chip">
+                          <span class="detail-label">วันเดินทาง</span>
+                          <span class="detail-value">20 ก.ค. 2026</span>
+                        </div>
+                        <div class="detail-chip">
+                          <span class="detail-label">ราคาต่อคน</span>
+                          <span class="detail-value">4,800 บาท</span>
+                        </div>
+                        <div class="detail-chip">
+                          <span class="detail-label">หมายเหตุ</span>
+                          <span class="detail-value">รอตรวจสอบใบรับรองดำน้ำ</span>
+                        </div>
+                      </div>
+                    </article>
+                  </div>
+                </article>
+
+                <article class="panel-card" aria-labelledby="latest-status-title">
+                  <div class="panel-head">
+                    <div class="panel-title-wrap">
+                      <p class="panel-kicker">Latest Status</p>
+                      <h3 class="panel-title" id="latest-status-title">สถานะล่าสุดที่เกี่ยวข้องกับบัญชีของคุณ</h3>
+                      <p class="panel-subtitle">อัปเดตสำคัญจากการจองและข้อมูลสมาชิกที่ควรทราบในช่วงเวลานี้</p>
+                    </div>
+                  </div>
+
+                  <div class="status-list">
+                    <article class="status-item">
+                      <div class="status-head">
+                        <div class="status-icon">฿</div>
+                        <div>
+                          <h4 class="status-title">รายการชำระเงินกำลังรอการดำเนินการ</h4>
+                          <p class="status-desc">อัปโหลดหลักฐานการโอนเงินมัดจำสำหรับทริปเชียงดาวภายใน 30 พ.ค. 2026 เวลา 23:59 น.</p>
+                        </div>
+                      </div>
+                    </article>
+
+                    <article class="status-item">
+                      <div class="status-head">
+                        <div class="status-icon">✓</div>
+                        <div>
+                          <h4 class="status-title">โปรไฟล์สมาชิกกรอกครบแล้ว 92%</h4>
+                          <p class="status-desc">เหลือเพิ่มข้อมูลผู้ติดต่อฉุกเฉินและโรคประจำตัว เพื่อให้พร้อมสำหรับการจองทริปผจญภัย</p>
+                        </div>
+                      </div>
+                    </article>
+
+                    <article class="status-item">
+                      <div class="status-head">
+                        <div class="status-icon">↑</div>
+                        <div>
+                          <h4 class="status-title">พร้อมยื่นคำขออัปเกรดเป็นผู้จัดทัวร์</h4>
+                          <p class="status-desc">หากคุณต้องการสร้างทริปของตัวเอง สามารถส่งคำขอพร้อมข้อมูลประสบการณ์การจัดกิจกรรมได้ทันที</p>
+                        </div>
+                      </div>
+                    </article>
+                  </div>
+                </article>
+              </div>
+
+              <div class="stack">
+                <article class="panel-card" aria-labelledby="notification-summary-title">
+                  <div class="panel-head">
+                    <div class="panel-title-wrap">
+                      <p class="panel-kicker">Notification Summary</p>
+                      <h3 class="panel-title" id="notification-summary-title">สรุปการแจ้งเตือน</h3>
+                      <p class="panel-subtitle">รายการที่เพิ่งเข้ามาและเกี่ยวข้องกับการจองล่าสุดของคุณ</p>
+                    </div>
+                    <a class="inline-link" href="./notification-center.html">ดูทั้งหมด</a>
+                  </div>
+
+                  <div class="notification-list">
+                    <article class="notification-item">
+                      <h4 class="item-title">แจ้งเตือนชำระเงินมัดจำทริปเชียงดาว</h4>
+                      <div class="notification-meta">
+                        <span>วันนี้ • 09:15 น.</span>
+                        <span>หมวด: การชำระเงิน</span>
+                      </div>
+                      <p class="item-meta">กรุณาชำระเงินผ่าน PromptPay หรือโอนเข้าบัญชีที่ผู้จัดระบุ แล้วอัปโหลดหลักฐานในหน้ารายละเอียดการจอง</p>
+                      <div class="notification-actions">
+                        <a class="text-action" href="./booking-detail-payment.html">ไปหน้าชำระเงิน</a>
+                      </div>
+                    </article>
+
+                    <article class="notification-item">
+                      <h4 class="item-title">ผู้จัดทัวร์อัปเดตจุดนัดพบสำหรับวิ่งเทรลดอยอินทนนท์</h4>
+                      <div class="notification-meta">
+                        <span>เมื่อวาน • 18:40 น.</span>
+                        <span>หมวด: ข้อมูลทริป</span>
+                      </div>
+                      <p class="item-meta">กรุณามาถึงจุดรวมพลก่อนเวลา 04:30 น. และเตรียมไฟฉายคาดหัว รองเท้าเทรล และน้ำดื่มส่วนตัว</p>
+                      <div class="notification-actions">
+                        <a class="text-action" href="./notification-center.html">อ่านรายละเอียด</a>
+                      </div>
+                    </article>
+
+                    <article class="notification-item">
+                      <h4 class="item-title">ระบบแนะนำให้อัปเดตข้อมูลผู้ติดต่อฉุกเฉิน</h4>
+                      <div class="notification-meta">
+                        <span>26 พ.ค. 2026 • 14:05 น.</span>
+                        <span>หมวด: บัญชีสมาชิก</span>
+                      </div>
+                      <p class="item-meta">เพื่อความปลอดภัยระหว่างเข้าร่วมกิจกรรมกลางแจ้ง กรุณาตรวจสอบและบันทึกข้อมูลผู้ติดต่อฉุกเฉินในโปรไฟล์</p>
+                      <div class="notification-actions">
+                        <a class="text-action" href="./profile-settings.html">แก้ไขโปรไฟล์</a>
+                      </div>
+                    </article>
+                  </div>
+                </article>
+
+                <article class="panel-card" aria-labelledby="quick-overview-title">
+                  <div class="panel-head">
+                    <div class="panel-title-wrap">
+                      <p class="panel-kicker">Quick Overview</p>
+                      <h3 class="panel-title" id="quick-overview-title">ภาพรวมอย่างย่อ</h3>
+                    </div>
+                  </div>
+
+                  <div class="mini-overview">
+                    <div class="mini-row">
+                      <span class="mini-label">ชื่อสมาชิก</span>
+                      <strong class="mini-value">พิมพ์ชนก สุวรรณกิจ</strong>
+                    </div>
+                    <div class="mini-row">
+                      <span class="mini-label">อีเมล</span>
+                      <strong class="mini-value">pimchanok.s@tripmail.co</strong>
+                    </div>
+                    <div class="mini-row">
+                      <span class="mini-label">ทริปที่กำลังจะมาถึง</span>
+                      <strong class="mini-value">2 รายการ</strong>
+                    </div>
+                    <div class="mini-row">
+                      <span class="mini-label">ชำระเงินค้างดำเนินการ</span>
+                      <strong class="mini-value">1 รายการ</strong>
+                    </div>
+                    <div class="mini-row">
+                      <span class="mini-label">สิทธิ์การใช้งาน</span>
+                      <strong class="mini-value">สมาชิกนักท่องเที่ยว</strong>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </section>
+          </div>
+        </main>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <h3 class="footer-brand-name">Tripder</h3>
+          <p class="footer-text">แพลตฟอร์มจัดการทริปท่องเที่ยวแนวผจญภัยสำหรับนักเดินทางและผู้จัดทัวร์ขนาดเล็ก</p>
+          <p class="footer-text">ติดต่อทีมงาน: support@tripder.co</p>
+          <p class="footer-text">เวลาทำการ: ทุกวัน 09:00 - 18:00 น.</p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">เมนูสมาชิก</h4>
+          <div class="footer-links">
+            <a class="footer-link" href="./member-dashboard.html">แดชบอร์ดสมาชิก</a>
+            <a class="footer-link" href="./profile-settings.html">ตั้งค่าโปรไฟล์</a>
+            <a class="footer-link" href="./my-bookings.html">การจองของฉัน</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">บริการและการติดตาม</h4>
+          <div class="footer-links">
+            <a class="footer-link" href="./booking-detail-payment.html">รายละเอียดการจองและชำระเงิน</a>
+            <a class="footer-link" href="./organizer-upgrade-request.html">คำขออัปเกรดเป็นผู้จัดทัวร์</a>
+            <a class="footer-link" href="./notification-center.html">ศูนย์การแจ้งเตือน</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./shared.js"></script>
+</body>
+</html>

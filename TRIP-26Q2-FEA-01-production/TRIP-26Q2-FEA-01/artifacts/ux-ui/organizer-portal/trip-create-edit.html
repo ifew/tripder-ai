@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tripder Organizer Portal</title>
+  <meta name="description" content="เทมเพลตร่วมสำหรับพื้นที่ผู้จัดทริปของ Tripder" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Arial:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./shared.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">T</div>
+          <div class="brand-text">
+            <h1 class="brand-name">Tripder Organizer Portal</h1>
+            <p class="brand-tagline">ศูนย์กลางจัดการทริป จองทริป และรับชำระเงินสำหรับผู้จัดทัวร์</p>
+          </div>
+        </div>
+
+        <nav class="header-nav" aria-label="เมนูหลักพื้นที่ผู้จัด">
+          <a href="./organizer-dashboard.html">แดชบอร์ด</a>
+          <a href="./trip-list.html">รายการทริป</a>
+          <a href="./trip-create-edit.html">สร้าง/แก้ไขทริป</a>
+          <a href="./booking-management.html">การจอง</a>
+          <a href="./bank-account-and-promptpay.html">บัญชีรับเงิน</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="app-frame">
+      <aside class="sidebar">
+        <div class="sidebar-head">
+          <p class="sidebar-label">Organizer Area</p>
+          <h2 class="sidebar-title">เมนูการทำงาน</h2>
+          <p class="sidebar-desc">เข้าถึงทุกหน้าที่ใช้จัดการทริป ต้นทุน การจอง และข้อมูลนักท่องเที่ยว</p>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="เมนูนำทางพื้นที่ผู้จัดทริป">
+          <a class="nav-link" href="./organizer-dashboard.html">
+            <span class="nav-link-title">Organizer Dashboard</span>
+            <span class="nav-link-desc">สรุปภาพรวมการขายและการจัดการทริป</span>
+          </a>
+          <a class="nav-link" href="./trip-list.html">
+            <span class="nav-link-title">Trip List</span>
+            <span class="nav-link-desc">แสดงรายการทริปที่ผู้จัดสร้าง</span>
+          </a>
+          <a class="nav-link" href="./trip-create-edit.html">
+            <span class="nav-link-title">Trip Create / Edit</span>
+            <span class="nav-link-desc">สร้างและแก้ไขข้อมูลทริป</span>
+          </a>
+          <a class="nav-link" href="./cost-and-price-management.html">
+            <span class="nav-link-title">Cost &amp; Price Management</span>
+            <span class="nav-link-desc">จัดการต้นทุน ราคา รายได้ กำไร</span>
+          </a>
+          <a class="nav-link" href="./booking-management.html">
+            <span class="nav-link-title">Booking Management</span>
+            <span class="nav-link-desc">จัดการ booking ของแต่ละทริป</span>
+          </a>
+          <a class="nav-link" href="./traveler-detail-remarks.html">
+            <span class="nav-link-title">Traveler Detail / Remarks</span>
+            <span class="nav-link-desc">ดูข้อมูลเชิงลึกของนักท่องเที่ยวและ remark ภายใน</span>
+          </a>
+          <a class="nav-link" href="./bank-account-and-promptpay.html">
+            <span class="nav-link-title">Bank Account &amp; PromptPay</span>
+            <span class="nav-link-desc">จัดการข้อมูลรับเงินของผู้จัด</span>
+          </a>
+        </nav>
+      </aside>
+
+      <section class="content-panel">
+        <div class="content-topbar">
+          <div class="content-heading">
+            <span class="content-eyebrow">Tripder • พื้นที่ผู้จัดทริป</span>
+            <h2 class="content-title">เทมเพลตโครงสร้างหน้าร่วม</h2>
+            <p class="content-subtitle">ส่วนหัว เมนูนำทาง และส่วนท้ายจะคงรูปแบบเดียวกันทุกหน้าในระบบนี้</p>
+          </div>
+          <div class="content-status">พร้อมใช้งานสำหรับทุกหน้าภายในระบบ</div>
+        </div>
+
+        <main id="page-content">
+          <style>
+            #page-content{
+              background:#ffffff;
+            }
+            #page-content .trip-page{
+              --tp-black:#000000;
+              --tp-white:#ffffff;
+              --tp-gray:#6e767a;
+              --tp-steel:#b4bbbf;
+              --tp-brick:#d26132;
+              --tp-sand:#ddc69a;
+              --tp-surface:#f7f7f7;
+              --tp-line:rgba(0,0,0,.08);
+              --tp-shadow:0 24px 60px rgba(0,0,0,.08);
+              color:var(--tp-black);
+              font-family:Arial, Helvetica, sans-serif;
+              padding:28px;
+            }
+            #page-content .hero-band{
+              background:var(--tp-black);
+              color:var(--tp-white);
+              border-radius:24px;
+              padding:30px 32px;
+              display:grid;
+              grid-template-columns:1.4fr .9fr;
+              gap:20px;
+              overflow:hidden;
+              position:relative;
+            }
+            #page-content .hero-band::after{
+              content:"";
+              position:absolute;
+              inset:auto -60px -80px auto;
+              width:280px;
+              height:280px;
+              border-radius:50%;
+              background:rgba(221,198,154,.14);
+            }
+            #page-content .hero-kicker{
+              font-size:12px;
+              letter-spacing:.18em;
+              text-transform:uppercase;
+              color:var(--tp-sand);
+              margin:0 0 12px;
+            }
+            #page-content .hero-title{
+              margin:0;
+              font-size:40px;
+              line-height:1.05;
+              letter-spacing:-.03em;
+            }
+            #page-content .hero-subtitle{
+              margin:14px 0 0;
+              max-width:760px;
+              font-size:17px;
+              line-height:1.6;
+              color:rgba(255,255,255,.82);
+            }
+            #page-content .hero-meta{
+              display:grid;
+              grid-template-columns:repeat(2,minmax(0,1fr));
+              gap:12px;
+              align-content:start;
+            }
+            #page-content .meta-tile{
+              background:rgba(255,255,255,.04);
+              border:1px solid rgba(255,255,255,.1);
+              border-radius:18px;
+              padding:16px;
+              backdrop-filter:blur(8px);
+            }
+            #page-content .meta-label{
+              margin:0 0 6px;
+              font-size:12px;
+              color:rgba(255,255,255,.62);
+            }
+            #page-content .meta-value{
+              margin:0;
+              font-size:18px;
+              font-weight:700;
+            }
+            #page-content .page-grid{
+              display:grid;
+              grid-template-columns:minmax(0,1fr) 320px;
+              gap:22px;
+              margin-top:22px;
+            }
+            #page-content .stack{
+              display:grid;
+              gap:18px;
+            }
+            #page-content .panel{
+              background:var(--tp-white);
+              border:1px solid var(--tp-line);
+              border-radius:24px;
+              box-shadow:var(--tp-shadow);
+              overflow:hidden;
+            }
+            #page-content .panel-head{
+              display:flex;
+              justify-content:space-between;
+              align-items:flex-start;
+              gap:16px;
+              padding:22px 24px 0;
+            }
+            #page-content .panel-title{
+              margin:0;
+              font-size:24px;
+              letter-spacing:-.02em;
+            }
+            #page-content .panel-desc{
+              margin:6px 0 0;
+              color:var(--tp-gray);
+              font-size:15px;
+              line-height:1.6;
+            }
+            #page-content .panel-body{
+              padding:22px 24px 24px;
+            }
+            #page-content .chip{
+              display:inline-flex;
+              align-items:center;
+              gap:8px;
+              padding:9px 14px;
+              border-radius:999px;
+              font-size:13px;
+              font-weight:700;
+              white-space:nowrap;
+            }
+            #page-content .chip.draft{
+              background:rgba(221,198,154,.28);
+              color:var(--tp-black);
+              border:1px solid rgba(221,198,154,.6);
+            }
+            #page-content .chip.sale{
+              background:rgba(210,97,50,.12);
+              color:var(--tp-brick);
+              border:1px solid rgba(210,97,50,.28);
+            }
+            #page-content .form-grid{
+              display:grid;
+              grid-template-columns:repeat(2,minmax(0,1fr));
+              gap:18px 16px;
+            }
+            #page-content .field{
+              display:grid;
+              gap:8px;
+            }
+            #page-content .field.full{
+              grid-column:1 / -1;
+            }
+            #page-content label{
+              font-size:14px;
+              font-weight:700;
+              color:var(--tp-black);
+            }
+            #page-content .hint{
+              font-size:12px;
+              color:var(--tp-gray);
+              margin-top:-2px;
+            }
+            #page-content input,
+            #page-content select,
+            #page-content textarea{
+              width:100%;
+              border:1px solid var(--tp-steel);
+              border-radius:18px;
+              background:#fff;
+              padding:14px 16px;
+              font-size:15px;
+              color:var(--tp-black);
+              transition:border-color .2s ease, transform .2s ease, background-color .2s ease;
+              box-sizing:border-box;
+            }
+            #page-content textarea{
+              min-height:116px;
+              resize:vertical;
+            }
+            #page-content input:focus,
+            #page-content select:focus,
+            #page-content textarea:focus{
+              outline:none;
+              border-color:var(--tp-brick);
+              background:#fffdfa;
+            }
+            #page-content .inline-2,
+            #page-content .inline-3{
+              display:grid;
+              gap:12px;
+            }
+            #page-content .inline-2{grid-template-columns:repeat(2,minmax(0,1fr));}
+            #page-content .inline-3{grid-template-columns:repeat(3,minmax(0,1fr));}
+            #page-content .package-list,
+            #page-content .upload-list{
+              display:grid;
+              gap:14px;
+            }
+            #page-content .package-card,
+            #page-content .upload-card{
+              border:1px solid var(--tp-line);
+              border-radius:22px;
+              padding:18px;
+              background:linear-gradient(180deg,#fff 0%, #fbfbfb 100%);
+            }
+            #page-content .package-head,
+            #page-content .upload-head{
+              display:flex;
+              justify-content:space-between;
+              align-items:center;
+              gap:12px;
+              margin-bottom:14px;
+            }
+            #page-content .package-name,
+            #page-content .upload-name{
+              margin:0;
+              font-size:18px;
+              font-weight:700;
+            }
+            #page-content .ghost-btn,
+            #page-content .action-btn,
+            #page-content .danger-btn{
+              border:none;
+              border-radius:999px;
+              padding:12px 18px;
+              font-size:14px;
+              font-weight:700;
+              cursor:pointer;
+              transition:transform .2s ease, opacity .2s ease, background-color .2s ease;
+            }
+            #page-content .ghost-btn:active,
+            #page-content .action-btn:active,
+            #page-content .danger-btn:active{
+              transform:scale(.95);
+            }
+            #page-content .ghost-btn{
+              background:#fff;
+              color:var(--tp-black);
+              border:1px solid var(--tp-steel);
+            }
+            #page-content .action-btn{
+              background:var(--tp-brick);
+              color:var(--tp-white);
+            }
+            #page-content .danger-btn{
+              background:#111;
+              color:#fff;
+            }
+            #page-content .upload-grid{
+              display:grid;
+              grid-template-columns:140px 1fr;
+              gap:16px;
+              align-items:center;
+            }
+            #page-content .thumb{
+              aspect-ratio:1/1;
+              border-radius:20px;
+              background:
+                linear-gradient(180deg, rgba(0,0,0,.06), rgba(0,0,0,.18)),
+                var(--thumb, linear-gradient(135deg,#b4bbbf,#6e767a));
+              display:flex;
+              align-items:flex-end;
+              justify-content:flex-start;
+              color:#fff;
+              padding:14px;
+              font-weight:700;
+              letter-spacing:.02em;
+            }
+            #page-content .side-column{
+              display:grid;
+              gap:18px;
+              align-content:start;
+            }
+            #page-content .summary-list,
+            #page-content .status-list{
+              display:grid;
+              gap:12px;
+            }
+            #page-content .summary-item,
+            #page-content .status-item{
+              display:flex;
+              justify-content:space-between;
+              gap:12px;
+              padding:12px 0;
+              border-bottom:1px solid var(--tp-line);
+              font-size:14px;
+            }
+            #page-content .summary-item:last-child,
+            #page-content .status-item:last-child{
+              border-bottom:none;
+            }
+            #page-content .summary-item strong,
+            #page-content .status-item strong{
+              font-weight:700;
+            }
+            #page-content .cta-stack{
+              display:grid;
+              gap:12px;
+            }
+            #page-content .primary-cta,
+            #page-content .secondary-cta,
+            #page-content .dark-cta{
+              display:inline-flex;
+              align-items:center;
+              justify-content:center;
+              width:100%;
+              min-height:48px;
+              padding:14px 20px;
+              border-radius:999px;
+              text-decoration:none;
+              font-size:16px;
+              font-weight:700;
+              cursor:pointer;
+              transition:transform .2s ease, opacity .2s ease, background-color .2s ease, border-color .2s ease;
+              box-sizing:border-box;
+            }
+            #page-content .primary-cta:active,
+            #page-content .secondary-cta:active,
+            #page-content .dark-cta:active{
+              transform:scale(.95);
+            }
+            #page-content .primary-cta{
+              background:var(--tp-brick);
+              color:var(--tp-white);
+              border:none;
+            }
+            #page-content .secondary-cta{
+              background:#fff;
+              color:var(--tp-brick);
+              border:1px solid var(--tp-brick);
+            }
+            #page-content .dark-cta{
+              background:var(--tp-black);
+              color:var(--tp-white);
+              border:none;
+            }
+            #page-content .mini-note{
+              margin:14px 0 0;
+              font-size:12px;
+              line-height:1.6;
+              color:var(--tp-gray);
+            }
+            #page-content .progress{
+              display:grid;
+              gap:10px;
+            }
+            #page-content .progress-bar{
+              width:100%;
+              height:10px;
+              border-radius:999px;
+              background:#eceff0;
+              overflow:hidden;
+            }
+            #page-content .progress-fill{
+              width:72%;
+              height:100%;
+              border-radius:999px;
+              background:linear-gradient(90deg,var(--tp-brick),var(--tp-sand));
+            }
+            #page-content .tag-row{
+              display:flex;
+              flex-wrap:wrap;
+              gap:8px;
+            }
+            #page-content .tag{
+              display:inline-flex;
+              align-items:center;
+              padding:7px 12px;
+              border-radius:999px;
+              background:#f5f5f5;
+              color:#111;
+              font-size:13px;
+              border:1px solid var(--tp-line);
+            }
+            #page-content .map-frame{
+              border:1px solid var(--tp-line);
+              border-radius:22px;
+              overflow:hidden;
+              background:#fafafa;
+            }
+            #page-content .map-card{
+              min-height:220px;
+              background:
+                radial-gradient(circle at 20% 20%, rgba(210,97,50,.18), transparent 30%),
+                radial-gradient(circle at 80% 35%, rgba(221,198,154,.32), transparent 26%),
+                linear-gradient(135deg, #f4f4f4 0%, #e9ecee 100%);
+              position:relative;
+            }
+            #page-content .map-route,
+            #page-content .map-pin{
+              position:absolute;
+            }
+            #page-content .map-route{
+              left:16%;
+              top:56%;
+              width:60%;
+              height:2px;
+              background:var(--tp-black);
+              transform:rotate(-19deg);
+            }
+            #page-content .map-pin{
+              width:18px;
+              height:18px;
+              border-radius:50%;
+              background:var(--tp-brick);
+              border:3px solid #fff;
+              box-shadow:0 0 0 1px rgba(0,0,0,.08);
+            }
+            #page-content .map-pin.start{left:18%; top:60%;}
+            #page-content .map-pin.end{right:19%; top:34%;}
+            #page-content .map-caption{
+              padding:16px 18px;
+              display:flex;
+              justify-content:space-between;
+              gap:12px;
+              align-items:center;
+              flex-wrap:wrap;
+            }
+            #page-content .map-link{
+              color:var(--tp-brick);
+              font-weight:700;
+              text-decoration:none;
+            }
+            #page-content .sticky-actions{
+              position:sticky;
+              bottom:12px;
+              z-index:3;
+              margin-top:18px;
+              padding:14px;
+              border-radius:22px;
+              background:rgba(255,255,255,.92);
+              backdrop-filter:blur(14px);
+              border:1px solid var(--tp-line);
+              display:none;
+            }
+            #page-content .sticky-actions .cta-stack{
+              grid-template-columns:repeat(3,minmax(0,1fr));
+              display:grid;
+            }
+            @media (max-width: 1080px){
+              #page-content .page-grid{
+                grid-template-columns:1fr;
+              }
+              #page-content .side-column{
+                order:-1;
+              }
+            }
+            @media (max-width: 860px){
+              #page-content .hero-band{
+                grid-template-columns:1fr;
+              }
+              #page-content .form-grid,
+              #page-content .inline-2,
+              #page-content .inline-3,
+              #page-content .upload-grid{
+                grid-template-columns:1fr;
+              }
+              #page-content .hero-title{
+                font-size:32px;
+              }
+            }
+            @media (max-width: 640px){
+              #page-content .trip-page{
+                padding:16px;
+              }
+              #page-content .hero-band,
+              #page-content .panel-body{
+                padding-left:18px;
+                padding-right:18px;
+              }
+              #page-content .panel-head{
+                padding-left:18px;
+                padding-right:18px;
+              }
+              #page-content .hero-meta{
+                grid-template-columns:1fr;
+              }
+              #page-content .sticky-actions{
+                display:block;
+              }
+              #page-content .sticky-actions .cta-stack{
+                grid-template-columns:1fr;
+              }
+            }
+          </style>
+
+          <div class="trip-page">
+            <section class="hero-band" aria-label="ส่วนหัวหน้าสร้างและแก้ไขทริป">
+              <div>
+                <p class="hero-kicker">Trip Create / Edit</p>
+                <h1 class="hero-title">สร้างทริปผจญภัยให้น่าจอง<br>และพร้อมเปิดขายในไม่กี่ขั้นตอน</h1>
+                <p class="hero-subtitle">จัดการข้อมูลหลักทริป แพ็กเกจ รูปภาพ cut-off และลิงก์แผนที่ในหน้าเดียว สำหรับผู้จัดทัวร์ที่ต้องการเตรียมข้อมูลให้ครบก่อนแชร์ลิงก์จองให้ลูกค้า</p>
+              </div>
+              <div class="hero-meta">
+                <div class="meta-tile">
+                  <p class="meta-label">สถานะเอกสาร</p>
+                  <p class="meta-value">กำลังแก้ไข</p>
+                </div>
+                <div class="meta-tile">
+                  <p class="meta-label">ผู้เข้าถึง</p>
+                  <p class="meta-value">ผู้จัดทัวร์</p>
+                </div>
+                <div class="meta-tile">
+                  <p class="meta-label">อัปเดตล่าสุด</p>
+                  <p class="meta-value">27 พ.ค. 2026 • 14:35 น.</p>
+                </div>
+                <div class="meta-tile">
+                  <p class="meta-label">พร้อมเปิดขาย</p>
+                  <p class="meta-value">72%</p>
+                </div>
+              </div>
+            </section>
+
+            <div class="page-grid">
+              <div class="stack">
+                <section class="panel">
+                  <div class="panel-head">
+                    <div>
+                      <h2 class="panel-title">ข้อมูลหลักทริป</h2>
+                      <p class="panel-desc">ระบุชื่อทริป ประเภทกิจกรรม ช่วงเวลา จำนวนที่รับ ราคาขายต่อคน และรายละเอียดที่ใช้ประกาศขาย</p>
+                    </div>
+                    <span class="chip draft">แบบร่าง</span>
+                  </div>
+                  <div class="panel-body">
+                    <div class="form-grid">
+                      <div class="field full">
+                        <label for="trip-name">ชื่อทริป</label>
+                        <input id="trip-name" type="text" value="พิชิตดอยหลวงเชียงดาว 3 วัน 2 คืน • Trekking Adventure" />
+                      </div>
+
+                      <div class="field">
+                        <label for="trip-code">รหัสทริป</label>
+                        <input id="trip-code" type="text" value="CDO-TREK-2609" />
+                      </div>
+
+                      <div class="field">
+                        <label for="trip-type">ประเภทกิจกรรม</label>
+                        <select id="trip-type">
+                          <option selected>เดินป่า / Trekking</option>
+                          <option>ปีนเขา</option>
+                          <option>ดำน้ำ</option>
+                          <option>วิ่งเทรล</option>
+                        </select>
+                      </div>
+
+                      <div class="field">
+                        <label for="start-date">วันเริ่มทริป</label>
+                        <input id="start-date" type="date" value="2026-09-18" />
+                      </div>
+
+                      <div class="field">
+                        <label for="end-date">วันสิ้นสุดทริป</label>
+                        <input id="end-date" type="date" value="2026-09-20" />
+                      </div>
+
+                      <div class="field">
+                        <label for="meeting-point">จุดนัดพบ</label>
+                        <input id="meeting-point" type="text" value="ปั๊ม ปตท. แม่ริม จ.เชียงใหม่" />
+                      </div>
+
+                      <div class="field">
+                        <label for="province">จังหวัดหลัก</label>
+                        <input id="province" type="text" value="เชียงใหม่" />
+                      </div>
+
+                      <div class="field">
+                        <label for="capacity">จำนวนรับสูงสุด (คน)</label>
+                        <input id="capacity" type="number" value="18" />
+                      </div>
+
+                      <div class="field">
+                        <label for="min-join">จำนวนเปิดทริปขั้นต่ำ</label>
+                        <input id="min-join" type="number" value="10" />
+                      </div>
+
+                      <div class="field">
+                        <label for="price">ราคาขายต่อคน (บาท)</label>
+                        <input id="price" type="number" value="6900" />
+                      </div>
+
+                      <div class="field">
+                        <label for="deposit">มัดจำขั้นต่ำ (บาท)</label>
+                        <input id="deposit" type="number" value="3000" />
+                      </div>
+
+                      <div class="field full">
+                        <label for="short-desc">คำโปรยสั้นสำหรับหน้ารายการทริป</label>
+                        <textarea id="short-desc">เดินป่าพิชิตยอดดอยหลวงเชียงดาว พร้อมไกด์ท้องถิ่น อาหารครบ รถรับส่ง และทีมดูแลตลอดเส้นทาง เหมาะสำหรับนักเดินป่ามือใหม่ถึงระดับกลางที่ต้องการสัมผัสธรรมชาติแบบจริงจัง</textarea>
+                      </div>
+
+                      <div class="field full">
+                        <label for="trip-detail">รายละเอียดทริป</label>
+                        <textarea id="trip-detail">Day 1: ออกเดินทางจากเชียงใหม่ พบทีมงาน ตรวจอุปกรณ์ และเริ่มเดินเข้าพื้นที่แคมป์
+Day 2: Trekking ขึ้นสู่จุดชมวิวหลัก ชมพระอาทิตย์ขึ้นและทำกิจกรรมถ่ายภาพ
+Day 3: เดินลงจากเขา เดินทางกลับเชียงใหม่โดยสวัสดิภาพ
+
+สิ่งที่รวมในราคา: รถรับส่ง, ค่าลูกหาบส่วนกลาง, ค่าอาหาร 5 มื้อ, ทีมไกด์, ค่าธรรมเนียมเข้าอุทยาน
+สิ่งที่ไม่รวม: อุปกรณ์ส่วนตัว, ค่าเดินทางมาจุดนัดพบ, ประกันการเดินทางส่วนบุคคล</textarea>
+                      </div>
+
+                      <div class="field full">
+                        <label>แท็กทริป</label>
+                        <div class="tag-row" aria-label="แท็กที่เกี่ยวข้อง">
+                          <span class="tag">เดินป่า</span>
+                          <span class="tag">เชียงดาว</span>
+                          <span class="tag">มือใหม่ไปได้</span>
+                          <span class="tag">รับ 18 คน</span>
+                          <span class="tag">รวมอาหาร</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="panel">
+                  <div class="panel-head">
+                    <div>
+                      <h2 class="panel-title">แพ็กเกจ</h2>
+                      <p class="panel-desc">กำหนดรูปแบบการขายหลายแพ็กเกจ เช่น แพ็กเกจมาตรฐาน แพ็กเกจรวมอุปกรณ์ หรือแพ็กเกจห้องพักพิเศษ</p>
+                    </div>
+                    <button class="ghost-btn" type="button">+ เพิ่มแพ็กเกจ</button>
+                  </div>
+                  <div class="panel-body">
+                    <div class="package-list">
+                      <article class="package-card">
+                        <div class="package-head">
+                          <h3 class="package-name">แพ็กเกจมาตรฐาน</h3>
+                          <span class="chip sale">เปิดขาย</span>
+                        </div>
+                        <div class="inline-3">
+                          <div class="field">
+                            <label>ราคาขาย (บาท)</label>
+                            <input type="number" value="6900" />
+                          </div>
+                          <div class="field">
+                            <label>จำนวนที่เปิดขาย</label>
+                            <input type="number" value="12" />
+                          </div>
+                          <div class="field">
+                            <label>ลำดับการแสดงผล</label>
+                            <input type="number" value="1" />
+                          </div>
+                        </div>
+                        <div class="field" style="margin-top:12px;">
+                          <label>สิ่งที่รวมในแพ็กเกจ</label>
+                          <textarea>รถตู้ไป-กลับจากเชียงใหม่, อาหาร 5 มื้อ, ค่าเจ้าหน้าที่นำทาง, ค่าธรรมเนียมพื้นที่, เต็นท์ส่วนกลาง</textarea>
+                        </div>
+                      </article>
+
+                      <article class="package-card">
+                        <div class="package-head">
+                          <h3 class="package-name">แพ็กเกจพร้อมอุปกรณ์ส่วนตัว</h3>
+                          <button class="danger-btn" type="button">ลบแพ็กเกจ</button>
+                        </div>
+                        <div class="inline-3">
+                          <div class="field">
+                            <label>ราคาขาย (บาท)</label>
+                            <input type="number" value="8200" />
+                          </div>
+                          <div class="field">
+                            <label>จำนวนที่เปิดขาย</label>
+                            <input type="number" value="6" />
+                          </div>
+                          <div class="field">
+                            <label>ลำดับการแสดงผล</label>
+                            <input type="number" value="2" />
+                          </div>
+                        </div>
+                        <div class="field" style="margin-top:12px;">
+                          <label>สิ่งที่รวมในแพ็กเกจ</label>
+                          <textarea>รวมอุปกรณ์พื้นฐาน เช่น ถุงนอน แผ่นรองนอน ไฟฉายคาดหัว และไม้เท้าเดินป่า พร้อมรถรับส่ง อาหาร และทีมไกด์ครบชุด</textarea>
+                        </div>
+                      </article>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="panel">
+                  <div class="panel-head">
+                    <div>
+                      <h2 class="panel-title">รูปภาพทริป</h2>
+                      <p class="panel-desc">จัดการภาพหน้าปกและภาพประกอบสถานที่ท่องเที่ยว เพื่อช่วยเพิ่มความน่าสนใจบนหน้าค้นหาและหน้ารายละเอียดทริป</p>
+                    </div>
+                    <button class="action-btn" type="button">อัปโหลดรูปภาพ</button>
+                  </div>
+                  <div class="panel-body">
+                    <div class="upload-list">
+                      <article class="upload-card">
+                        <div class="upload-head">
+                          <h3 class="upload-name">ภาพหน้าปก</h3>
+                          <span class="chip sale">แนะนำ</span>
+                        </div>
+                        <div class="upload-grid">
+                          <div class="thumb" style="--thumb:linear-gradient(135deg,#42515b,#0b0f12);">เชียงดาว</div>
+                          <div class="stack" style="gap:10px;">
+                            <div class="field">
+                              <label>คำอธิบายภาพ</label>
+                              <input type="text" value="วิวพระอาทิตย์ขึ้นเหนือสันเขาดอยหลวงเชียงดาว" />
+                            </div>
+                            <div class="inline-2">
+                              <button class="ghost-btn" type="button">ตั้งเป็นภาพหลัก</button>
+                              <button class="danger-btn" type="button">ลบรูป</button>
+                            </div>
+                          </div>
+                        </div>
+                      </article>
+
+                      <article class="upload-card">
+                        <div class="upload-head">
+                          <h3 class="upload-name">ภาพกิจกรรมระหว่างทาง</h3>
+                          <span class="chip draft">ภาพรอง</span>
+                        </div>
+                        <div class="upload-grid">
+                          <div class="thumb" style="--thumb:linear-gradient(135deg,#8b6a58,#2f241f);">Trail</div>
+                          <div class="stack" style="gap:10px;">
+                            <div class="field">
+                              <label>คำอธิบายภาพ</label>
+                              <input type="text" value="เส้นทางเดินป่าช่วงเช้าและจุดพักระหว่างทาง" />
+                            </div>
+                            <div class="inline-2">
+                              <button class="ghost-btn" type="button">เปลี่ยนรูป</button>
+                              <button class="danger-btn" type="button">ลบรูป</button>
+                            </div>
+                          </div>
+                        </div>
+                      </article>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="panel">
+                  <div class="panel-head">
+                    <div>
+                      <h2 class="panel-title">Cut-off และการเปิดรับจอง</h2>
+                      <p class="panel-desc">กำหนดวันปิดรับจอง เวลา cut-off และเงื่อนไขยืนยันการเปิดทริปก่อนเริ่มขายจริง</p>
+                    </div>
+                    <span class="chip draft">รอตรวจสอบ</span>
+                  </div>
+                  <div class="panel-body">
+                    <div class="form-grid">
+                      <div class="field">
+                        <label for="cutoff-date">วันปิดรับจอง</label>
+                        <input id="cutoff-date" type="date" value="2026-09-10" />
+                      </div>
+                      <div class="field">
+                        <label for="cutoff-time">เวลา cut-off</label>
+                        <input id="cutoff-time" type="time" value="20:00" />
+                      </div>
+                      <div class="field">
+                        <label for="auto-open">สถานะการเปิดขาย</label>
+                        <select id="auto-open">
+                          <option selected>เปิดขายเมื่อกดอนุมัติ</option>
+                          <option>บันทึกเป็นฉบับร่าง</option>
+                          <option>เปิดขายอัตโนมัติ</option>
+                        </select>
+                      </div>
+                      <div class="field">
+                        <label for="waitlist">กรณีเต็มจำนวน</label>
+                        <select id="waitlist">
+                          <option selected>เปิดรับ Waiting List</option>
+                          <option>ปิดรับทันที</option>
+                        </select>
+                      </div>
+                      <div class="field full">
+                        <label for="cutoff-note">หมายเหตุเพิ่มเติม</label>
+                        <textarea id="cutoff-note">หากยอดจองไม่ถึง 10 คนภายในวันที่ 10 ก.ย. 2026 เวลา 20:00 น. ผู้จัดสามารถเลื่อนวันเดินทางหรือแจ้งยกเลิกพร้อมคืนเงินตามเงื่อนไขที่กำหนด</textarea>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="panel">
+                  <div class="panel-head">
+                    <div>
+                      <h2 class="panel-title">Map Link</h2>
+                      <p class="panel-desc">ใส่ลิงก์แผนที่สำหรับจุดนัดพบหรือจุดเริ่มเดินทาง เพื่อให้ผู้เดินทางเปิดนำทางได้ทันที</p>
+                    </div>
+                    <button class="ghost-btn" type="button">ตรวจสอบลิงก์</button>
+                  </div>
+                  <div class="panel-body">
+                    <div class="form-grid">
+                      <div class="field full">
+                        <label for="map-url">Google Maps / Map Link</label>
+                        <input id="map-url" type="url" value="https://maps.google.com/?q=PTT+Mae+Rim+Chiang+Mai" />
+                        <span class="hint">ตัวอย่าง: ลิงก์จุดนัดพบ ปั๊ม ปตท. แม่ริม จ.เชียงใหม่</span>
+                      </div>
+                    </div>
+
+                    <div class="map-frame" style="margin-top:18px;">
+                      <div class="map-card" aria-hidden="true">
+                        <div class="map-route"></div>
+                        <div class="map-pin start"></div>
+                        <div class="map-pin end"></div>
+                      </div>
+                      <div class="map-caption">
+                        <div>
+                          <strong>จุดนัดพบ:</strong> ปั๊ม ปตท. แม่ริม จ.เชียงใหม่
+                        </div>
+                        <a class="map-link" href="https://maps.google.com/?q=PTT+Mae+Rim+Chiang+Mai">เปิดแผนที่</a>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <div class="sticky-actions">
+                  <div class="cta-stack">
+                    <button class="primary-cta" type="button">บันทึก</button>
+                    <button class="secondary-cta" type="button">เปิดขาย</button>
+                    <button class="dark-cta" type="button">ปิดขาย</button>
+                  </div>
+                </div>
+              </div>
+
+              <aside class="side-column">
+                <section class="panel">
+                  <div class="panel-head">
+                    <div>
+                      <h2 class="panel-title">การดำเนินการ</h2>
+                      <p class="panel-desc">ปุ่มหลักสำหรับบันทึกและควบคุมสถานะการขายของทริป</p>
+                    </div>
+                  </div>
+                  <div class="panel-body">
+                    <div class="cta-stack">
+                      <button class="primary-cta" type="button">บันทึก</button>
+                      <button class="secondary-cta" type="button">เปิดขาย</button>
+                      <button class="dark-cta" type="button">ปิดขาย</button>
+                    </div>
+                    <p class="mini-note">เมื่อกดเปิดขาย ทริปจะพร้อมแสดงบนหน้าเว็บไซต์ให้นักท่องเที่ยวค้นหาและจองได้ทันทีตามเงื่อนไข cut-off ที่กำหนด</p>
+                  </div>
+                </section>
+
+                <section class="panel">
+                  <div class="panel-head">
+                    <div>
+                      <h2 class="panel-title">สรุปทริป</h2>
+                      <p class="panel-desc">ภาพรวมข้อมูลสำคัญก่อนเผยแพร่</p>
+                    </div>
+                  </div>
+                  <div class="panel-body">
+                    <div class="summary-list">
+                      <div class="summary-item"><span>ชื่อทริป</span><strong>เชียงดาว 3 วัน 2 คืน</strong></div>
+                      <div class="summary-item"><span>จำนวนรับ</span><strong>18 คน</strong></div>
+                      <div class="summary-item"><span>ราคาขายเริ่มต้น</span><strong>฿6,900</strong></div>
+                      <div class="summary-item"><span>วันเดินทาง</span><strong>18–20 ก.ย. 2026</strong></div>
+                      <div class="summary-item"><span>ปิดรับจอง</span><strong>10 ก.ย. 2026</strong></div>
+                      <div class="summary-item"><span>จุดนัดพบ</span><strong>แม่ริม, เชียงใหม่</strong></div>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="panel">
+                  <div class="panel-head">
+                    <div>
+                      <h2 class="panel-title">ความพร้อมก่อนเปิดขาย</h2>
+                      <p class="panel-desc">เช็กความครบถ้วนของข้อมูลที่จำเป็น</p>
+                    </div>
+                  </div>
+                  <div class="panel-body">
+                    <div class="progress">
+                      <strong>กรอกข้อมูลแล้ว 72%</strong>
+                      <div class="progress-bar" aria-hidden="true">
+                        <div class="progress-fill"></div>
+                      </div>
+                    </div>
+
+                    <div class="status-list" style="margin-top:16px;">
+                      <div class="status-item"><span>ข้อมูลหลักทริป</span><strong>ครบ</strong></div>
+                      <div class="status-item"><span>แพ็กเกจ</span><strong>ครบ</strong></div>
+                      <div class="status-item"><span>รูปภาพ</span><strong>2 รูป</strong></div>
+                      <div class="status-item"><span>Cut-off</span><strong>ครบ</strong></div>
+                      <div class="status-item"><span>Map Link</span><strong>ครบ</strong></div>
+                      <div class="status-item"><span>เชื่อมบัญชีรับเงิน</span><strong>รอตั้งค่า</strong></div>
+                    </div>
+
+                    <a class="map-link" style="display:inline-block; margin-top:16px;" href="./bank-account-and-promptpay.html">ไปตั้งค่าบัญชีรับเงิน →</a>
+                  </div>
+                </section>
+
+                <section class="panel">
+                  <div class="panel-head">
+                    <div>
+                      <h2 class="panel-title">ทางลัดที่เกี่ยวข้อง</h2>
+                      <p class="panel-desc">ทำงานต่อในหน้าที่เชื่อมโยงกับทริปนี้</p>
+                    </div>
+                  </div>
+                  <div class="panel-body">
+                    <div class="cta-stack">
+                      <a class="secondary-cta" href="./trip-list.html">ดูรายการทริป</a>
+                      <a class="secondary-cta" href="./cost-and-price-management.html">จัดการต้นทุน/ราคา</a>
+                      <a class="secondary-cta" href="./booking-management.html">ดูการจอง</a>
+                    </div>
+                  </div>
+                </section>
+              </aside>
+            </div>
+          </div>
+
+          <script>
+            (function () {
+              const root = document.getElementById('page-content');
+              if (!root) return;
+              const current = './trip-create-edit.html';
+
+              document.querySelectorAll('.sidebar .nav-link, .header-nav a').forEach(function(link){
+                const href = link.getAttribute('href');
+                if(href === current){
+                  link.setAttribute('aria-current', 'page');
+                  link.style.backgroundColor = 'rgba(210, 97, 50, 0.10)';
+                  link.style.borderColor = 'rgba(210, 97, 50, 0.30)';
+                }
+              });
+            })();
+          </script>
+        </main>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <h3>Tripder</h3>
+          <p>แพลตฟอร์มจัดการทริปผจญภัยสำหรับผู้จัดทัวร์ ไกด์ และผู้ประกอบการทัวร์ขนาดเล็ก</p>
+          <p>ออกแบบเพื่อให้การสร้างทริป รับจอง และติดตามการชำระเงินเป็นเรื่องง่ายในที่เดียว</p>
+        </div>
+
+        <div class="footer-meta">
+          <h4>ข้อมูลระบบ</h4>
+          <p>พื้นที่ระบบ: Organizer Portal</p>
+          <p>ผลิตภัณฑ์: TRIP</p>
+          <p>เวอร์ชัน: 0.0.1</p>
+        </div>
+
+        <div class="footer-contact">
+          <h4>ติดต่อ</h4>
+          <p>อีเมล: support@tripder.local</p>
+          <p>โทร: 02-000-0000</p>
+          <p>เวลาทำการ: จันทร์–ศุกร์ 09:00–18:00 น.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Tripder. ระบบสำหรับบริหารจัดการทริปและการจองของผู้จัดทัวร์
+      </div>
+    </footer>
+  </div>
+
+  <script src="./shared.js"></script>
+</body>
+</html>

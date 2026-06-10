@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tripder Admin Console</title>
+  <meta name="description" content="แม่แบบโครงสร้างกลางสำหรับพื้นที่จัดการระบบ Tripder" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./shared.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">TD</div>
+          <div class="brand-text">
+            <h1 class="brand-title">Tripder Admin Console</h1>
+            <p class="brand-subtitle">ศูนย์กลางกำกับดูแลระบบสำหรับทีมปฏิบัติการและอนุมัติผู้จัดทริป</p>
+          </div>
+        </div>
+        <div class="topbar-nav">
+          <span class="topbar-badge">พื้นที่ผู้ดูแลระบบ</span>
+          <span class="topbar-meta">แพลตฟอร์มจัดการทริปผจญภัย</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar">
+        <div class="sidebar-label">Admin Area</div>
+        <h2 class="sidebar-title">เมนูนำทางหลัก</h2>
+        <p class="sidebar-description">เข้าถึงทุกหน้าสำคัญในพื้นที่จัดการระบบด้วยโครงสร้างเดียวกันทุกหน้า</p>
+
+        <nav class="side-nav" aria-label="เมนูนำทางพื้นที่ผู้ดูแลระบบ">
+          <div class="nav-section-title">หน้าระบบ</div>
+
+          <a class="nav-link" href="./admin-dashboard.html" data-page="admin-dashboard.html">
+            <span class="nav-link-title">Admin Dashboard</span>
+            <span class="nav-link-desc">สรุปงานกำกับดูแลระบบ</span>
+          </a>
+
+          <a class="nav-link" href="./organizer-approval-queue.html" data-page="organizer-approval-queue.html">
+            <span class="nav-link-title">Organizer Approval Queue</span>
+            <span class="nav-link-desc">จัดการคำขออัปเกรดเป็นผู้จัด</span>
+          </a>
+
+          <a class="nav-link" href="./organizer-approval-detail.html" data-page="organizer-approval-detail.html">
+            <span class="nav-link-title">Organizer Approval Detail</span>
+            <span class="nav-link-desc">ตรวจรายละเอียดผู้สมัครเป็นผู้จัด</span>
+          </a>
+        </nav>
+      </aside>
+
+      <section class="content-panel" aria-label="พื้นที่เนื้อหาหลัก">
+        <div class="content-header">
+          <div class="content-eyebrow">Tripder · Admin Console</div>
+          <h2 class="content-title">แม่แบบหน้าระบบสำหรับงานดูแลและอนุมัติ</h2>
+          <p class="content-subtitle">ส่วนหัว เมนูนำทาง รูปแบบตัวอักษร สี และส่วนท้ายถูกกำหนดให้ใช้งานร่วมกันทุกหน้า เพื่อให้ประสบการณ์ใช้งานสม่ำเสมอและดูเป็นมืออาชีพ</p>
+        </div>
+
+        <main id="page-content">
+          <style>
+            #page-content{
+              --oa-black:#000000;
+              --oa-white:#ffffff;
+              --oa-cement:#6e767a;
+              --oa-steel:#b4bbbf;
+              --oa-orange:#d26132;
+              --oa-sand:#ddc69a;
+              --oa-border:rgba(110,118,122,.24);
+              --oa-soft:rgba(180,187,191,.16);
+              --oa-soft-2:rgba(221,198,154,.14);
+              --oa-success:#1f7a52;
+              color:var(--oa-black);
+              font-family:"DB Heavent","Noto Sans Thai",Arial,Helvetica,sans-serif;
+            }
+            #page-content *{box-sizing:border-box}
+            .oa-page{
+              display:grid;
+              gap:20px;
+              animation:oaFade .45s ease-out;
+            }
+            @keyframes oaFade{
+              from{opacity:0;transform:translateY(10px)}
+              to{opacity:1;transform:translateY(0)}
+            }
+            .oa-topbar{
+              display:flex;
+              justify-content:space-between;
+              align-items:flex-start;
+              gap:16px;
+              padding:24px 0 8px;
+              border-bottom:1px solid var(--oa-border);
+            }
+            .oa-breadcrumb{
+              display:flex;
+              align-items:center;
+              gap:8px;
+              flex-wrap:wrap;
+              font-size:13px;
+              color:var(--oa-cement);
+              margin-bottom:10px;
+            }
+            .oa-breadcrumb a{
+              color:var(--oa-cement);
+              text-decoration:none;
+              transition:.2s ease;
+            }
+            .oa-breadcrumb a:hover{color:var(--oa-orange)}
+            .oa-title{
+              margin:0;
+              font-size:36px;
+              line-height:1.05;
+              letter-spacing:-.02em;
+              color:var(--oa-black);
+              font-weight:900;
+            }
+            .oa-subtitle{
+              margin:10px 0 0;
+              max-width:760px;
+              font-size:16px;
+              line-height:1.7;
+              color:var(--oa-cement);
+            }
+            .oa-status-stack{
+              display:grid;
+              gap:10px;
+              min-width:240px;
+            }
+            .oa-chip-row{
+              display:flex;
+              justify-content:flex-end;
+              gap:8px;
+              flex-wrap:wrap;
+            }
+            .oa-chip{
+              padding:8px 14px;
+              border-radius:999px;
+              font-size:13px;
+              font-weight:700;
+              letter-spacing:.02em;
+              border:1px solid var(--oa-border);
+              background:var(--oa-white);
+              color:var(--oa-black);
+            }
+            .oa-chip.is-pending{
+              background:var(--oa-soft-2);
+              border-color:rgba(210,97,50,.25);
+              color:var(--oa-orange);
+            }
+            .oa-chip.is-priority{
+              background:var(--oa-black);
+              color:var(--oa-white);
+              border-color:var(--oa-black);
+            }
+            .oa-summary{
+              display:grid;
+              grid-template-columns:repeat(4,minmax(0,1fr));
+              gap:12px;
+            }
+            .oa-stat{
+              padding:16px 18px;
+              border:1px solid var(--oa-border);
+              background:linear-gradient(180deg,var(--oa-white),#fafafa);
+              min-height:88px;
+              transition:transform .18s ease,border-color .18s ease,background .18s ease;
+            }
+            .oa-stat:hover{
+              transform:translateY(-2px);
+              border-color:rgba(210,97,50,.35);
+              background:linear-gradient(180deg,#fff,#f8f4ef);
+            }
+            .oa-stat-label{
+              display:block;
+              font-size:13px;
+              color:var(--oa-cement);
+              margin-bottom:10px;
+            }
+            .oa-stat-value{
+              display:block;
+              font-size:22px;
+              font-weight:800;
+              line-height:1.2;
+              color:var(--oa-black);
+            }
+            .oa-layout{
+              display:grid;
+              grid-template-columns:minmax(0,1.55fr) minmax(320px,.95fr);
+              gap:20px;
+              align-items:start;
+            }
+            .oa-section{
+              border:1px solid var(--oa-border);
+              background:var(--oa-white);
+              overflow:hidden;
+            }
+            .oa-section + .oa-section{margin-top:20px}
+            .oa-section-head{
+              display:flex;
+              justify-content:space-between;
+              align-items:center;
+              gap:16px;
+              padding:18px 20px;
+              background:var(--oa-black);
+              color:var(--oa-white);
+            }
+            .oa-section-title{
+              margin:0;
+              font-size:20px;
+              font-weight:800;
+              letter-spacing:-.01em;
+            }
+            .oa-section-desc{
+              margin:4px 0 0;
+              font-size:13px;
+              color:rgba(255,255,255,.72);
+            }
+            .oa-section-body{
+              padding:20px;
+            }
+            .oa-profile{
+              display:grid;
+              grid-template-columns:120px minmax(0,1fr);
+              gap:20px;
+              align-items:start;
+            }
+            .oa-avatar{
+              width:120px;
+              height:120px;
+              border-radius:50%;
+              background:
+                linear-gradient(135deg, rgba(221,198,154,.55), rgba(210,97,50,.18)),
+                #f5f1ea;
+              display:grid;
+              place-items:center;
+              font-size:42px;
+              font-weight:900;
+              color:var(--oa-black);
+              border:1px solid rgba(210,97,50,.25);
+            }
+            .oa-grid{
+              display:grid;
+              grid-template-columns:repeat(2,minmax(0,1fr));
+              gap:14px 16px;
+            }
+            .oa-field{
+              padding:14px 16px;
+              background:var(--oa-soft);
+              border:1px solid transparent;
+              transition:.2s ease;
+            }
+            .oa-field:hover{
+              border-color:rgba(210,97,50,.22);
+              background:rgba(221,198,154,.12);
+            }
+            .oa-field-label{
+              display:block;
+              font-size:12px;
+              text-transform:uppercase;
+              letter-spacing:.08em;
+              color:var(--oa-cement);
+              margin-bottom:8px;
+            }
+            .oa-field-value{
+              display:block;
+              font-size:16px;
+              line-height:1.55;
+              color:var(--oa-black);
+              font-weight:700;
+            }
+            .oa-note{
+              margin-top:16px;
+              padding:16px 18px;
+              border-left:4px solid var(--oa-orange);
+              background:rgba(221,198,154,.16);
+              color:var(--oa-black);
+              font-size:15px;
+              line-height:1.7;
+            }
+            .oa-doc-list{
+              display:grid;
+              gap:14px;
+            }
+            .oa-doc-card{
+              border:1px solid var(--oa-border);
+              background:linear-gradient(180deg,#fff,#fcfcfc);
+              transition:transform .18s ease,border-color .18s ease;
+            }
+            .oa-doc-card:hover{
+              transform:translateY(-2px);
+              border-color:rgba(210,97,50,.34);
+            }
+            .oa-doc-head{
+              display:flex;
+              justify-content:space-between;
+              align-items:center;
+              gap:12px;
+              padding:16px 18px;
+              border-bottom:1px solid var(--oa-border);
+            }
+            .oa-doc-title{
+              margin:0;
+              font-size:17px;
+              font-weight:800;
+              color:var(--oa-black);
+            }
+            .oa-doc-meta{
+              margin:4px 0 0;
+              font-size:13px;
+              color:var(--oa-cement);
+            }
+            .oa-doc-badge{
+              padding:7px 12px;
+              border-radius:999px;
+              font-size:12px;
+              font-weight:800;
+              background:rgba(31,122,82,.12);
+              color:var(--oa-success);
+              white-space:nowrap;
+            }
+            .oa-doc-preview{
+              padding:18px;
+              display:grid;
+              grid-template-columns:160px minmax(0,1fr);
+              gap:18px;
+            }
+            .oa-thumbnail{
+              aspect-ratio:4/3;
+              border:1px solid var(--oa-border);
+              background:
+                linear-gradient(180deg,rgba(221,198,154,.18),rgba(180,187,191,.1)),
+                repeating-linear-gradient(
+                  135deg,
+                  rgba(110,118,122,.08) 0,
+                  rgba(110,118,122,.08) 10px,
+                  transparent 10px,
+                  transparent 20px
+                );
+              display:grid;
+              place-items:center;
+              color:var(--oa-cement);
+              font-weight:800;
+              font-size:14px;
+              text-align:center;
+              padding:12px;
+            }
+            .oa-doc-info{
+              display:grid;
+              gap:10px;
+              align-content:start;
+            }
+            .oa-doc-info-row{
+              display:grid;
+              grid-template-columns:140px minmax(0,1fr);
+              gap:12px;
+              font-size:14px;
+            }
+            .oa-doc-info-row span:first-child{color:var(--oa-cement)}
+            .oa-doc-actions{
+              display:flex;
+              gap:10px;
+              flex-wrap:wrap;
+              margin-top:8px;
+            }
+            .oa-btn{
+              appearance:none;
+              border:none;
+              text-decoration:none;
+              display:inline-flex;
+              align-items:center;
+              justify-content:center;
+              gap:8px;
+              min-height:44px;
+              padding:11px 18px;
+              font-family:"DB Heavent","Noto Sans Thai",Arial,Helvetica,sans-serif;
+              font-size:15px;
+              font-weight:800;
+              cursor:pointer;
+              transition:transform .16s ease,background .16s ease,color .16s ease,border-color .16s ease,opacity .16s ease;
+            }
+            .oa-btn:active{transform:scale(.97)}
+            .oa-btn-primary{
+              background:var(--oa-orange);
+              color:var(--oa-white);
+            }
+            .oa-btn-primary:hover{background:#b9542d}
+            .oa-btn-secondary{
+              background:var(--oa-black);
+              color:var(--oa-white);
+            }
+            .oa-btn-secondary:hover{background:#1f1f1f}
+            .oa-btn-ghost{
+              background:var(--oa-white);
+              color:var(--oa-black);
+              border:1px solid var(--oa-border);
+            }
+            .oa-btn-ghost:hover{
+              border-color:rgba(210,97,50,.4);
+              color:var(--oa-orange);
+            }
+            .oa-btn-soft{
+              background:var(--oa-soft-2);
+              color:var(--oa-orange);
+              border:1px solid rgba(210,97,50,.18);
+            }
+            .oa-side{
+              display:grid;
+              gap:20px;
+            }
+            .oa-panel{
+              border:1px solid var(--oa-border);
+              background:var(--oa-white);
+            }
+            .oa-panel-head{
+              padding:16px 18px;
+              border-bottom:1px solid var(--oa-border);
+              background:rgba(0,0,0,.02);
+            }
+            .oa-panel-title{
+              margin:0;
+              font-size:18px;
+              font-weight:800;
+              color:var(--oa-black);
+            }
+            .oa-panel-body{
+              padding:18px;
+            }
+            .oa-timeline{
+              display:grid;
+              gap:14px;
+              position:relative;
+            }
+            .oa-timeline-item{
+              position:relative;
+              padding-left:18px;
+            }
+            .oa-timeline-item::before{
+              content:"";
+              position:absolute;
+              left:0;
+              top:8px;
+              width:8px;
+              height:8px;
+              border-radius:50%;
+              background:var(--oa-orange);
+            }
+            .oa-timeline-item::after{
+              content:"";
+              position:absolute;
+              left:3px;
+              top:20px;
+              bottom:-16px;
+              width:1px;
+              background:var(--oa-border);
+            }
+            .oa-timeline-item:last-child::after{display:none}
+            .oa-time{
+              display:block;
+              font-size:12px;
+              color:var(--oa-cement);
+              margin-bottom:4px;
+            }
+            .oa-event{
+              font-size:15px;
+              font-weight:700;
+              color:var(--oa-black);
+            }
+            .oa-helper{
+              margin-top:4px;
+              font-size:13px;
+              color:var(--oa-cement);
+              line-height:1.6;
+            }
+            .oa-checklist{
+              display:grid;
+              gap:10px;
+            }
+            .oa-check{
+              display:flex;
+              align-items:flex-start;
+              gap:10px;
+              font-size:15px;
+              line-height:1.6;
+              color:var(--oa-black);
+            }
+            .oa-check-mark{
+              width:22px;
+              height:22px;
+              border-radius:50%;
+              display:grid;
+              place-items:center;
+              background:rgba(31,122,82,.12);
+              color:var(--oa-success);
+              font-size:12px;
+              font-weight:900;
+              flex:0 0 22px;
+              margin-top:1px;
+            }
+            .oa-sticky-actions{
+              position:sticky;
+              bottom:0;
+              padding:16px 0 0;
+              background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.92) 30%,rgba(255,255,255,1) 100%);
+            }
+            .oa-action-bar{
+              display:flex;
+              justify-content:space-between;
+              align-items:center;
+              gap:16px;
+              padding:16px 18px;
+              border:1px solid var(--oa-border);
+              backdrop-filter:blur(10px);
+              background:rgba(255,255,255,.92);
+            }
+            .oa-action-text{
+              font-size:14px;
+              color:var(--oa-cement);
+              line-height:1.6;
+            }
+            .oa-action-group{
+              display:flex;
+              gap:10px;
+              flex-wrap:wrap;
+              justify-content:flex-end;
+            }
+            @media (max-width: 1024px){
+              .oa-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+              .oa-layout{grid-template-columns:1fr}
+            }
+            @media (max-width: 720px){
+              .oa-topbar{flex-direction:column}
+              .oa-chip-row{justify-content:flex-start}
+              .oa-title{font-size:29px}
+              .oa-profile{grid-template-columns:1fr}
+              .oa-grid{grid-template-columns:1fr}
+              .oa-doc-preview{grid-template-columns:1fr}
+              .oa-doc-info-row{grid-template-columns:1fr}
+              .oa-summary{grid-template-columns:1fr}
+              .oa-action-bar{flex-direction:column;align-items:stretch}
+              .oa-action-group{justify-content:stretch}
+              .oa-action-group .oa-btn{width:100%}
+            }
+          </style>
+
+          <div class="oa-page">
+            <section class="oa-topbar" aria-label="ส่วนสรุปรายการคำขอ">
+              <div>
+                <nav class="oa-breadcrumb" aria-label="เส้นทางการนำทาง">
+                  <a href="./admin-dashboard.html">Admin Dashboard</a>
+                  <span>•</span>
+                  <a href="./organizer-approval-queue.html">Organizer Approval Queue</a>
+                  <span>•</span>
+                  <span aria-current="page">Organizer Approval Detail</span>
+                </nav>
+                <h3 class="oa-title">ตรวจรายละเอียดผู้สมัครเป็นผู้จัด</h3>
+                <p class="oa-subtitle">ตรวจสอบข้อมูลส่วนตัว เอกสารยืนยันตัวตน เอกสารใบอนุญาต และสมุดบัญชีของผู้สมัครก่อนอนุมัติสิทธิ์เป็นผู้จัดทริปบนแพลตฟอร์ม Tripder</p>
+              </div>
+              <div class="oa-status-stack">
+                <div class="oa-chip-row">
+                  <span class="oa-chip is-pending">รอการอนุมัติ</span>
+                  <span class="oa-chip is-priority">Priority สูง</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="oa-summary" aria-label="ข้อมูลสรุปคำขอ">
+              <div class="oa-stat">
+                <span class="oa-stat-label">รหัสคำขอ</span>
+                <span class="oa-stat-value">ORG-APP-260527-014</span>
+              </div>
+              <div class="oa-stat">
+                <span class="oa-stat-label">วันที่ส่งคำขอ</span>
+                <span class="oa-stat-value">27 พ.ค. 2569</span>
+              </div>
+              <div class="oa-stat">
+                <span class="oa-stat-label">ประเภทธุรกิจ</span>
+                <span class="oa-stat-value">ไกด์ / ผู้จัดทริปอิสระ</span>
+              </div>
+              <div class="oa-stat">
+                <span class="oa-stat-label">สถานะตรวจเอกสาร</span>
+                <span class="oa-stat-value">ครบ 4/4 รายการ</span>
+              </div>
+            </section>
+
+            <div class="oa-layout">
+              <div>
+                <section class="oa-section" aria-labelledby="applicant-info-title">
+                  <div class="oa-section-head">
+                    <div>
+                      <h4 class="oa-section-title" id="applicant-info-title">ข้อมูลผู้สมัคร</h4>
+                      <p class="oa-section-desc">รายละเอียดโปรไฟล์และข้อมูลติดต่อสำหรับการตรวจสอบตัวตน</p>
+                    </div>
+                  </div>
+                  <div class="oa-section-body">
+                    <div class="oa-profile">
+                      <div class="oa-avatar" aria-hidden="true">วศ</div>
+                      <div>
+                        <div class="oa-grid">
+                          <div class="oa-field">
+                            <span class="oa-field-label">ชื่อ - นามสกุล</span>
+                            <span class="oa-field-value">วศิน ธรรมรุ่งเรือง</span>
+                          </div>
+                          <div class="oa-field">
+                            <span class="oa-field-label">ชื่อแสดงบนแพลตฟอร์ม</span>
+                            <span class="oa-field-value">Wasin Outdoor Guide</span>
+                          </div>
+                          <div class="oa-field">
+                            <span class="oa-field-label">อีเมล</span>
+                            <span class="oa-field-value">wasin.guide@example.com</span>
+                          </div>
+                          <div class="oa-field">
+                            <span class="oa-field-label">เบอร์โทรศัพท์</span>
+                            <span class="oa-field-value">089-462-7814</span>
+                          </div>
+                          <div class="oa-field">
+                            <span class="oa-field-label">จังหวัดที่ดำเนินงานหลัก</span>
+                            <span class="oa-field-value">เชียงใหม่</span>
+                          </div>
+                          <div class="oa-field">
+                            <span class="oa-field-label">แนวทริปที่เชี่ยวชาญ</span>
+                            <span class="oa-field-value">เดินป่า, ปีนเขา, วิ่งเทรล</span>
+                          </div>
+                          <div class="oa-field">
+                            <span class="oa-field-label">ช่องทางสมัครสมาชิก</span>
+                            <span class="oa-field-value">Google</span>
+                          </div>
+                          <div class="oa-field">
+                            <span class="oa-field-label">ประสบการณ์จัดทริป</span>
+                            <span class="oa-field-value">5 ปี</span>
+                          </div>
+                        </div>
+                        <div class="oa-note">
+                          ผู้สมัครระบุว่ามีประสบการณ์พานักท่องเที่ยวเดินป่ากลุ่มเล็ก 8–20 คน และเคยจัดทริปเส้นทางดอยหลวงเชียงดาว, อินทนนท์ และเส้นทางวิ่งเทรลในภาคเหนือ โดยต้องการใช้ระบบเพื่อรวมการจองและตรวจสอบการชำระเงินในที่เดียว
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="oa-section" aria-labelledby="document-title">
+                  <div class="oa-section-head">
+                    <div>
+                      <h4 class="oa-section-title" id="document-title">เอกสารประกอบการอนุมัติ</h4>
+                      <p class="oa-section-desc">ตรวจสอบไฟล์แนบสำคัญก่อนพิจารณาอนุมัติหรือปฏิเสธ</p>
+                    </div>
+                  </div>
+                  <div class="oa-section-body">
+                    <div class="oa-doc-list">
+                      <article class="oa-doc-card" aria-labelledby="doc-id-card-title">
+                        <div class="oa-doc-head">
+                          <div>
+                            <h5 class="oa-doc-title" id="doc-id-card-title">เอกสารยืนยันตัวตน</h5>
+                            <p class="oa-doc-meta">บัตรประชาชนผู้สมัคร · อัปโหลดล่าสุด 27 พ.ค. 2569 เวลา 10:14 น.</p>
+                          </div>
+                          <span class="oa-doc-badge">ตรวจครบถ้วน</span>
+                        </div>
+                        <div class="oa-doc-preview">
+                          <div class="oa-thumbnail">ตัวอย่างเอกสาร<br>บัตรประชาชน</div>
+                          <div class="oa-doc-info">
+                            <div class="oa-doc-info-row"><span>ชื่อในเอกสาร</span><span>วศิน ธรรมรุ่งเรือง</span></div>
+                            <div class="oa-doc-info-row"><span>เลขบัตร</span><span>1-5032-01XXX-45-8</span></div>
+                            <div class="oa-doc-info-row"><span>วันหมดอายุ</span><span>12 ก.ย. 2573</span></div>
+                            <div class="oa-doc-info-row"><span>ผลตรวจเบื้องต้น</span><span>ข้อมูลตรงกับโปรไฟล์สมาชิก</span></div>
+                            <div class="oa-doc-actions">
+                              <button class="oa-btn oa-btn-ghost" type="button">ดูไฟล์เต็ม</button>
+                              <button class="oa-btn oa-btn-soft" type="button">ดาวน์โหลด</button>
+                            </div>
+                          </div>
+                        </div>
+                      </article>
+
+                      <article class="oa-doc-card" aria-labelledby="doc-license-title">
+                        <div class="oa-doc-head">
+                          <div>
+                            <h5 class="oa-doc-title" id="doc-license-title">เอกสารใบอนุญาต</h5>
+                            <p class="oa-doc-meta">ใบอนุญาตมัคคุเทศก์ / เอกสารรับรองการประกอบกิจกรรมท่องเที่ยว</p>
+                          </div>
+                          <span class="oa-doc-badge">ตรวจครบถ้วน</span>
+                        </div>
+                        <div class="oa-doc-preview">
+                          <div class="oa-thumbnail">ตัวอย่างเอกสาร<br>ใบอนุญาต</div>
+                          <div class="oa-doc-info">
+                            <div class="oa-doc-info-row"><span>เลขที่ใบอนุญาต</span><span>TAT-GD-26-41872</span></div>
+                            <div class="oa-doc-info-row"><span>หน่วยงานออกเอกสาร</span><span>การท่องเที่ยวแห่งประเทศไทย</span></div>
+                            <div class="oa-doc-info-row"><span>วันออกเอกสาร</span><span>08 ม.ค. 2568</span></div>
+                            <div class="oa-doc-info-row"><span>วันสิ้นสุด</span><span>07 ม.ค. 2571</span></div>
+                            <div class="oa-doc-info-row"><span>ผลตรวจเบื้องต้น</span><span>ยังไม่หมดอายุ และข้อมูลผู้ถือเอกสารถูกต้อง</span></div>
+                            <div class="oa-doc-actions">
+                              <button class="oa-btn oa-btn-ghost" type="button">ดูไฟล์เต็ม</button>
+                              <button class="oa-btn oa-btn-soft" type="button">ดาวน์โหลด</button>
+                            </div>
+                          </div>
+                        </div>
+                      </article>
+
+                      <article class="oa-doc-card" aria-labelledby="doc-bank-title">
+                        <div class="oa-doc-head">
+                          <div>
+                            <h5 class="oa-doc-title" id="doc-bank-title">สมุดบัญชี</h5>
+                            <p class="oa-doc-meta">หน้าสมุดบัญชีสำหรับรับชำระเงินจากนักท่องเที่ยว</p>
+                          </div>
+                          <span class="oa-doc-badge">ตรวจครบถ้วน</span>
+                        </div>
+                        <div class="oa-doc-preview">
+                          <div class="oa-thumbnail">ตัวอย่างเอกสาร<br>สมุดบัญชี</div>
+                          <div class="oa-doc-info">
+                            <div class="oa-doc-info-row"><span>ธนาคาร</span><span>ธนาคารกสิกรไทย</span></div>
+                            <div class="oa-doc-info-row"><span>ชื่อบัญชี</span><span>วศิน ธรรมรุ่งเรือง</span></div>
+                            <div class="oa-doc-info-row"><span>เลขบัญชี</span><span>123-4-56789-0</span></div>
+                            <div class="oa-doc-info-row"><span>พร้อมเพย์</span><span>ผูกกับเบอร์ 089-462-7814</span></div>
+                            <div class="oa-doc-info-row"><span>ผลตรวจเบื้องต้น</span><span>ชื่อบัญชีตรงกับข้อมูลผู้สมัคร</span></div>
+                            <div class="oa-doc-actions">
+                              <button class="oa-btn oa-btn-ghost" type="button">ดูไฟล์เต็ม</button>
+                              <button class="oa-btn oa-btn-soft" type="button">ดาวน์โหลด</button>
+                            </div>
+                          </div>
+                        </div>
+                      </article>
+                    </div>
+                  </div>
+                </section>
+              </div>
+
+              <aside class="oa-side">
+                <section class="oa-panel" aria-labelledby="review-title">
+                  <div class="oa-panel-head">
+                    <h4 class="oa-panel-title" id="review-title">สถานะการตรวจสอบ</h4>
+                  </div>
+                  <div class="oa-panel-body">
+                    <div class="oa-timeline">
+                      <div class="oa-timeline-item">
+                        <span class="oa-time">27 พ.ค. 2569 · 09:42 น.</span>
+                        <div class="oa-event">ส่งคำขออัปเกรดเป็นผู้จัด</div>
+                        <div class="oa-helper">ผู้สมัครกรอกข้อมูลโปรไฟล์และแนบเอกสารครบทุกประเภท</div>
+                      </div>
+                      <div class="oa-timeline-item">
+                        <span class="oa-time">27 พ.ค. 2569 · 10:18 น.</span>
+                        <div class="oa-event">ระบบรับเอกสารและสร้างรายการตรวจสอบ</div>
+                        <div class="oa-helper">จัดเก็บข้อมูลยืนยันตัวตน ใบอนุญาต และบัญชีธนาคารเรียบร้อย</div>
+                      </div>
+                      <div class="oa-timeline-item">
+                        <span class="oa-time">27 พ.ค. 2569 · 14:05 น.</span>
+                        <div class="oa-event">รอเจ้าหน้าที่ Admin พิจารณา</div>
+                        <div class="oa-helper">ยังไม่มีการบันทึกหมายเหตุการปฏิเสธหรือขอเอกสารเพิ่มเติม</div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="oa-panel" aria-labelledby="checklist-title">
+                  <div class="oa-panel-head">
+                    <h4 class="oa-panel-title" id="checklist-title">เช็กลิสต์ก่อนอนุมัติ</h4>
+                  </div>
+                  <div class="oa-panel-body">
+                    <div class="oa-checklist">
+                      <div class="oa-check">
+                        <span class="oa-check-mark">✓</span>
+                        <span>ชื่อ-นามสกุลในโปรไฟล์ตรงกับเอกสารยืนยันตัวตน</span>
+                      </div>
+                      <div class="oa-check">
+                        <span class="oa-check-mark">✓</span>
+                        <span>เอกสารใบอนุญาตยังไม่หมดอายุ</span>
+                      </div>
+                      <div class="oa-check">
+                        <span class="oa-check-mark">✓</span>
+                        <span>ชื่อบัญชีธนาคารตรงกับผู้สมัคร</span>
+                      </div>
+                      <div class="oa-check">
+                        <span class="oa-check-mark">✓</span>
+                        <span>ข้อมูลติดต่อครบถ้วนสำหรับการติดต่อกลับ</span>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="oa-panel" aria-labelledby="admin-note-title">
+                  <div class="oa-panel-head">
+                    <h4 class="oa-panel-title" id="admin-note-title">หมายเหตุสำหรับผู้ดูแล</h4>
+                  </div>
+                  <div class="oa-panel-body">
+                    <div class="oa-note" style="margin-top:0">
+                      หากปฏิเสธคำขอ ควรระบุเหตุผลให้ชัดเจน เช่น เอกสารไม่ชัดเจน, ข้อมูลไม่ตรงกัน, หรือใบอนุญาตหมดอายุ เพื่อให้ผู้สมัครสามารถแก้ไขและส่งคำขอใหม่ได้ถูกต้อง
+                    </div>
+                  </div>
+                </section>
+              </aside>
+            </div>
+
+            <div class="oa-sticky-actions">
+              <div class="oa-action-bar">
+                <div class="oa-action-text">
+                  คำขอนี้อยู่ในสถานะ <strong>รอการอนุมัติ</strong> · โปรดตรวจสอบความครบถ้วนของเอกสารก่อนดำเนินการ
+                </div>
+                <div class="oa-action-group">
+                  <a class="oa-btn oa-btn-ghost" href="./organizer-approval-queue.html">กลับรายการ</a>
+                  <button class="oa-btn oa-btn-secondary" type="button">ปฏิเสธ</button>
+                  <button class="oa-btn oa-btn-primary" type="button">อนุมัติ</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div>
+          <h3 class="footer-brand-title">Tripder</h3>
+          <p class="footer-text">แพลตฟอร์มรวมทริปท่องเที่ยวแนวผจญภัยสำหรับผู้จัดทริป ไกด์ และนักเดินทางที่ต้องการประสบการณ์จองทริปที่ชัดเจน จัดการง่าย และเชื่อถือได้</p>
+        </div>
+        <div>
+          <h4 class="footer-heading">ข้อมูลติดต่อ</h4>
+          <ul class="footer-list">
+            <li>อีเมล: support@tripder.local</li>
+            <li>โทร: 02-000-0000</li>
+            <li>เวลาทำการ: จันทร์–ศุกร์ 09:00–18:00 น.</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">ศูนย์ปฏิบัติการ</h4>
+          <ul class="footer-list">
+            <li>Admin Console สำหรับงานกำกับดูแล</li>
+            <li>ตรวจสอบคำขอผู้จัดและสถานะระบบ</li>
+            <li>ใช้งานร่วมกันทุกหน้าด้วยมาตรฐานเดียวกัน</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Tripder. สงวนลิขสิทธิ์ทั้งหมด</span>
+        <span>Admin Console Layout Template</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./shared.js"></script>
+</body>
+</html>
