@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.nuxt/
+.output/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+/data/uploads/
+.DS_Store
+.vitest/
